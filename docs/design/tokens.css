@@ -1,0 +1,95 @@
+/* Spark — дизайн-токены. Единственное место, где живут цвета, шрифты, радиусы и тени.
+   Компоненты используют только var(--…) или классы Tailwind из tailwind.preset.js. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Young+Serif&display=swap");
+
+:root {
+  /* Палитра (исходные цвета) */
+  --palette-ghost-white: #F8F7FF;
+  --palette-antique-white: #FFEEDD;
+  --palette-peach-fuzz: #FFD8BE;
+  --palette-periwinkle: #B8B8FF;
+  --palette-soft-periwinkle: #9381FF;
+
+  /* Поверхности */
+  --color-bg: #F8F7FF;            /* фон страницы — Ghost White */
+  --color-surface: #FFFFFF;       /* карточки, панели, шапка, поля */
+  --color-surface-muted: #F1EFFF; /* заголовок таблицы, активный пункт меню, поиск */
+  --color-border: #E6E3FA;        /* обводки карточек, разделители */
+  --color-border-strong: #B8B8FF; /* обводка вторичной кнопки, непрочитанное уведомление */
+
+  /* Текст */
+  --color-text: #2B2550;
+  --color-text-muted: #6E6799;
+  --color-text-on-primary: #FFFFFF;
+
+  /* Акцент */
+  --color-primary: #6B5BD6;       /* основная кнопка, ссылки, таймер, счётчик колокольчика (AA с белым) */
+  --color-primary-hover: #5A4AC4;
+  --color-accent: #9381FF;        /* индикатор вкладки, отмеченный чекбокс, логотип, выделенная карточка */
+  --color-focus: #9381FF;
+
+  /* Категории лотов (FR-CAT-05) */
+  --cat-adopt-bg: #FFD8BE;        --cat-adopt-border: transparent;  --cat-adopt-text: #2B2550;
+  --cat-ych-bg: #B8B8FF;          --cat-ych-border: transparent;    --cat-ych-text: #2B2550;
+  --cat-commission-bg: #FFEEDD;   --cat-commission-border: #FFD8BE; --cat-commission-text: #2B2550;
+
+  /* Состояния */
+  --color-warning-bg: #FFEEDD;    /* предупреждения, блок спора */
+  --color-warning-border: #FFD8BE;
+  --color-danger: #C2410C;        /* ошибки форм, таймер < 3 мин (FR-AUC-07) */
+  --color-success: #2F7D5B;
+
+  /* Плейсхолдер изображения */
+  --gradient-placeholder: linear-gradient(135deg, #E4E2FF 0%, #FFE3D1 100%);
+
+  /* Шрифты */
+  --font-display: "Young Serif", Georgia, serif;
+  --font-body: "Inter", Arial, sans-serif;
+
+  /* Радиусы */
+  --radius-badge: 999px;
+  --radius-input: 10px;
+  --radius-button: 12px;
+  --radius-card: 16px;
+  --radius-panel: 20px;
+
+  /* Тень — одна, для всплывающих слоёв (меню, модалки, тосты). Карточки без тени, с обводкой. */
+  --shadow-popover: 0 8px 24px rgba(43, 37, 80, 0.12);
+
+  /* Сетка */
+  --container-max: 1440px;
+  --page-padding: 32px;
+  --header-height: 64px;
+}
+
+@media (max-width: 640px) {
+  :root { --page-padding: 16px; }
+}
+
+/* Тёмная тема: класс .dark на <html> (переключатель в меню аватара) */
+.dark {
+  --color-bg: #16142A;
+  --color-surface: #1F1C38;
+  --color-surface-muted: #28244A;
+  --color-border: #34305C;
+  --color-border-strong: #5B54A6;
+  --color-text: #EEEBFF;
+  --color-text-muted: #A9A3D6;
+  --color-text-on-primary: #16142A;
+  --color-primary: #9381FF;
+  --color-primary-hover: #A797FF;
+  --color-accent: #B8B8FF;
+  --color-focus: #B8B8FF;
+  --cat-adopt-bg: #4A3326;       --cat-adopt-text: #FFD8BE;
+  --cat-ych-bg: #34336B;         --cat-ych-text: #D6D6FF;
+  --cat-commission-bg: #3A2E24;  --cat-commission-border: #8A5E44; --cat-commission-text: #FFEEDD;
+  --color-warning-bg: #3A2E24;
+  --color-warning-border: #8A5E44;
+  --color-danger: #FF8A65;
+  --color-success: #6FD3A4;
+  --gradient-placeholder: linear-gradient(135deg, #2C2858 0%, #4A3326 100%);
+}
+
+html { background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }

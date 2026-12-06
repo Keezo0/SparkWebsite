@@ -1,0 +1,18 @@
+/* Порядок важен: tokens.css начинается с @import шрифтов, он должен идти первым. */
+@import "../../docs/design/tokens.css";
+@import "tailwindcss";
+@config "../../docs/design/tailwind.preset.js";
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg text-text font-sans text-base antialiased;
+    min-height: 100dvh;
+  }
+  /* Суммы, ставки и таймеры — табличные цифры (DESIGN.md, Типографика). */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}

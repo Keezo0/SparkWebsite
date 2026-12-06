@@ -1,0 +1,2063 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6240" height="5760" viewBox="0 0 6240 5760">
+<defs><linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E2FF"/><stop offset="1" stop-color="#FFE3D1"/></linearGradient></defs>
+<g id="01_Каталог_frame" transform="translate(0,80)"><text font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#2B2550" x="0" y="-30">01 Каталог — /</text><defs><linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E2FF"/><stop offset="1" stop-color="#FFE3D1"/></linearGradient></defs>
+<g id="n01_Каталог_2">
+<rect id="Фон" x="0" y="0" width="1440" height="1121" fill="#F8F7FF"/>
+<g id="Шапка">
+<rect id="Фон" x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF"/>
+<line id="Нижняя_граница" x1="0" y1="64" x2="1440" y2="64" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Логотип">
+<path id="Искра" transform="translate(32,21) scale(0.9166666666666666)" d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z" fill="#9381FF"/>
+<text id="Название" font-family="Young Serif, Georgia, serif" font-size="24" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="62" y="42">Spark</tspan></text>
+</g>
+<g id="Поиск">
+<rect id="Поле" x="130" y="12" width="440" height="40" rx="20" fill="#F1EFFF"/>
+<text id="Плейсхолдер" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="144" y="38">Поиск по лотам и авторам</tspan></text>
+</g>
+<g id="Навигация">
+<text id="Ссылка_Каталог" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="610" y="38">Каталог</tspan></text>
+<text id="Ссылка_Мои_заказы" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="692" y="38">Мои заказы</tspan></text>
+<text id="Ссылка_Мои_лоты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="798" y="38">Мои лоты</tspan></text>
+<text id="Ссылка_Модерация" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="888" y="38">Модерация</tspan></text>
+</g>
+<g id="Уведомления_колокольчик">
+<rect id="Фон_2" x="1150" y="12" width="40" height="40" rx="20" fill="#F1EFFF"/>
+<path id="Иконка_колокольчик" transform="translate(1158,20)" d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0" fill="none" stroke="#2B2550" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="Счётчик_непрочитанных">
+<rect id="Фон_3" x="1174" y="10" width="20" height="18" rx="9" fill="#6B5BD6" stroke="#FFFFFF" stroke-width="2"/>
+<text id="Число" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle"><tspan x="1184" y="24">3</tspan></text>
+</g>
+</g>
+<g id="Кнопка_основная_Выставить_лот">
+<rect id="Фон_4" x="1206" y="12" width="150" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1281.0" y="37">Выставить лот</tspan></text>
+</g>
+<circle id="Аватар" cx="1390" cy="32" r="18" fill="url(#phGrad)"/>
+</g>
+<text id="Заголовок_Каталог_лотов" font-family="Young Serif, Georgia, serif" font-size="34" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="32" y="132">Каталог лотов</tspan></text>
+<g id="Вкладки">
+<line id="Разделитель" x1="32" y1="200" x2="1408" y2="200" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Вкладка_активная_Все">
+<text id="Подпись_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="44" y="185">Все</tspan></text>
+<rect id="Индикатор" x="32" y="198" width="49" height="3" rx="1.5" fill="#9381FF"/>
+</g>
+<g id="Вкладка_Адопты">
+<text id="Подпись_3" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="97" y="185">Адопты</tspan></text>
+</g>
+<g id="Вкладка_YCH">
+<text id="Подпись_4" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="172" y="185">YCH</tspan></text>
+</g>
+<g id="Вкладка_Коммишены">
+<text id="Подпись_5" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="223" y="185">Коммишены</tspan></text>
+</g>
+</g>
+<g id="Фильтры">
+<text id="Текст_Фильтры" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="32" y="242">Фильтры</tspan></text>
+<g id="Поле_Ставка_от">
+<text id="Метка" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="32" y="272">Ставка от</tspan></text>
+<rect id="Поле_ввода" x="32" y="281" width="260" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="44" y="307">0 ₽</tspan></text>
+</g>
+<g id="Поле_Ставка_до">
+<text id="Метка_2" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="32" y="348">Ставка до</tspan></text>
+<rect id="Поле_ввода_2" x="32" y="357" width="260" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_3" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="44" y="383">10 000 ₽</tspan></text>
+</g>
+<g id="Флажок_Есть_цена_выкупа">
+<rect id="Квадрат" x="32" y="412" width="18" height="18" rx="5" fill="#FFFFFF" stroke="#9381FF" stroke-width="1.5"/>
+<text id="Подпись_6" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="58" y="426">Есть цена выкупа</tspan></text>
+</g>
+<g id="Поле_Теги">
+<text id="Метка_3" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="32" y="460">Теги</tspan></text>
+<rect id="Поле_ввода_3" x="32" y="469" width="260" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_4" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="44" y="495">например: фурри, чиби</tspan></text>
+</g>
+<text id="Текст_Контент" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="32" y="536">Контент</tspan></text>
+<g id="Метки">
+<g id="Метка_Все">
+<rect id="Фон_5" x="32" y="546" width="40" height="22" rx="11" fill="#F1EFFF"/>
+<text id="Подпись_7" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="52.0" y="562">Все</tspan></text>
+</g>
+<g id="Метка_SFW">
+<rect id="Фон_6" x="80" y="546" width="40" height="22" rx="11" fill="#F1EFFF"/>
+<text id="Подпись_8" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="100.0" y="562">SFW</tspan></text>
+</g>
+<g id="Метка_NSFW">
+<rect id="Фон_7" x="128" y="546" width="46" height="22" rx="11" fill="#F1EFFF"/>
+<text id="Подпись_9" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="151.0" y="562">NSFW</tspan></text>
+</g>
+</g>
+<g id="Кнопка_Сбросить_фильтры">
+<rect id="Фон_8" x="32" y="584" width="260" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_10" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="162.0" y="609">Сбросить фильтры</tspan></text>
+</g>
+</g>
+<g id="Список_лотов">
+<text id="Текст_Найдено_128_лотов" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="324" y="270">Найдено 128 лотов</tspan></text>
+<g id="Поле_Сортировка">
+<text id="Метка_4" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="1128" y="238">Сортировка</tspan></text>
+<rect id="Поле_ввода_4" x="1128" y="247" width="280" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_5" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="1140" y="273">Скоро заканчиваются ▾</tspan></text>
+</g>
+<g id="Карточка_лота_Лесной_дух">
+<rect id="Фон_9" x="324.0" y="307" width="260" height="347" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Превью">
+<rect id="Фон_10" x="332.0" y="315" width="244" height="187" rx="12" fill="url(#phGrad)"/>
+</g>
+<g id="Метка_Адопт">
+<rect id="Фон_11" x="336.0" y="514" width="53" height="22" rx="11" fill="#FFD8BE"/>
+<text id="Подпись_11" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="362.5" y="530">Адопт</tspan></text>
+</g>
+<text id="Название_2" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="336.0" y="561">Лесной дух</tspan></text>
+<text id="Автор" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="336.0" y="583">@author</tspan></text>
+<text id="Текущая_ставка" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#2B2550" text-anchor="start"><tspan x="336.0" y="612">1 200 ₽</tspan></text>
+<text id="Цена_выкупа" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="end"><tspan x="572.0" y="611">выкуп 3 000 ₽</tspan></text>
+<text id="Таймер" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6B5BD6" text-anchor="start"><tspan x="336.0" y="635">Осталось 02:14:05</tspan></text>
+</g>
+<g id="Карточка_лота_YCH_котик_в_шляпе">
+<rect id="Фон_12" x="598.6666666666667" y="307" width="260" height="347" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Превью_2">
+<rect id="Фон_13" x="606.6666666666667" y="315" width="244" height="187" rx="12" fill="url(#phGrad)"/>
+</g>
+<g id="Метка_YCH">
+<rect id="Фон_14" x="610.6666666666667" y="514" width="40" height="22" rx="11" fill="#B8B8FF"/>
+<text id="Подпись_12" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="630.6666666666667" y="530">YCH</tspan></text>
+</g>
+<text id="Название_3" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="610.6666666666667" y="561">YCH: котик в шляпе</tspan></text>
+<text id="Автор_2" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="610.6666666666667" y="583">@author</tspan></text>
+<text id="Текущая_ставка_2" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#2B2550" text-anchor="start"><tspan x="610.6666666666667" y="612">1 200 ₽</tspan></text>
+<text id="Цена_выкупа_2" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="end"><tspan x="846.6666666666667" y="611">выкуп 3 000 ₽</tspan></text>
+<text id="Таймер_2" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6B5BD6" text-anchor="start"><tspan x="610.6666666666667" y="635">Осталось 02:14:05</tspan></text>
+</g>
+<g id="Карточка_лота_Портрет_по_пояс">
+<rect id="Фон_15" x="873.3333333333334" y="307" width="260" height="347" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Превью_3">
+<rect id="Фон_16" x="881.3333333333334" y="315" width="244" height="187" rx="12" fill="url(#phGrad)"/>
+</g>
+<g id="Метка_Коммишен">
+<rect id="Фон_17" x="885.3333333333334" y="514" width="73" height="22" rx="11" fill="#FFEEDD" stroke="#FFD8BE" stroke-width="1"/>
+<text id="Подпись_13" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="921.8333333333334" y="530">Коммишен</tspan></text>
+</g>
+<text id="Название_4" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="885.3333333333334" y="561">Портрет по пояс</tspan></text>
+<text id="Автор_3" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="885.3333333333334" y="583">@author</tspan></text>
+<text id="Текущая_ставка_3" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#2B2550" text-anchor="start"><tspan x="885.3333333333334" y="612">1 200 ₽</tspan></text>
+<text id="Цена_выкупа_3" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="end"><tspan x="1121.3333333333335" y="611">выкуп 3 000 ₽</tspan></text>
+<text id="Таймер_3" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6B5BD6" text-anchor="start"><tspan x="885.3333333333334" y="635">Осталось 02:14:05</tspan></text>
+</g>
+<g id="Карточка_лота_Ночная_лиса">
+<rect id="Фон_18" x="1148.0" y="307" width="260" height="347" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Превью_4">
+<rect id="Фон_19" x="1156.0" y="315" width="244" height="187" rx="12" fill="url(#phGrad)"/>
+</g>
+<g id="Метка_Адопт_2">
+<rect id="Фон_20" x="1160.0" y="514" width="53" height="22" rx="11" fill="#FFD8BE"/>
+<text id="Подпись_14" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="1186.5" y="530">Адопт</tspan></text>
+</g>
+<text id="Название_5" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="1160.0" y="561">Ночная лиса</tspan></text>
+<text id="Автор_4" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="1160.0" y="583">@author</tspan></text>
+<text id="Текущая_ставка_4" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#2B2550" text-anchor="start"><tspan x="1160.0" y="612">1 200 ₽</tspan></text>
+<text id="Цена_выкупа_4" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="end"><tspan x="1396.0" y="611">выкуп 3 000 ₽</tspan></text>
+<text id="Таймер_4" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6B5BD6" text-anchor="start"><tspan x="1160.0" y="635">Осталось 02:14:05</tspan></text>
+</g>
+<g id="Карточка_лота_YCH_дуэт_на_крыше">
+<rect id="Фон_21" x="324.0" y="674" width="260" height="347" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Превью_5">
+<rect id="Фон_22" x="332.0" y="682" width="244" height="187" rx="12" fill="url(#phGrad)"/>
+</g>
+<g id="Метка_YCH_2">
+<rect id="Фон_23" x="336.0" y="881" width="40" height="22" rx="11" fill="#B8B8FF"/>
+<text id="Подпись_15" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="356.0" y="897">YCH</tspan></text>
+</g>
+<text id="Название_6" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="336.0" y="928">YCH: дуэт на крыше</tspan></text>
+<text id="Автор_5" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="336.0" y="950">@author</tspan></text>
+<text id="Текущая_ставка_5" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#2B2550" text-anchor="start"><tspan x="336.0" y="979">1 200 ₽</tspan></text>
+<text id="Цена_выкупа_5" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="end"><tspan x="572.0" y="978">выкуп 3 000 ₽</tspan></text>
+<text id="Таймер_5" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6B5BD6" text-anchor="start"><tspan x="336.0" y="1002">Осталось 02:14:05</tspan></text>
+</g>
+<g id="Карточка_лота_Чиби-скетч">
+<rect id="Фон_24" x="598.6666666666667" y="674" width="260" height="347" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Превью_6">
+<rect id="Фон_25" x="606.6666666666667" y="682" width="244" height="187" rx="12" fill="url(#phGrad)"/>
+</g>
+<g id="Метка_Коммишен_2">
+<rect id="Фон_26" x="610.6666666666667" y="881" width="73" height="22" rx="11" fill="#FFEEDD" stroke="#FFD8BE" stroke-width="1"/>
+<text id="Подпись_16" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="647.1666666666667" y="897">Коммишен</tspan></text>
+</g>
+<text id="Название_7" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="610.6666666666667" y="928">Чиби-скетч</tspan></text>
+<text id="Автор_6" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="610.6666666666667" y="950">@author</tspan></text>
+<text id="Текущая_ставка_6" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#2B2550" text-anchor="start"><tspan x="610.6666666666667" y="979">1 200 ₽</tspan></text>
+<text id="Цена_выкупа_6" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="end"><tspan x="846.6666666666667" y="978">выкуп 3 000 ₽</tspan></text>
+<text id="Таймер_6" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6B5BD6" text-anchor="start"><tspan x="610.6666666666667" y="1002">Осталось 02:14:05</tspan></text>
+</g>
+<g id="Карточка_лота_Дракон-бариста">
+<rect id="Фон_27" x="873.3333333333334" y="674" width="260" height="347" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Превью_7">
+<rect id="Фон_28" x="881.3333333333334" y="682" width="244" height="187" rx="12" fill="url(#phGrad)"/>
+</g>
+<g id="Метка_Адопт_3">
+<rect id="Фон_29" x="885.3333333333334" y="881" width="53" height="22" rx="11" fill="#FFD8BE"/>
+<text id="Подпись_17" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="911.8333333333334" y="897">Адопт</tspan></text>
+</g>
+<text id="Название_8" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="885.3333333333334" y="928">Дракон-бариста</tspan></text>
+<text id="Автор_7" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="885.3333333333334" y="950">@author</tspan></text>
+<text id="Текущая_ставка_7" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#2B2550" text-anchor="start"><tspan x="885.3333333333334" y="979">1 200 ₽</tspan></text>
+<text id="Цена_выкупа_7" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="end"><tspan x="1121.3333333333335" y="978">выкуп 3 000 ₽</tspan></text>
+<text id="Таймер_7" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6B5BD6" text-anchor="start"><tspan x="885.3333333333334" y="1002">Осталось 02:14:05</tspan></text>
+</g>
+<g id="Карточка_лота_Полный_рост_фон">
+<rect id="Фон_30" x="1148.0" y="674" width="260" height="347" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Превью_8">
+<rect id="Фон_31" x="1156.0" y="682" width="244" height="187" rx="12" fill="url(#phGrad)"/>
+</g>
+<g id="Метка_Коммишен_3">
+<rect id="Фон_32" x="1160.0" y="881" width="73" height="22" rx="11" fill="#FFEEDD" stroke="#FFD8BE" stroke-width="1"/>
+<text id="Подпись_18" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="1196.5" y="897">Коммишен</tspan></text>
+</g>
+<text id="Название_9" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="1160.0" y="928">Полный рост + фон</tspan></text>
+<text id="Автор_8" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="1160.0" y="950">@author</tspan></text>
+<text id="Текущая_ставка_8" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#2B2550" text-anchor="start"><tspan x="1160.0" y="979">1 200 ₽</tspan></text>
+<text id="Цена_выкупа_8" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="end"><tspan x="1396.0" y="978">выкуп 3 000 ₽</tspan></text>
+<text id="Таймер_8" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6B5BD6" text-anchor="start"><tspan x="1160.0" y="1002">Осталось 02:14:05</tspan></text>
+</g>
+<g id="Кнопка_Показать_ещё">
+<rect id="Фон_33" x="796.0" y="1049" width="140" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_19" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="866.0" y="1074">Показать ещё</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="02_Лот_lot_id_frame" transform="translate(1600,80)"><text font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#2B2550" x="0" y="-30">02 Лот — /lot/:id</text><defs><linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E2FF"/><stop offset="1" stop-color="#FFE3D1"/></linearGradient></defs>
+<g id="n02_Лот_lot_id_2">
+<rect id="Фон" x="0" y="0" width="1440" height="1285" fill="#F8F7FF"/>
+<g id="Шапка">
+<rect id="Фон" x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF"/>
+<line id="Нижняя_граница" x1="0" y1="64" x2="1440" y2="64" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Логотип">
+<path id="Искра" transform="translate(32,21) scale(0.9166666666666666)" d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z" fill="#9381FF"/>
+<text id="Название" font-family="Young Serif, Georgia, serif" font-size="24" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="62" y="42">Spark</tspan></text>
+</g>
+<g id="Поиск">
+<rect id="Поле" x="130" y="12" width="440" height="40" rx="20" fill="#F1EFFF"/>
+<text id="Плейсхолдер" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="144" y="38">Поиск по лотам и авторам</tspan></text>
+</g>
+<g id="Навигация">
+<text id="Ссылка_Каталог" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="610" y="38">Каталог</tspan></text>
+<text id="Ссылка_Мои_заказы" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="692" y="38">Мои заказы</tspan></text>
+<text id="Ссылка_Мои_лоты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="798" y="38">Мои лоты</tspan></text>
+<text id="Ссылка_Модерация" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="888" y="38">Модерация</tspan></text>
+</g>
+<g id="Уведомления_колокольчик">
+<rect id="Фон_2" x="1150" y="12" width="40" height="40" rx="20" fill="#F1EFFF"/>
+<path id="Иконка_колокольчик" transform="translate(1158,20)" d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0" fill="none" stroke="#2B2550" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="Счётчик_непрочитанных">
+<rect id="Фон_3" x="1174" y="10" width="20" height="18" rx="9" fill="#6B5BD6" stroke="#FFFFFF" stroke-width="2"/>
+<text id="Число" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle"><tspan x="1184" y="24">3</tspan></text>
+</g>
+</g>
+<g id="Кнопка_основная_Выставить_лот">
+<rect id="Фон_4" x="1206" y="12" width="150" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1281.0" y="37">Выставить лот</tspan></text>
+</g>
+<circle id="Аватар" cx="1390" cy="32" r="18" fill="url(#phGrad)"/>
+</g>
+<g id="Галерея_и_описание">
+<g id="Изображение_Главное_превью_гале">
+<rect id="Фон_5" x="32" y="96" width="860" height="520" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_2" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="462.0" y="360.5">Главное превью (галерея 1–6 изображений)</tspan></text>
+</g>
+<g id="Изображение_Миниатюра">
+<rect id="Фон_6" x="32" y="628" width="130" height="96" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_3" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="97.0" y="680.5">Миниатюра</tspan></text>
+</g>
+<g id="Изображение_Миниатюра_2">
+<rect id="Фон_7" x="178" y="628" width="130" height="96" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_4" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="243.0" y="680.5">Миниатюра</tspan></text>
+</g>
+<g id="Изображение_Миниатюра_3">
+<rect id="Фон_8" x="324" y="628" width="130" height="96" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_5" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="389.0" y="680.5">Миниатюра</tspan></text>
+</g>
+<g id="Изображение_Миниатюра_4">
+<rect id="Фон_9" x="470" y="628" width="130" height="96" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_6" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="535.0" y="680.5">Миниатюра</tspan></text>
+</g>
+<g id="Изображение_Миниатюра_5">
+<rect id="Фон_10" x="616" y="628" width="130" height="96" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_7" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="681.0" y="680.5">Миниатюра</tspan></text>
+</g>
+<g id="Изображение_Миниатюра_6">
+<rect id="Фон_11" x="762" y="628" width="130" height="96" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_8" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="827.0" y="680.5">Миниатюра</tspan></text>
+</g>
+<text id="Текст_Описание" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="32" y="771">Описание</tspan></text>
+<text id="Текст_Описание_от_Автора_что" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="32" y="800">Описание от Автора: что входит в работу и чего он не рисует. Для YCH — что будет дорисовано под персонажа</tspan><tspan x="32" y="820">победителя.</tspan></text>
+<text id="Текст_Что_будет_после_победы" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="32" y="868">Что будет после победы</tspan></text>
+<text id="Текст_1_Оплата_в_течение_24_ч" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="32" y="897">1. Оплата в течение 24 часов — деньги удерживаются ЮKassa.</tspan><tspan x="32" y="917">2. Бриф: описание и референсы (для YCH и Коммишена).</tspan><tspan x="32" y="937">3. Этапы: Скетч → Финал, правки по ToS — 2 на этап.</tspan><tspan x="32" y="957">4. Вы утверждаете финал → Автор получает оплату.</tspan></text>
+<g id="Метки">
+<g id="Метка_фурри">
+<rect id="Фон_12" x="32" y="982" width="53" height="22" rx="11" fill="#F1EFFF"/>
+<text id="Подпись_9" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="58.5" y="998">фурри</tspan></text>
+</g>
+<g id="Метка_чиби">
+<rect id="Фон_13" x="93" y="982" width="46" height="22" rx="11" fill="#F1EFFF"/>
+<text id="Подпись_10" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="116.0" y="998">чиби</tspan></text>
+</g>
+<g id="Метка_полный_рост">
+<rect id="Фон_14" x="147" y="982" width="93" height="22" rx="11" fill="#F1EFFF"/>
+<text id="Подпись_11" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="193.5" y="998">полный рост</tspan></text>
+</g>
+</g>
+</g>
+<g id="Панель_ставок">
+<rect id="Фон_панели" x="924" y="96" width="484" height="560" rx="20" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Метка_YCH">
+<rect id="Фон_15" x="948" y="120" width="40" height="22" rx="11" fill="#B8B8FF"/>
+<text id="Подпись_12" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="968.0" y="136">YCH</tspan></text>
+</g>
+<text id="Текст_YCH_котик_в_шляпе" font-family="Young Serif, Georgia, serif" font-size="28" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="948" y="183">YCH: котик в шляпе</tspan></text>
+<text id="Текст_author_4_8_12_отзы" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="948" y="213">@author · ★ 4.8 (12 отзывов) · ToS v3</tspan></text>
+<g id="Таймер">
+<rect id="Фон_16" x="948" y="235" width="436" height="84" rx="16" fill="#FFEEDD"/>
+<path id="Искра_2" transform="translate(966,263) scale(1.1666666666666667)" d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z" fill="#9381FF"/>
+<text id="Подпись_13" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="start"><tspan x="1010" y="262">До окончания</tspan></text>
+<text id="Время" font-family="Young Serif, Georgia, serif" font-size="34" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="1010" y="303">02:14:05</tspan></text>
+</g>
+<text id="Текст_Текущая_ставка_1_200" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="948" y="350">Текущая ставка: 1 200 ₽ · лидер @user42 · шаг 100 ₽</tspan></text>
+<g id="Поле_Ваша_ставка">
+<text id="Метка" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="948" y="384">Ваша ставка</tspan></text>
+<rect id="Поле_ввода" x="948" y="393" width="436" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="960" y="419">от 1 300 ₽</tspan></text>
+</g>
+<g id="Флажок_Принимаю_ToS_автора_версия_3">
+<rect id="Квадрат" x="948" y="448" width="18" height="18" rx="5" fill="#FFFFFF" stroke="#9381FF" stroke-width="1.5"/>
+<text id="Подпись_14" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="974" y="462">Принимаю ToS автора (версия 3)</tspan></text>
+</g>
+<g id="Кнопка_основная_Сделать_ставку">
+<rect id="Фон_17" x="948" y="485" width="436" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись_15" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1166.0" y="510">Сделать ставку</tspan></text>
+</g>
+<g id="Кнопка_Выкупить_за_3_000">
+<rect id="Фон_18" x="948" y="537" width="436" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_16" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="1166.0" y="562">Выкупить за 3 000 ₽</tspan></text>
+</g>
+<text id="Текст_5_сервисный_сбор_Став" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="948" y="602">+5% сервисный сбор. Ставка — обязательство оплатить лот в течение</tspan><tspan x="948" y="619">24 часов после победы.</tspan></text>
+</g>
+<text id="Текст_История_ставок" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="32" y="1059">История ставок</tspan></text>
+<g id="Таблица">
+<rect id="Рамка" x="32" y="1077" width="1376" height="176" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Заголовок_таблицы">
+<rect id="Фон_19" x="33" y="1078" width="1374" height="43" rx="15" fill="#F1EFFF"/>
+<rect id="Фон_низ" x="33" y="1105" width="1374" height="16" rx="0" fill="#F1EFFF"/>
+<text id="Колонка_Участник" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="48" y="1105">Участник</tspan></text>
+<text id="Колонка_Сумма" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="564" y="1105">Сумма</tspan></text>
+<text id="Колонка_Время" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="880" y="1105">Время</tspan></text>
+</g>
+<g id="Строка_1">
+<line id="Разделитель" x1="32" y1="1121" x2="1408" y2="1121" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="48" y="1147.0">@user42</tspan></text>
+<text id="Ячейка_2" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="564" y="1147.0">1 200 ₽</tspan></text>
+<text id="Ячейка_3" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="880" y="1147.0">сегодня 14:02</tspan></text>
+</g>
+<g id="Строка_2">
+<line id="Разделитель_2" x1="32" y1="1165" x2="1408" y2="1165" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка_4" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="48" y="1191.0">@mira</tspan></text>
+<text id="Ячейка_5" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="564" y="1191.0">1 100 ₽</tspan></text>
+<text id="Ячейка_6" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="880" y="1191.0">сегодня 13:40</tspan></text>
+</g>
+<g id="Строка_3">
+<line id="Разделитель_3" x1="32" y1="1209" x2="1408" y2="1209" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка_7" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="48" y="1235.0">@user42</tspan></text>
+<text id="Ячейка_8" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="564" y="1235.0">1 000 ₽</tspan></text>
+<text id="Ячейка_9" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="880" y="1235.0">вчера 22:15</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="03_Профиль_автора_artist_username_frame" transform="translate(3200,80)"><text font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#2B2550" x="0" y="-30">03 Профиль автора — /artist/:username</text><defs><linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E2FF"/><stop offset="1" stop-color="#FFE3D1"/></linearGradient></defs>
+<g id="n03_Профиль_автора_artist_username_2">
+<rect id="Фон" x="0" y="0" width="1440" height="1310" fill="#F8F7FF"/>
+<g id="Шапка">
+<rect id="Фон" x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF"/>
+<line id="Нижняя_граница" x1="0" y1="64" x2="1440" y2="64" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Логотип">
+<path id="Искра" transform="translate(32,21) scale(0.9166666666666666)" d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z" fill="#9381FF"/>
+<text id="Название" font-family="Young Serif, Georgia, serif" font-size="24" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="62" y="42">Spark</tspan></text>
+</g>
+<g id="Поиск">
+<rect id="Поле" x="130" y="12" width="440" height="40" rx="20" fill="#F1EFFF"/>
+<text id="Плейсхолдер" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="144" y="38">Поиск по лотам и авторам</tspan></text>
+</g>
+<g id="Навигация">
+<text id="Ссылка_Каталог" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="610" y="38">Каталог</tspan></text>
+<text id="Ссылка_Мои_заказы" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="692" y="38">Мои заказы</tspan></text>
+<text id="Ссылка_Мои_лоты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="798" y="38">Мои лоты</tspan></text>
+<text id="Ссылка_Модерация" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="888" y="38">Модерация</tspan></text>
+</g>
+<g id="Уведомления_колокольчик">
+<rect id="Фон_2" x="1150" y="12" width="40" height="40" rx="20" fill="#F1EFFF"/>
+<path id="Иконка_колокольчик" transform="translate(1158,20)" d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0" fill="none" stroke="#2B2550" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="Счётчик_непрочитанных">
+<rect id="Фон_3" x="1174" y="10" width="20" height="18" rx="9" fill="#6B5BD6" stroke="#FFFFFF" stroke-width="2"/>
+<text id="Число" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle"><tspan x="1184" y="24">3</tspan></text>
+</g>
+</g>
+<g id="Кнопка_основная_Выставить_лот">
+<rect id="Фон_4" x="1206" y="12" width="150" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1281.0" y="37">Выставить лот</tspan></text>
+</g>
+<circle id="Аватар" cx="1390" cy="32" r="18" fill="url(#phGrad)"/>
+</g>
+<g id="Изображение_Баннер">
+<rect id="Фон_5" x="32" y="96" width="1376" height="200" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_2" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="720.0" y="200.5">Баннер</tspan></text>
+</g>
+<g id="Информация_об_авторе">
+<circle id="Аватар_2" cx="80" cy="364" r="48" fill="url(#phGrad)" stroke="#FFFFFF" stroke-width="4"/>
+<text id="Текст_Имя_автора" font-family="Young Serif, Georgia, serif" font-size="30" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="152" y="350">Имя автора</tspan></text>
+<text id="Текст_username_4_8_12_от" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="152" y="375">@username · ★ 4.8 (12 отзывов) · Принимает заказы</tspan></text>
+<text id="Текст_О_себе_короткое_описани" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="152" y="401">О себе: короткое описание автора.</tspan></text>
+</g>
+<g id="Вкладки">
+<line id="Разделитель" x1="32" y1="476" x2="1408" y2="476" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Вкладка_активная_Портфолио">
+<text id="Подпись_3" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="44" y="461">Портфолио</tspan></text>
+<rect id="Индикатор" x="32" y="474" width="99" height="3" rx="1.5" fill="#9381FF"/>
+</g>
+<g id="Вкладка_Лоты">
+<text id="Подпись_4" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="147" y="461">Лоты</tspan></text>
+</g>
+<g id="Вкладка_ToS">
+<text id="Подпись_5" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="206" y="461">ToS</tspan></text>
+</g>
+<g id="Вкладка_Отзывы">
+<text id="Подпись_6" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="257" y="461">Отзывы</tspan></text>
+</g>
+</g>
+<g id="Портфолио">
+<g id="Изображение_Работа">
+<rect id="Фон_6" x="32.0" y="501" width="332.0" height="260" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_7" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="198.0" y="635.5">Работа</tspan></text>
+</g>
+<g id="Изображение_Работа_2">
+<rect id="Фон_7" x="380.0" y="501" width="332.0" height="260" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_8" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="546.0" y="635.5">Работа</tspan></text>
+</g>
+<g id="Изображение_Работа_3">
+<rect id="Фон_8" x="728.0" y="501" width="332.0" height="260" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_9" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="894.0" y="635.5">Работа</tspan></text>
+</g>
+<g id="Изображение_Работа_4">
+<rect id="Фон_9" x="1076.0" y="501" width="332.0" height="260" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_10" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="1242.0" y="635.5">Работа</tspan></text>
+</g>
+<g id="Изображение_Работа_5">
+<rect id="Фон_10" x="32.0" y="777" width="332.0" height="260" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_11" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="198.0" y="911.5">Работа</tspan></text>
+</g>
+<g id="Изображение_Работа_6">
+<rect id="Фон_11" x="380.0" y="777" width="332.0" height="260" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_12" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="546.0" y="911.5">Работа</tspan></text>
+</g>
+<g id="Изображение_Работа_7">
+<rect id="Фон_12" x="728.0" y="777" width="332.0" height="260" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_13" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="894.0" y="911.5">Работа</tspan></text>
+</g>
+<g id="Изображение_Работа_8">
+<rect id="Фон_13" x="1076.0" y="777" width="332.0" height="260" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_14" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="1242.0" y="911.5">Работа</tspan></text>
+</g>
+</g>
+<text id="Текст_Отзывы" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="32" y="1084">Отзывы</tspan></text>
+<g id="Отзывы">
+<g id="Отзыв">
+<rect id="Фон_14" x="32" y="1102" width="1376" height="76" rx="20" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Текст_client1_YCH_Ко" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="48" y="1131">★★★★★ @client1 · YCH «Котик в шляпе»</tspan></text>
+<text id="Текст_Текст_отзыва_до_1000_сим" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="48" y="1159">Текст отзыва до 1000 символов. Отзыв оставляет победитель завершённого аукциона.</tspan></text>
+</g>
+<g id="Отзыв_2">
+<rect id="Фон_15" x="32" y="1190" width="1376" height="76" rx="20" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Текст_client2_Коммише" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="48" y="1219">★★★★☆ @client2 · Коммишен «Портрет по пояс»</tspan></text>
+<text id="Текст_Текст_отзыва_до_1000_сим_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="48" y="1247">Текст отзыва до 1000 символов. Отзыв оставляет победитель завершённого аукциона.</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="04_Вход_login_frame" transform="translate(4800,80)"><text font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#2B2550" x="0" y="-30">04 Вход — /login</text><defs><linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E2FF"/><stop offset="1" stop-color="#FFE3D1"/></linearGradient></defs>
+<g id="n04_Вход_login_2">
+<rect id="Фон" x="0" y="0" width="1440" height="606" fill="#F8F7FF"/>
+<g id="Шапка">
+<rect id="Фон" x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF"/>
+<line id="Нижняя_граница" x1="0" y1="64" x2="1440" y2="64" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Логотип">
+<path id="Искра" transform="translate(32,21) scale(0.9166666666666666)" d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z" fill="#9381FF"/>
+<text id="Название" font-family="Young Serif, Georgia, serif" font-size="24" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="62" y="42">Spark</tspan></text>
+</g>
+<g id="Поиск">
+<rect id="Поле" x="130" y="12" width="440" height="40" rx="20" fill="#F1EFFF"/>
+<text id="Плейсхолдер" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="144" y="38">Поиск по лотам и авторам</tspan></text>
+</g>
+<g id="Навигация">
+<text id="Ссылка_Каталог" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="610" y="38">Каталог</tspan></text>
+<text id="Ссылка_Мои_заказы" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="692" y="38">Мои заказы</tspan></text>
+<text id="Ссылка_Мои_лоты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="798" y="38">Мои лоты</tspan></text>
+<text id="Ссылка_Модерация" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="888" y="38">Модерация</tspan></text>
+</g>
+<g id="Уведомления_колокольчик">
+<rect id="Фон_2" x="1150" y="12" width="40" height="40" rx="20" fill="#F1EFFF"/>
+<path id="Иконка_колокольчик" transform="translate(1158,20)" d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0" fill="none" stroke="#2B2550" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="Счётчик_непрочитанных">
+<rect id="Фон_3" x="1174" y="10" width="20" height="18" rx="9" fill="#6B5BD6" stroke="#FFFFFF" stroke-width="2"/>
+<text id="Число" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle"><tspan x="1184" y="24">3</tspan></text>
+</g>
+</g>
+<g id="Кнопка_основная_Выставить_лот">
+<rect id="Фон_4" x="1206" y="12" width="150" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1281.0" y="37">Выставить лот</tspan></text>
+</g>
+<circle id="Аватар" cx="1390" cy="32" r="18" fill="url(#phGrad)"/>
+</g>
+<g id="Форма_Вход">
+<rect id="Фон_формы" x="510.0" y="160" width="420" height="350" rx="20" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<path id="Искра_2" transform="translate(542.0,198) scale(1.0)" d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z" fill="#9381FF"/>
+<text id="Текст_Вход" font-family="Young Serif, Georgia, serif" font-size="28" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="576.0" y="221">Вход</tspan></text>
+<g id="Поле_Email">
+<text id="Метка" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="542.0" y="264">Email</tspan></text>
+<rect id="Поле_ввода" x="542.0" y="273" width="356" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="554.0" y="299">you@mail.ru</tspan></text>
+</g>
+<g id="Поле_Пароль">
+<text id="Метка_2" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="542.0" y="340">Пароль</tspan></text>
+<rect id="Поле_ввода_2" x="542.0" y="349" width="356" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_3" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="554.0" y="375">••••••••</tspan></text>
+</g>
+<g id="Кнопка_основная_Войти">
+<rect id="Фон_5" x="542.0" y="403" width="356" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="720.0" y="428">Войти</tspan></text>
+</g>
+<text id="Текст_Нет_аккаунта_Зарегистри" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="542.0" y="477">Нет аккаунта? Зарегистрироваться</tspan></text>
+</g>
+</g>
+</g>
+<g id="05_Регистрация_register_frame" transform="translate(0,1630)"><text font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#2B2550" x="0" y="-30">05 Регистрация — /register</text><defs><linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E2FF"/><stop offset="1" stop-color="#FFE3D1"/></linearGradient></defs>
+<g id="n05_Регистрация_register_2">
+<rect id="Фон" x="0" y="0" width="1440" height="794" fill="#F8F7FF"/>
+<g id="Шапка">
+<rect id="Фон" x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF"/>
+<line id="Нижняя_граница" x1="0" y1="64" x2="1440" y2="64" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Логотип">
+<path id="Искра" transform="translate(32,21) scale(0.9166666666666666)" d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z" fill="#9381FF"/>
+<text id="Название" font-family="Young Serif, Georgia, serif" font-size="24" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="62" y="42">Spark</tspan></text>
+</g>
+<g id="Поиск">
+<rect id="Поле" x="130" y="12" width="440" height="40" rx="20" fill="#F1EFFF"/>
+<text id="Плейсхолдер" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="144" y="38">Поиск по лотам и авторам</tspan></text>
+</g>
+<g id="Навигация">
+<text id="Ссылка_Каталог" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="610" y="38">Каталог</tspan></text>
+<text id="Ссылка_Мои_заказы" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="692" y="38">Мои заказы</tspan></text>
+<text id="Ссылка_Мои_лоты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="798" y="38">Мои лоты</tspan></text>
+<text id="Ссылка_Модерация" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="888" y="38">Модерация</tspan></text>
+</g>
+<g id="Уведомления_колокольчик">
+<rect id="Фон_2" x="1150" y="12" width="40" height="40" rx="20" fill="#F1EFFF"/>
+<path id="Иконка_колокольчик" transform="translate(1158,20)" d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0" fill="none" stroke="#2B2550" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="Счётчик_непрочитанных">
+<rect id="Фон_3" x="1174" y="10" width="20" height="18" rx="9" fill="#6B5BD6" stroke="#FFFFFF" stroke-width="2"/>
+<text id="Число" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle"><tspan x="1184" y="24">3</tspan></text>
+</g>
+</g>
+<g id="Кнопка_основная_Выставить_лот">
+<rect id="Фон_4" x="1206" y="12" width="150" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1281.0" y="37">Выставить лот</tspan></text>
+</g>
+<circle id="Аватар" cx="1390" cy="32" r="18" fill="url(#phGrad)"/>
+</g>
+<g id="Форма_Регистрация">
+<rect id="Фон_формы" x="510.0" y="160" width="420" height="538" rx="20" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<path id="Искра_2" transform="translate(542.0,198) scale(1.0)" d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z" fill="#9381FF"/>
+<text id="Текст_Регистрация" font-family="Young Serif, Georgia, serif" font-size="28" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="576.0" y="221">Регистрация</tspan></text>
+<g id="Поле_Email">
+<text id="Метка" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="542.0" y="264">Email</tspan></text>
+<rect id="Поле_ввода" x="542.0" y="273" width="356" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="554.0" y="299">you@mail.ru</tspan></text>
+</g>
+<g id="Поле_Username">
+<text id="Метка_2" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="542.0" y="340">Username</tspan></text>
+<rect id="Поле_ввода_2" x="542.0" y="349" width="356" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_3" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="554.0" y="375">3–30 символов: a–z, 0–9, _</tspan></text>
+</g>
+<g id="Поле_Пароль">
+<text id="Метка_3" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="542.0" y="416">Пароль</tspan></text>
+<rect id="Поле_ввода_3" x="542.0" y="425" width="356" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_4" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="554.0" y="451">не менее 8 символов</tspan></text>
+</g>
+<g id="Поле_Повторите_пароль">
+<text id="Метка_4" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="542.0" y="492">Повторите пароль</tspan></text>
+<rect id="Поле_ввода_4" x="542.0" y="501" width="356" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_5" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="554.0" y="527">••••••••</tspan></text>
+</g>
+<g id="Флажок_Принимаю_правила_платформы">
+<rect id="Квадрат" x="542.0" y="556" width="18" height="18" rx="5" fill="#FFFFFF" stroke="#9381FF" stroke-width="1.5"/>
+<text id="Подпись_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="568.0" y="570">Принимаю правила платформы</tspan></text>
+</g>
+<g id="Кнопка_основная_Создать_аккаунт">
+<rect id="Фон_5" x="542.0" y="591" width="356" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись_3" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="720.0" y="616">Создать аккаунт</tspan></text>
+</g>
+<text id="Текст_Уже_есть_аккаунт_Войти" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="542.0" y="665">Уже есть аккаунт? Войти</tspan></text>
+</g>
+</g>
+</g>
+<g id="06_Оформление_заказа_checkout_orderId_frame" transform="translate(1600,1630)"><text font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#2B2550" x="0" y="-30">06 Оформление заказа — /checkout/:orderId</text><defs><linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E2FF"/><stop offset="1" stop-color="#FFE3D1"/></linearGradient></defs>
+<g id="n06_Оформление_заказа_checkout_orderId_2">
+<rect id="Фон" x="0" y="0" width="1440" height="766" fill="#F8F7FF"/>
+<g id="Шапка">
+<rect id="Фон" x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF"/>
+<line id="Нижняя_граница" x1="0" y1="64" x2="1440" y2="64" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Логотип">
+<path id="Искра" transform="translate(32,21) scale(0.9166666666666666)" d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z" fill="#9381FF"/>
+<text id="Название" font-family="Young Serif, Georgia, serif" font-size="24" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="62" y="42">Spark</tspan></text>
+</g>
+<g id="Поиск">
+<rect id="Поле" x="130" y="12" width="440" height="40" rx="20" fill="#F1EFFF"/>
+<text id="Плейсхолдер" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="144" y="38">Поиск по лотам и авторам</tspan></text>
+</g>
+<g id="Навигация">
+<text id="Ссылка_Каталог" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="610" y="38">Каталог</tspan></text>
+<text id="Ссылка_Мои_заказы" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="692" y="38">Мои заказы</tspan></text>
+<text id="Ссылка_Мои_лоты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="798" y="38">Мои лоты</tspan></text>
+<text id="Ссылка_Модерация" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="888" y="38">Модерация</tspan></text>
+</g>
+<g id="Уведомления_колокольчик">
+<rect id="Фон_2" x="1150" y="12" width="40" height="40" rx="20" fill="#F1EFFF"/>
+<path id="Иконка_колокольчик" transform="translate(1158,20)" d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0" fill="none" stroke="#2B2550" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="Счётчик_непрочитанных">
+<rect id="Фон_3" x="1174" y="10" width="20" height="18" rx="9" fill="#6B5BD6" stroke="#FFFFFF" stroke-width="2"/>
+<text id="Число" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle"><tspan x="1184" y="24">3</tspan></text>
+</g>
+</g>
+<g id="Кнопка_основная_Выставить_лот">
+<rect id="Фон_4" x="1206" y="12" width="150" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1281.0" y="37">Выставить лот</tspan></text>
+</g>
+<circle id="Аватар" cx="1390" cy="32" r="18" fill="url(#phGrad)"/>
+</g>
+<text id="Заголовок_Вы_выиграли_лот_оформите_заказ" font-family="Young Serif, Georgia, serif" font-size="34" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="32" y="132">Вы выиграли лот — оформите заказ</tspan></text>
+<text id="Текст_Оплатите_до_26_11_15_00" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="32" y="165">Оплатите до 26.11, 15:00 — осталось 23:41:10. Без оплаты заказ отменится, а в профиле появится отметка о неоплате.</tspan></text>
+<g id="Бриф">
+<text id="Текст_Бриф_для_YCH_и_Коммишен" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="32" y="213">Бриф (для YCH и Коммишена)</tspan></text>
+<g id="Текстовая_область_Описание">
+<text id="Метка" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="32" y="244">Описание</tspan></text>
+<rect id="Поле_ввода" x="32" y="253" width="900" height="110" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="44" y="278">Что нарисовать: персонаж, поза, детали (до 2000 символов)</tspan></text>
+</g>
+<text id="Текст_Референсы" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="32" y="392">Референсы</tspan></text>
+<g id="Изображение_Перетащите_изображен">
+<rect id="Фон_5" x="32" y="402" width="900" height="120" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_2" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="482.0" y="466.5">Перетащите изображения: до 5 файлов по 10 МБ. Для YCH референс персонажа обязателен</tspan></text>
+</g>
+<g id="Поле_Пожелания_по_срокам">
+<text id="Метка_2" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="32" y="551">Пожелания по срокам</tspan></text>
+<rect id="Поле_ввода_2" x="32" y="560" width="900" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_3" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="44" y="586">например: к 20 декабря</tspan></text>
+</g>
+</g>
+<g id="Сводка_заказа">
+<rect id="Фон_6" x="964" y="194" width="444" height="540" rx="20" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Изображение_Превью_лота">
+<rect id="Фон_7" x="988" y="218" width="396" height="180" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_3" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="1186.0" y="312.5">Превью лота</tspan></text>
+</g>
+<text id="Текст_YCH_котик_в_шляпе_au" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="988" y="429">YCH: котик в шляпе · @author</tspan></text>
+<g id="Таблица">
+<rect id="Рамка" x="988" y="448" width="396" height="160" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Заголовок_таблицы">
+<rect id="Фон_8" x="989" y="449" width="394" height="39" rx="15" fill="#F1EFFF"/>
+<rect id="Фон_низ" x="989" y="472" width="394" height="16" rx="0" fill="#F1EFFF"/>
+<text id="Колонка_Строка" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="1004" y="476">Строка</tspan></text>
+<text id="Колонка_Сумма" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="1250" y="476">Сумма</tspan></text>
+</g>
+<g id="Строка_1">
+<line id="Разделитель" x1="988" y1="488" x2="1384" y2="488" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="1004" y="512.0">Итоговая ставка</tspan></text>
+<text id="Ячейка_2" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="1250" y="512.0">1 200 ₽</tspan></text>
+</g>
+<g id="Строка_2">
+<line id="Разделитель_2" x1="988" y1="528" x2="1384" y2="528" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка_3" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="1004" y="552.0">Сервисный сбор 5%</tspan></text>
+<text id="Ячейка_4" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="1250" y="552.0">60 ₽</tspan></text>
+</g>
+<g id="Строка_3">
+<line id="Разделитель_3" x1="988" y1="568" x2="1384" y2="568" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка_5" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="1004" y="592.0">Итого</tspan></text>
+<text id="Ячейка_6" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="1250" y="592.0">1 260 ₽</tspan></text>
+</g>
+</g>
+<text id="Текст_Деньги_удерживаются_ЮKas" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="988" y="635">Деньги удерживаются ЮKassa и уходят Автору только после</tspan><tspan x="988" y="652">того, как вы утвердите результат.</tspan></text>
+<g id="Кнопка_основная_Перейти_к_оплате_ЮKassa">
+<rect id="Фон_9" x="988" y="670" width="396" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись_4" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1186.0" y="695">Перейти к оплате (ЮKassa)</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="07_Мои_заказы_orders_frame" transform="translate(3200,1630)"><text font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#2B2550" x="0" y="-30">07 Мои заказы — /orders</text><defs><linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E2FF"/><stop offset="1" stop-color="#FFE3D1"/></linearGradient></defs>
+<g id="n07_Мои_заказы_orders_2">
+<rect id="Фон" x="0" y="0" width="1440" height="631" fill="#F8F7FF"/>
+<g id="Шапка">
+<rect id="Фон" x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF"/>
+<line id="Нижняя_граница" x1="0" y1="64" x2="1440" y2="64" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Логотип">
+<path id="Искра" transform="translate(32,21) scale(0.9166666666666666)" d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z" fill="#9381FF"/>
+<text id="Название" font-family="Young Serif, Georgia, serif" font-size="24" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="62" y="42">Spark</tspan></text>
+</g>
+<g id="Поиск">
+<rect id="Поле" x="130" y="12" width="440" height="40" rx="20" fill="#F1EFFF"/>
+<text id="Плейсхолдер" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="144" y="38">Поиск по лотам и авторам</tspan></text>
+</g>
+<g id="Навигация">
+<text id="Ссылка_Каталог" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="610" y="38">Каталог</tspan></text>
+<text id="Ссылка_Мои_заказы" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="692" y="38">Мои заказы</tspan></text>
+<text id="Ссылка_Мои_лоты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="798" y="38">Мои лоты</tspan></text>
+<text id="Ссылка_Модерация" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="888" y="38">Модерация</tspan></text>
+</g>
+<g id="Уведомления_колокольчик">
+<rect id="Фон_2" x="1150" y="12" width="40" height="40" rx="20" fill="#F1EFFF"/>
+<path id="Иконка_колокольчик" transform="translate(1158,20)" d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0" fill="none" stroke="#2B2550" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="Счётчик_непрочитанных">
+<rect id="Фон_3" x="1174" y="10" width="20" height="18" rx="9" fill="#6B5BD6" stroke="#FFFFFF" stroke-width="2"/>
+<text id="Число" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle"><tspan x="1184" y="24">3</tspan></text>
+</g>
+</g>
+<g id="Кнопка_основная_Выставить_лот">
+<rect id="Фон_4" x="1206" y="12" width="150" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1281.0" y="37">Выставить лот</tspan></text>
+</g>
+<circle id="Аватар" cx="1390" cy="32" r="18" fill="url(#phGrad)"/>
+</g>
+<text id="Заголовок_Мои_заказы" font-family="Young Serif, Georgia, serif" font-size="34" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="32" y="132">Мои заказы</tspan></text>
+<g id="Вкладки">
+<line id="Разделитель" x1="32" y1="200" x2="1408" y2="200" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Вкладка_активная_Я_покупаю">
+<text id="Подпись_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="44" y="185">Я покупаю</tspan></text>
+<rect id="Индикатор" x="32" y="198" width="99" height="3" rx="1.5" fill="#9381FF"/>
+</g>
+<g id="Вкладка_Я_продаю">
+<text id="Подпись_3" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="147" y="185">Я продаю</tspan></text>
+</g>
+</g>
+<g id="Метки">
+<g id="Метка_Все">
+<rect id="Фон_5" x="32" y="217" width="40" height="22" rx="11" fill="#F1EFFF"/>
+<text id="Подпись_4" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="52.0" y="233">Все</tspan></text>
+</g>
+<g id="Метка_Ждёт_оплаты">
+<rect id="Фон_6" x="80" y="217" width="93" height="22" rx="11" fill="#F1EFFF"/>
+<text id="Подпись_5" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="126.5" y="233">Ждёт оплаты</tspan></text>
+</g>
+<g id="Метка_В_работе">
+<rect id="Фон_7" x="181" y="217" width="73" height="22" rx="11" fill="#F1EFFF"/>
+<text id="Подпись_6" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="217.5" y="233">В работе</tspan></text>
+</g>
+<g id="Метка_Завершён">
+<rect id="Фон_8" x="262" y="217" width="73" height="22" rx="11" fill="#F1EFFF"/>
+<text id="Подпись_7" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="298.5" y="233">Завершён</tspan></text>
+</g>
+<g id="Метка_Отменён">
+<rect id="Фон_9" x="343" y="217" width="67" height="22" rx="11" fill="#F1EFFF"/>
+<text id="Подпись_8" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="376.5" y="233">Отменён</tspan></text>
+</g>
+</g>
+<g id="Таблица">
+<rect id="Рамка" x="32" y="259" width="1376" height="340" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Заголовок_таблицы">
+<rect id="Фон_10" x="33" y="260" width="1374" height="67" rx="15" fill="#F1EFFF"/>
+<rect id="Фон_низ" x="33" y="311" width="1374" height="16" rx="0" fill="#F1EFFF"/>
+<text id="Колонка_превью" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="48" y="287"></tspan></text>
+<text id="Колонка_Лот" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="120" y="287">Лот</tspan></text>
+<text id="Колонка_Категория" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="436" y="287">Категория</tspan></text>
+<text id="Колонка_Статус" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="582" y="287">Статус</tspan></text>
+<text id="Колонка_Этап" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="788" y="287">Этап</tspan></text>
+<text id="Колонка_Сумма" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="1024" y="287">Сумма</tspan></text>
+<text id="Колонка_Действие" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="1150" y="287">Действие</tspan></text>
+</g>
+<g id="Строка_1">
+<line id="Разделитель_2" x1="32" y1="327" x2="1408" y2="327" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Превью">
+<rect id="Фон_11" x="48" y="333" width="56" height="56" rx="12" fill="url(#phGrad)"/>
+</g>
+<text id="Ячейка" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="120" y="365.0">YCH: котик в шляпе</tspan></text>
+<text id="Ячейка_2" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="436" y="365.0">YCH</tspan></text>
+<text id="Ячейка_3" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="582" y="365.0">В работе</tspan></text>
+<text id="Ячейка_4" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="788" y="365.0">Финал — на проверке</tspan></text>
+<text id="Ячейка_5" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="1024" y="365.0">1 260 ₽</tspan></text>
+<g id="Кнопка_Открыть">
+<rect id="Фон_12" x="1150" y="341.0" width="86" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_9" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="1193.0" y="366.0">Открыть</tspan></text>
+</g>
+</g>
+<g id="Строка_2">
+<line id="Разделитель_3" x1="32" y1="395" x2="1408" y2="395" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Превью_2">
+<rect id="Фон_13" x="48" y="401" width="56" height="56" rx="12" fill="url(#phGrad)"/>
+</g>
+<text id="Ячейка_6" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="120" y="433.0">Лесной дух</tspan></text>
+<text id="Ячейка_7" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="436" y="433.0">Адопт</tspan></text>
+<text id="Ячейка_8" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="582" y="433.0">Ждёт оплаты</tspan></text>
+<text id="Ячейка_9" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="788" y="433.0">—</tspan></text>
+<text id="Ячейка_10" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="1024" y="433.0">2 100 ₽</tspan></text>
+<g id="Кнопка_основная_Оплатить">
+<rect id="Фон_14" x="1150" y="409.0" width="94" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись_10" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1197.0" y="434.0">Оплатить</tspan></text>
+</g>
+</g>
+<g id="Строка_3">
+<line id="Разделитель_4" x1="32" y1="463" x2="1408" y2="463" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Превью_3">
+<rect id="Фон_15" x="48" y="469" width="56" height="56" rx="12" fill="url(#phGrad)"/>
+</g>
+<text id="Ячейка_11" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="120" y="501.0">Портрет по пояс</tspan></text>
+<text id="Ячейка_12" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="436" y="501.0">Коммишен</tspan></text>
+<text id="Ячейка_13" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="582" y="501.0">Завершён</tspan></text>
+<text id="Ячейка_14" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="788" y="501.0">—</tspan></text>
+<text id="Ячейка_15" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="1024" y="501.0">3 150 ₽</tspan></text>
+<g id="Кнопка_Оставить_отзыв">
+<rect id="Фон_16" x="1150" y="477.0" width="141" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_11" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="1220.5" y="502.0">Оставить отзыв</tspan></text>
+</g>
+</g>
+<g id="Строка_4">
+<line id="Разделитель_5" x1="32" y1="531" x2="1408" y2="531" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Превью_4">
+<rect id="Фон_17" x="48" y="537" width="56" height="56" rx="12" fill="url(#phGrad)"/>
+</g>
+<text id="Ячейка_16" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="120" y="569.0">Ночная лиса</tspan></text>
+<text id="Ячейка_17" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="436" y="569.0">Адопт</tspan></text>
+<text id="Ячейка_18" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="582" y="569.0">Отменён (не оплачен)</tspan></text>
+<text id="Ячейка_19" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="788" y="569.0">—</tspan></text>
+<text id="Ячейка_20" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="1024" y="569.0">900 ₽</tspan></text>
+<text id="Ячейка_21" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="1150" y="569.0">—</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="08_Заказ_orders_id_frame" transform="translate(4800,1630)"><text font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#2B2550" x="0" y="-30">08 Заказ — /orders/:id</text><defs><linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E2FF"/><stop offset="1" stop-color="#FFE3D1"/></linearGradient></defs>
+<g id="n08_Заказ_orders_id_2">
+<rect id="Фон" x="0" y="0" width="1440" height="1161" fill="#F8F7FF"/>
+<g id="Шапка">
+<rect id="Фон" x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF"/>
+<line id="Нижняя_граница" x1="0" y1="64" x2="1440" y2="64" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Логотип">
+<path id="Искра" transform="translate(32,21) scale(0.9166666666666666)" d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z" fill="#9381FF"/>
+<text id="Название" font-family="Young Serif, Georgia, serif" font-size="24" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="62" y="42">Spark</tspan></text>
+</g>
+<g id="Поиск">
+<rect id="Поле" x="130" y="12" width="440" height="40" rx="20" fill="#F1EFFF"/>
+<text id="Плейсхолдер" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="144" y="38">Поиск по лотам и авторам</tspan></text>
+</g>
+<g id="Навигация">
+<text id="Ссылка_Каталог" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="610" y="38">Каталог</tspan></text>
+<text id="Ссылка_Мои_заказы" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="692" y="38">Мои заказы</tspan></text>
+<text id="Ссылка_Мои_лоты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="798" y="38">Мои лоты</tspan></text>
+<text id="Ссылка_Модерация" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="888" y="38">Модерация</tspan></text>
+</g>
+<g id="Уведомления_колокольчик">
+<rect id="Фон_2" x="1150" y="12" width="40" height="40" rx="20" fill="#F1EFFF"/>
+<path id="Иконка_колокольчик" transform="translate(1158,20)" d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0" fill="none" stroke="#2B2550" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="Счётчик_непрочитанных">
+<rect id="Фон_3" x="1174" y="10" width="20" height="18" rx="9" fill="#6B5BD6" stroke="#FFFFFF" stroke-width="2"/>
+<text id="Число" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle"><tspan x="1184" y="24">3</tspan></text>
+</g>
+</g>
+<g id="Кнопка_основная_Выставить_лот">
+<rect id="Фон_4" x="1206" y="12" width="150" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1281.0" y="37">Выставить лот</tspan></text>
+</g>
+<circle id="Аватар" cx="1390" cy="32" r="18" fill="url(#phGrad)"/>
+</g>
+<g id="Заголовок_заказа">
+<text id="Заголовок_Заказ_1042_YCH_Котик_в_шляпе" font-family="Young Serif, Georgia, serif" font-size="34" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="32" y="132">Заказ #1042 · YCH «Котик в шляпе»</tspan></text>
+<g id="Метка_В_работе">
+<rect id="Фон_5" x="592" y="104" width="73" height="22" rx="11" fill="#F1EFFF"/>
+<text id="Подпись_2" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="628.5" y="120">В работе</tspan></text>
+</g>
+</g>
+<g id="Этапы">
+<g id="Шаг_1_Скетч">
+<rect id="Фон_6" x="32.0" y="152" width="452.0" height="64" rx="16" fill="#F1EFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Текст_1_Скетч" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="48.0" y="179">1. Скетч</tspan></text>
+<text id="Текст_утверждён" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="48.0" y="199">утверждён</tspan></text>
+</g>
+<g id="Шаг_2_Финал">
+<rect id="Фон_7" x="500.0" y="152" width="452.0" height="64" rx="16" fill="#FFFFFF" stroke="#9381FF" stroke-width="1"/>
+<text id="Текст_2_Финал" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="516.0" y="179">2. Финал</tspan></text>
+<text id="Текст_на_проверке_у_Клиента" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="516.0" y="199">на проверке у Клиента</tspan></text>
+</g>
+<g id="Текущий_этап">
+<rect id="Фон_8" x="32" y="236" width="920" height="560" rx="20" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Текст_Этап_Финал_версия_2" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="56" y="279">Этап «Финал» · версия 2</tspan></text>
+<g id="Изображение_Файл_этапа_JPG_PN">
+<rect id="Фон_9" x="56" y="297" width="872" height="340" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_3" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="492.0" y="471.5">Файл этапа (JPG / PNG / WebP, для финала — ZIP / PSD)</tspan></text>
+</g>
+<text id="Текст_Заметка_Автора_исправил" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="56" y="666">Заметка Автора: исправила цвет шляпы, как просили.</tspan></text>
+<g id="Кнопка_основная_Утвердить_этап">
+<rect id="Фон_10" x="56" y="689" width="141" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись_4" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="126.5" y="714">Утвердить этап</tspan></text>
+</g>
+<g id="Кнопка_Запросить_правки_осталось_1_из_2">
+<rect id="Фон_11" x="209" y="689" width="298" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_5" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="358.0" y="714">Запросить правки (осталось 1 из 2)</tspan></text>
+</g>
+<text id="Текст_Автоутверждение_через_6" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="523" y="714">Автоутверждение через 6 дн 23 ч</tspan></text>
+<text id="Текст_Для_Автора_на_этом_месте" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="56" y="758">Для Автора на этом месте: «Загрузить этап» / «Загрузить исправленную версию».</tspan></text>
+</g>
+<g id="Запрос_правок">
+<text id="Текст_Запрос_правок" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="32" y="835">Запрос правок</tspan></text>
+<g id="Текстовая_область_Комментарий">
+<text id="Метка" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="32" y="866">Комментарий</tspan></text>
+<rect id="Поле_ввода" x="32" y="875" width="920" height="110" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="44" y="900">Что исправить (до 2000 символов)</tspan></text>
+</g>
+<g id="Изображение_Вложение-референс_до">
+<rect id="Фон_12" x="32" y="997" width="920" height="80" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_6" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="492.0" y="1041.5">Вложение-референс до 10 МБ</tspan></text>
+</g>
+<g id="Кнопка_основная_Отправить_правки">
+<rect id="Фон_13" x="32" y="1089" width="157" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись_7" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="110.5" y="1114">Отправить правки</tspan></text>
+</g>
+</g>
+</g>
+<g id="Боковая_панель">
+<rect id="Участники_и_сумма" x="984" y="152" width="424" height="190" rx="20" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Текст_Клиент" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="1004" y="186">Клиент</tspan></text>
+<text id="Текст_user42" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="1004" y="208">@user42</tspan></text>
+<text id="Текст_Автор" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="1004" y="238">Автор</tspan></text>
+<text id="Текст_author" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="1004" y="260">@author</tspan></text>
+<text id="Текст_Сумма" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="1004" y="290">Сумма</tspan></text>
+<text id="Текст_1_260_удержано_ЮKass" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="1004" y="312">1 260 ₽ · удержано ЮKassa</tspan></text>
+<text id="Текст_Бриф" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="984" y="375">Бриф</tspan></text>
+<g id="Изображение_Описание_и_референсы">
+<rect id="Фон_14" x="984" y="388" width="424" height="120" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_8" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="1196.0" y="452.5">Описание и референсы Клиента</tspan></text>
+</g>
+<text id="Текст_Журнал_событий" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="984" y="545">Журнал событий</tspan></text>
+<text id="Текст_25_11_14_02_оплачен_H" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="984" y="572">25.11 14:02 — оплачен (HOLD)</tspan></text>
+<text id="Текст_25_11_18_30_Скетч_загр" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="984" y="596">25.11 18:30 — Скетч загружен</tspan></text>
+<text id="Текст_26_11_10_05_Скетч_утве" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="984" y="620">26.11 10:05 — Скетч утверждён</tspan></text>
+<text id="Текст_27_11_12_00_Финал_загр" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="984" y="644">27.11 12:00 — Финал загружен</tspan></text>
+<g id="Спор">
+<rect id="Фон_15" x="984" y="670" width="424" height="132" rx="16" fill="#FFEEDD" stroke="#FFD8BE" stroke-width="1"/>
+<text id="Заголовок" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="1000" y="699">Что-то пошло не так?</tspan></text>
+<text id="Пояснение" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="1000" y="721">Спор можно открыть, если срок выполнения прошёл или Автор</tspan><tspan x="1000" y="738">7 дней не отвечает на правки.</tspan></text>
+<g id="Кнопка_Открыть_спор">
+<rect id="Фон_16" x="1000" y="750" width="392" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_9" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="1196.0" y="775">Открыть спор</tspan></text>
+</g>
+</g>
+<g id="Кнопка_Отменить_заказ_только_Автор">
+<rect id="Фон_17" x="984" y="818" width="424" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_10" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="1196.0" y="843">Отменить заказ (только Автор)</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="09_Мои_лоты_dashboard_lots_frame" transform="translate(0,3031)"><text font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#2B2550" x="0" y="-30">09 Мои лоты — /dashboard/lots</text><defs><linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E2FF"/><stop offset="1" stop-color="#FFE3D1"/></linearGradient></defs>
+<g id="n09_Мои_лоты_dashboard_lots_2">
+<rect id="Фон" x="0" y="0" width="1440" height="685" fill="#F8F7FF"/>
+<g id="Шапка">
+<rect id="Фон" x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF"/>
+<line id="Нижняя_граница" x1="0" y1="64" x2="1440" y2="64" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Логотип">
+<path id="Искра" transform="translate(32,21) scale(0.9166666666666666)" d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z" fill="#9381FF"/>
+<text id="Название" font-family="Young Serif, Georgia, serif" font-size="24" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="62" y="42">Spark</tspan></text>
+</g>
+<g id="Поиск">
+<rect id="Поле" x="130" y="12" width="440" height="40" rx="20" fill="#F1EFFF"/>
+<text id="Плейсхолдер" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="144" y="38">Поиск по лотам и авторам</tspan></text>
+</g>
+<g id="Навигация">
+<text id="Ссылка_Каталог" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="610" y="38">Каталог</tspan></text>
+<text id="Ссылка_Мои_заказы" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="692" y="38">Мои заказы</tspan></text>
+<text id="Ссылка_Мои_лоты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="798" y="38">Мои лоты</tspan></text>
+<text id="Ссылка_Модерация" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="888" y="38">Модерация</tspan></text>
+</g>
+<g id="Уведомления_колокольчик">
+<rect id="Фон_2" x="1150" y="12" width="40" height="40" rx="20" fill="#F1EFFF"/>
+<path id="Иконка_колокольчик" transform="translate(1158,20)" d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0" fill="none" stroke="#2B2550" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="Счётчик_непрочитанных">
+<rect id="Фон_3" x="1174" y="10" width="20" height="18" rx="9" fill="#6B5BD6" stroke="#FFFFFF" stroke-width="2"/>
+<text id="Число" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle"><tspan x="1184" y="24">3</tspan></text>
+</g>
+</g>
+<g id="Кнопка_основная_Выставить_лот">
+<rect id="Фон_4" x="1206" y="12" width="150" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1281.0" y="37">Выставить лот</tspan></text>
+</g>
+<circle id="Аватар" cx="1390" cy="32" r="18" fill="url(#phGrad)"/>
+</g>
+<g id="Меню_кабинета">
+<rect id="Фон_5" x="32" y="96" width="220" height="236" rx="20" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<rect id="Активный_пункт" x="40" y="104" width="204" height="40" rx="12" fill="#F1EFFF"/>
+<text id="Пункт_Мои_лоты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="52" y="129">Мои лоты</tspan></text>
+<text id="Пункт_Создать_лот" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="52" y="173">Создать лот</tspan></text>
+<text id="Пункт_Профиль_и_выплаты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="52" y="217">Профиль и выплаты</tspan></text>
+<text id="Пункт_Портфолио" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="52" y="261">Портфолио</tspan></text>
+<text id="Пункт_Условия_ToS" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="52" y="305">Условия (ToS)</tspan></text>
+</g>
+<g id="Мои_лоты">
+<text id="Заголовок_Мои_лоты" font-family="Young Serif, Georgia, serif" font-size="34" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="284" y="132">Мои лоты</tspan></text>
+<g id="Кнопка_основная_Создать_лот">
+<rect id="Фон_6" x="1268" y="96" width="140" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1338.0" y="121">Создать лот</tspan></text>
+</g>
+<g id="Вкладки">
+<line id="Разделитель" x1="284" y1="192" x2="1408" y2="192" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Вкладка_активная_Все">
+<text id="Подпись_3" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="296" y="177">Все</tspan></text>
+<rect id="Индикатор" x="284" y="190" width="49" height="3" rx="1.5" fill="#9381FF"/>
+</g>
+<g id="Вкладка_Черновики">
+<text id="Подпись_4" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="349" y="177">Черновики</tspan></text>
+</g>
+<g id="Вкладка_На_проверке">
+<text id="Подпись_5" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="447" y="177">На проверке</tspan></text>
+</g>
+<g id="Вкладка_Отклонены">
+<text id="Подпись_6" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="561" y="177">Отклонены</tspan></text>
+</g>
+<g id="Вкладка_Идут">
+<text id="Подпись_7" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="659" y="177">Идут</tspan></text>
+</g>
+<g id="Вкладка_Завершены">
+<text id="Подпись_8" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="718" y="177">Завершены</tspan></text>
+</g>
+</g>
+<g id="Таблица">
+<rect id="Рамка" x="284" y="213" width="1124" height="360" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Заголовок_таблицы">
+<rect id="Фон_7" x="285" y="214" width="1122" height="59" rx="15" fill="#F1EFFF"/>
+<rect id="Фон_низ" x="285" y="257" width="1122" height="16" rx="0" fill="#F1EFFF"/>
+<text id="Колонка_Лот" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="300" y="241">Лот</tspan></text>
+<text id="Колонка_Категория" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="566" y="241">Категория</tspan></text>
+<text id="Колонка_Статус" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="702" y="241">Статус</tspan></text>
+<text id="Колонка_Ставок" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="858" y="241">Ставок</tspan></text>
+<text id="Колонка_Окончание" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="954" y="241">Окончание</tspan></text>
+<text id="Колонка_Действие" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="1100" y="241">Действие</tspan></text>
+</g>
+<g id="Строка_1">
+<line id="Разделитель_2" x1="284" y1="273" x2="1408" y2="273" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="300" y="307.0">Лесной дух</tspan></text>
+<text id="Ячейка_2" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="566" y="307.0">Адопт</tspan></text>
+<text id="Ячейка_3" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="702" y="307.0">Идёт</tspan></text>
+<text id="Ячейка_4" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="858" y="307.0">4</tspan></text>
+<text id="Ячейка_5" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="954" y="307.0">26.11 18:00</tspan></text>
+<g id="Кнопка_Отменить">
+<rect id="Фон_8" x="1100" y="283.0" width="94" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_9" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="1147.0" y="308.0">Отменить</tspan></text>
+</g>
+</g>
+<g id="Строка_2">
+<line id="Разделитель_3" x1="284" y1="333" x2="1408" y2="333" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка_6" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="300" y="367.0">YCH: дуэт на крыше</tspan></text>
+<text id="Ячейка_7" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="566" y="367.0">YCH</tspan></text>
+<text id="Ячейка_8" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="702" y="367.0">На проверке</tspan></text>
+<text id="Ячейка_9" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="858" y="367.0">—</tspan></text>
+<text id="Ячейка_10" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="954" y="367.0">—</tspan></text>
+<text id="Ячейка_11" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="1100" y="367.0">ждёт модератора</tspan></text>
+</g>
+<g id="Строка_3">
+<line id="Разделитель_4" x1="284" y1="393" x2="1408" y2="393" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка_12" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="300" y="427.0">Чиби-скетч</tspan></text>
+<text id="Ячейка_13" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="566" y="427.0">Коммишен</tspan></text>
+<text id="Ячейка_14" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="702" y="427.0">Отклонён</tspan></text>
+<text id="Ячейка_15" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="858" y="427.0">—</tspan></text>
+<text id="Ячейка_16" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="954" y="427.0">—</tspan></text>
+<g id="Кнопка_Исправить">
+<rect id="Фон_9" x="1100" y="403.0" width="102" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_10" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="1151.0" y="428.0">Исправить</tspan></text>
+</g>
+</g>
+<g id="Строка_4">
+<line id="Разделитель_5" x1="284" y1="453" x2="1408" y2="453" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка_17" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="300" y="487.0">Ночная лиса</tspan></text>
+<text id="Ячейка_18" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="566" y="487.0">Адопт</tspan></text>
+<text id="Ячейка_19" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="702" y="487.0">Черновик</tspan></text>
+<text id="Ячейка_20" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="858" y="487.0">—</tspan></text>
+<text id="Ячейка_21" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="954" y="487.0">—</tspan></text>
+<g id="Кнопка_основная_Отправить_на_модерацию">
+<rect id="Фон_10" x="1100" y="463.0" width="204" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись_11" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1202.0" y="488.0">Отправить на модерацию</tspan></text>
+</g>
+</g>
+<g id="Строка_5">
+<line id="Разделитель_6" x1="284" y1="513" x2="1408" y2="513" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка_22" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="300" y="547.0">Портрет по пояс</tspan></text>
+<text id="Ячейка_23" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="566" y="547.0">Коммишен</tspan></text>
+<text id="Ячейка_24" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="702" y="547.0">Завершён</tspan></text>
+<text id="Ячейка_25" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="858" y="547.0">9</tspan></text>
+<text id="Ячейка_26" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="954" y="547.0">20.11 21:00</tspan></text>
+<g id="Кнопка_К_заказу">
+<rect id="Фон_11" x="1100" y="523.0" width="94" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_12" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="1147.0" y="548.0">К заказу</tspan></text>
+</g>
+</g>
+</g>
+<g id="Причина_отказа">
+<rect id="Фон_12" x="284" y="589" width="1124" height="64" rx="20" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Текст_Чиби-скетч_отклонён_Мо" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="300" y="616">«Чиби-скетч» отклонён Модератором</tspan></text>
+<text id="Текст_Причина_превью_не_являю" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="300" y="639">Причина: превью не являются работами автора. Исправьте лот и отправьте снова.</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="10_Создание_лота_dashboard_lots_new_frame" transform="translate(1600,3031)"><text font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#2B2550" x="0" y="-30">10 Создание лота — /dashboard/lots/new</text><defs><linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E2FF"/><stop offset="1" stop-color="#FFE3D1"/></linearGradient></defs>
+<g id="n10_Создание_лота_dashboard_lots_new_2">
+<rect id="Фон" x="0" y="0" width="1440" height="1076" fill="#F8F7FF"/>
+<g id="Шапка">
+<rect id="Фон" x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF"/>
+<line id="Нижняя_граница" x1="0" y1="64" x2="1440" y2="64" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Логотип">
+<path id="Искра" transform="translate(32,21) scale(0.9166666666666666)" d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z" fill="#9381FF"/>
+<text id="Название" font-family="Young Serif, Georgia, serif" font-size="24" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="62" y="42">Spark</tspan></text>
+</g>
+<g id="Поиск">
+<rect id="Поле" x="130" y="12" width="440" height="40" rx="20" fill="#F1EFFF"/>
+<text id="Плейсхолдер" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="144" y="38">Поиск по лотам и авторам</tspan></text>
+</g>
+<g id="Навигация">
+<text id="Ссылка_Каталог" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="610" y="38">Каталог</tspan></text>
+<text id="Ссылка_Мои_заказы" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="692" y="38">Мои заказы</tspan></text>
+<text id="Ссылка_Мои_лоты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="798" y="38">Мои лоты</tspan></text>
+<text id="Ссылка_Модерация" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="888" y="38">Модерация</tspan></text>
+</g>
+<g id="Уведомления_колокольчик">
+<rect id="Фон_2" x="1150" y="12" width="40" height="40" rx="20" fill="#F1EFFF"/>
+<path id="Иконка_колокольчик" transform="translate(1158,20)" d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0" fill="none" stroke="#2B2550" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="Счётчик_непрочитанных">
+<rect id="Фон_3" x="1174" y="10" width="20" height="18" rx="9" fill="#6B5BD6" stroke="#FFFFFF" stroke-width="2"/>
+<text id="Число" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle"><tspan x="1184" y="24">3</tspan></text>
+</g>
+</g>
+<g id="Кнопка_основная_Выставить_лот">
+<rect id="Фон_4" x="1206" y="12" width="150" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1281.0" y="37">Выставить лот</tspan></text>
+</g>
+<circle id="Аватар" cx="1390" cy="32" r="18" fill="url(#phGrad)"/>
+</g>
+<g id="Меню_кабинета">
+<rect id="Фон_5" x="32" y="96" width="220" height="236" rx="20" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Пункт_Мои_лоты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="52" y="129">Мои лоты</tspan></text>
+<rect id="Активный_пункт" x="40" y="148" width="204" height="40" rx="12" fill="#F1EFFF"/>
+<text id="Пункт_Создать_лот" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="52" y="173">Создать лот</tspan></text>
+<text id="Пункт_Профиль_и_выплаты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="52" y="217">Профиль и выплаты</tspan></text>
+<text id="Пункт_Портфолио" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="52" y="261">Портфолио</tspan></text>
+<text id="Пункт_Условия_ToS" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="52" y="305">Условия (ToS)</tspan></text>
+</g>
+<g id="Форма_лота">
+<text id="Заголовок_Новый_лот" font-family="Young Serif, Georgia, serif" font-size="34" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="284" y="132">Новый лот</tspan></text>
+<text id="Текст_Категория" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="284" y="173">Категория</tspan></text>
+<g id="Метки">
+<g id="Метка_Адопт">
+<rect id="Фон_6" x="284" y="183" width="53" height="22" rx="11" fill="#FFD8BE"/>
+<text id="Подпись_2" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="310.5" y="199">Адопт</tspan></text>
+</g>
+<g id="Метка_YCH">
+<rect id="Фон_7" x="345" y="183" width="40" height="22" rx="11" fill="#B8B8FF"/>
+<text id="Подпись_3" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="365.0" y="199">YCH</tspan></text>
+</g>
+<g id="Метка_Коммишен">
+<rect id="Фон_8" x="393" y="183" width="73" height="22" rx="11" fill="#FFEEDD" stroke="#FFD8BE" stroke-width="1"/>
+<text id="Подпись_4" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="429.5" y="199">Коммишен</tspan></text>
+</g>
+</g>
+<g id="Поле_Название">
+<text id="Метка" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="284" y="238">Название</tspan></text>
+<rect id="Поле_ввода" x="284" y="247" width="760" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="296" y="273">до 100 символов</tspan></text>
+</g>
+<g id="Текстовая_область_Описание">
+<text id="Метка_2" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="284" y="314">Описание</tspan></text>
+<rect id="Поле_ввода_2" x="284" y="323" width="760" height="110" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_3" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="296" y="348">Что входит в работу и чего вы не рисуете (до 3000 символов)</tspan></text>
+</g>
+<text id="Текст_Превью_1_6_изображений" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="284" y="460">Превью (1–6 изображений)</tspan></text>
+<g id="Изображение_Добавить">
+<rect id="Фон_9" x="284" y="470" width="112" height="112" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_5" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="340.0" y="530.5">Добавить</tspan></text>
+</g>
+<g id="Изображение_Превью">
+<rect id="Фон_10" x="412" y="470" width="112" height="112" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_6" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="468.0" y="530.5">Превью</tspan></text>
+</g>
+<g id="Изображение_Превью_2">
+<rect id="Фон_11" x="540" y="470" width="112" height="112" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_7" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="596.0" y="530.5">Превью</tspan></text>
+</g>
+<g id="Изображение_Превью_3">
+<rect id="Фон_12" x="668" y="470" width="112" height="112" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_8" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="724.0" y="530.5">Превью</tspan></text>
+</g>
+<g id="Изображение_Превью_4">
+<rect id="Фон_13" x="796" y="470" width="112" height="112" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_9" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="852.0" y="530.5">Превью</tspan></text>
+</g>
+<g id="Изображение_Превью_5">
+<rect id="Фон_14" x="924" y="470" width="112" height="112" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_10" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="980.0" y="530.5">Превью</tspan></text>
+</g>
+<g id="Поле_Теги">
+<text id="Метка_3" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="284" y="611">Теги</tspan></text>
+<rect id="Поле_ввода_3" x="284" y="620" width="760" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_4" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="296" y="646">через запятую</tspan></text>
+</g>
+<g id="Флажок_NSFW-контент">
+<rect id="Квадрат" x="284" y="675" width="18" height="18" rx="5" fill="#FFFFFF" stroke="#9381FF" stroke-width="1.5"/>
+<text id="Подпись_11" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="310" y="689">NSFW-контент</tspan></text>
+</g>
+<g id="Поле_Стартовая_ставка">
+<text id="Метка_4" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="284.0" y="727">Стартовая ставка</tspan></text>
+<rect id="Поле_ввода_4" x="284.0" y="736" width="242.66666666666666" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_5" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="296.0" y="762">500 ₽</tspan></text>
+</g>
+<g id="Поле_Минимальный_шаг">
+<text id="Метка_5" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="542.6666666666666" y="727">Минимальный шаг</tspan></text>
+<rect id="Поле_ввода_5" x="542.6666666666666" y="736" width="242.66666666666666" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_6" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="554.6666666666666" y="762">100 ₽</tspan></text>
+</g>
+<g id="Поле_Цена_выкупа_необязательно">
+<text id="Метка_6" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="801.3333333333333" y="727">Цена выкупа (необязательно)</tspan></text>
+<rect id="Поле_ввода_6" x="801.3333333333333" y="736" width="242.66666666666666" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_7" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="813.3333333333333" y="762">3 000 ₽</tspan></text>
+</g>
+<g id="Поле_Начало_торгов">
+<text id="Метка_7" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="284" y="803">Начало торгов</tspan></text>
+<rect id="Поле_ввода_7" x="284" y="812" width="372.0" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_8" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="296" y="838">26.11.2026 12:00</tspan></text>
+</g>
+<g id="Поле_Окончание_от_1_часа_до_14_суток">
+<text id="Метка_8" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="672.0" y="803">Окончание (от 1 часа до 14 суток)</tspan></text>
+<rect id="Поле_ввода_8" x="672.0" y="812" width="372.0" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_9" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="684.0" y="838">28.11.2026 12:00</tspan></text>
+</g>
+<g id="Предупреждение">
+<rect id="Фон_15" x="284" y="872" width="760" height="64" rx="16" fill="#FFEEDD" stroke="#FFD8BE" stroke-width="1"/>
+<text id="Текст_Перед_отправкой_заполнит" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="300" y="899">Перед отправкой заполните ToS и привяжите способ выплат</tspan></text>
+<text id="Текст_Без_них_кнопка_Отправит" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="300" y="922">Без них кнопка «Отправить на модерацию» недоступна.</tspan></text>
+</g>
+<text id="Текст_Модерация_занимает_до_24" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="284" y="966">Модерация занимает до 24 часов. После одобрения лот нельзя редактировать — только отменить, пока нет</tspan><tspan x="284" y="984">ставок.</tspan></text>
+<g id="Кнопка_Сохранить_черновик">
+<rect id="Фон_16" x="284" y="1004" width="173" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_12" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="370.5" y="1029">Сохранить черновик</tspan></text>
+</g>
+<g id="Кнопка_основная_Отправить_на_модерацию">
+<rect id="Фон_17" x="469" y="1004" width="204" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись_13" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="571.0" y="1029">Отправить на модерацию</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="11_Профиль_и_выплаты_dashboard_profile_frame" transform="translate(3200,3031)"><text font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#2B2550" x="0" y="-30">11 Профиль и выплаты — /dashboard/profile</text><defs><linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E2FF"/><stop offset="1" stop-color="#FFE3D1"/></linearGradient></defs>
+<g id="n11_Профиль_и_выплаты_dashboard_profile_2">
+<rect id="Фон" x="0" y="0" width="1440" height="1186" fill="#F8F7FF"/>
+<g id="Шапка">
+<rect id="Фон" x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF"/>
+<line id="Нижняя_граница" x1="0" y1="64" x2="1440" y2="64" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Логотип">
+<path id="Искра" transform="translate(32,21) scale(0.9166666666666666)" d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z" fill="#9381FF"/>
+<text id="Название" font-family="Young Serif, Georgia, serif" font-size="24" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="62" y="42">Spark</tspan></text>
+</g>
+<g id="Поиск">
+<rect id="Поле" x="130" y="12" width="440" height="40" rx="20" fill="#F1EFFF"/>
+<text id="Плейсхолдер" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="144" y="38">Поиск по лотам и авторам</tspan></text>
+</g>
+<g id="Навигация">
+<text id="Ссылка_Каталог" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="610" y="38">Каталог</tspan></text>
+<text id="Ссылка_Мои_заказы" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="692" y="38">Мои заказы</tspan></text>
+<text id="Ссылка_Мои_лоты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="798" y="38">Мои лоты</tspan></text>
+<text id="Ссылка_Модерация" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="888" y="38">Модерация</tspan></text>
+</g>
+<g id="Уведомления_колокольчик">
+<rect id="Фон_2" x="1150" y="12" width="40" height="40" rx="20" fill="#F1EFFF"/>
+<path id="Иконка_колокольчик" transform="translate(1158,20)" d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0" fill="none" stroke="#2B2550" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="Счётчик_непрочитанных">
+<rect id="Фон_3" x="1174" y="10" width="20" height="18" rx="9" fill="#6B5BD6" stroke="#FFFFFF" stroke-width="2"/>
+<text id="Число" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle"><tspan x="1184" y="24">3</tspan></text>
+</g>
+</g>
+<g id="Кнопка_основная_Выставить_лот">
+<rect id="Фон_4" x="1206" y="12" width="150" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1281.0" y="37">Выставить лот</tspan></text>
+</g>
+<circle id="Аватар" cx="1390" cy="32" r="18" fill="url(#phGrad)"/>
+</g>
+<g id="Меню_кабинета">
+<rect id="Фон_5" x="32" y="96" width="220" height="236" rx="20" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Пункт_Мои_лоты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="52" y="129">Мои лоты</tspan></text>
+<text id="Пункт_Создать_лот" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="52" y="173">Создать лот</tspan></text>
+<rect id="Активный_пункт" x="40" y="192" width="204" height="40" rx="12" fill="#F1EFFF"/>
+<text id="Пункт_Профиль_и_выплаты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="52" y="217">Профиль и выплаты</tspan></text>
+<text id="Пункт_Портфолио" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="52" y="261">Портфолио</tspan></text>
+<text id="Пункт_Условия_ToS" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="52" y="305">Условия (ToS)</tspan></text>
+</g>
+<g id="Форма_профиля">
+<text id="Заголовок_Профиль" font-family="Young Serif, Georgia, serif" font-size="34" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="284" y="132">Профиль</tspan></text>
+<circle id="Аватар_2" cx="324" cy="200" r="40" fill="url(#phGrad)" stroke="#FFFFFF" stroke-width="4"/>
+<g id="Кнопка_Загрузить_аватар">
+<rect id="Фон_6" x="384" y="180" width="157" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="462.5" y="205">Загрузить аватар</tspan></text>
+</g>
+<g id="Изображение_Баннер_профиля">
+<rect id="Фон_7" x="284" y="256" width="760" height="140" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_3" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="664.0" y="330.5">Баннер профиля</tspan></text>
+</g>
+<g id="Поле_Отображаемое_имя">
+<text id="Метка" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="284" y="425">Отображаемое имя</tspan></text>
+<rect id="Поле_ввода" x="284" y="434" width="760" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="296" y="460">Имя автора</tspan></text>
+</g>
+<g id="Поле_Username">
+<text id="Метка_2" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="284" y="501">Username</tspan></text>
+<rect id="Поле_ввода_2" x="284" y="510" width="760" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_3" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="296" y="536">@username</tspan></text>
+</g>
+<g id="Текстовая_область_О_себе">
+<text id="Метка_3" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="284" y="577">О себе</tspan></text>
+<rect id="Поле_ввода_3" x="284" y="586" width="760" height="110" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_4" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="296" y="611">Коротко о себе</tspan></text>
+</g>
+<text id="Текст_Приём_заказов" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="284" y="723">Приём заказов</tspan></text>
+<g id="Метки">
+<g id="Метка_Открыт">
+<rect id="Фон_8" x="284" y="733" width="60" height="22" rx="11" fill="#F1EFFF"/>
+<text id="Подпись_4" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="314.0" y="749">Открыт</tspan></text>
+</g>
+<g id="Метка_Лист_ожидания">
+<rect id="Фон_9" x="352" y="733" width="107" height="22" rx="11" fill="#F1EFFF"/>
+<text id="Подпись_5" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="405.5" y="749">Лист ожидания</tspan></text>
+</g>
+<g id="Метка_Закрыт">
+<rect id="Фон_10" x="467" y="733" width="60" height="22" rx="11" fill="#F1EFFF"/>
+<text id="Подпись_6" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="497.0" y="749">Закрыт</tspan></text>
+</g>
+</g>
+<text id="Текст_Способ_выплат" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="284" y="802">Способ выплат</tspan></text>
+<text id="Текст_Нужен_чтобы_отправлять" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="284" y="830">Нужен, чтобы отправлять лоты на модерацию. Платформа хранит только токен карты от ЮKassa.</tspan></text>
+<g id="Изображение_Виджет_ЮKassa_для_вв">
+<rect id="Фон_11" x="284" y="846" width="760" height="140" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_7" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="664.0" y="920.5">Виджет ЮKassa для ввода банковской карты</tspan></text>
+</g>
+<g id="Флажок_Или_кошелёк_ЮMoney">
+<rect id="Квадрат" x="284" y="1001" width="18" height="18" rx="5" fill="#FFFFFF" stroke="#9381FF" stroke-width="1.5"/>
+<text id="Подпись_8" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="310" y="1015">Или кошелёк ЮMoney</tspan></text>
+</g>
+<g id="Поле_Номер_кошелька_ЮMoney">
+<text id="Метка_4" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="284" y="1045">Номер кошелька ЮMoney</tspan></text>
+<rect id="Поле_ввода_4" x="284" y="1054" width="760" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_5" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="296" y="1080">4100 …</tspan></text>
+</g>
+<g id="Кнопка_основная_Сохранить">
+<rect id="Фон_12" x="284" y="1114" width="102" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись_9" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="335.0" y="1139">Сохранить</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="12_Портфолио_dashboard_portfolio_frame" transform="translate(4800,3031)"><text font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#2B2550" x="0" y="-30">12 Портфолио — /dashboard/portfolio</text><defs><linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E2FF"/><stop offset="1" stop-color="#FFE3D1"/></linearGradient></defs>
+<g id="n12_Портфолио_dashboard_portfolio_2">
+<rect id="Фон" x="0" y="0" width="1440" height="864" fill="#F8F7FF"/>
+<g id="Шапка">
+<rect id="Фон" x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF"/>
+<line id="Нижняя_граница" x1="0" y1="64" x2="1440" y2="64" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Логотип">
+<path id="Искра" transform="translate(32,21) scale(0.9166666666666666)" d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z" fill="#9381FF"/>
+<text id="Название" font-family="Young Serif, Georgia, serif" font-size="24" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="62" y="42">Spark</tspan></text>
+</g>
+<g id="Поиск">
+<rect id="Поле" x="130" y="12" width="440" height="40" rx="20" fill="#F1EFFF"/>
+<text id="Плейсхолдер" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="144" y="38">Поиск по лотам и авторам</tspan></text>
+</g>
+<g id="Навигация">
+<text id="Ссылка_Каталог" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="610" y="38">Каталог</tspan></text>
+<text id="Ссылка_Мои_заказы" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="692" y="38">Мои заказы</tspan></text>
+<text id="Ссылка_Мои_лоты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="798" y="38">Мои лоты</tspan></text>
+<text id="Ссылка_Модерация" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="888" y="38">Модерация</tspan></text>
+</g>
+<g id="Уведомления_колокольчик">
+<rect id="Фон_2" x="1150" y="12" width="40" height="40" rx="20" fill="#F1EFFF"/>
+<path id="Иконка_колокольчик" transform="translate(1158,20)" d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0" fill="none" stroke="#2B2550" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="Счётчик_непрочитанных">
+<rect id="Фон_3" x="1174" y="10" width="20" height="18" rx="9" fill="#6B5BD6" stroke="#FFFFFF" stroke-width="2"/>
+<text id="Число" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle"><tspan x="1184" y="24">3</tspan></text>
+</g>
+</g>
+<g id="Кнопка_основная_Выставить_лот">
+<rect id="Фон_4" x="1206" y="12" width="150" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1281.0" y="37">Выставить лот</tspan></text>
+</g>
+<circle id="Аватар" cx="1390" cy="32" r="18" fill="url(#phGrad)"/>
+</g>
+<g id="Меню_кабинета">
+<rect id="Фон_5" x="32" y="96" width="220" height="236" rx="20" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Пункт_Мои_лоты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="52" y="129">Мои лоты</tspan></text>
+<text id="Пункт_Создать_лот" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="52" y="173">Создать лот</tspan></text>
+<text id="Пункт_Профиль_и_выплаты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="52" y="217">Профиль и выплаты</tspan></text>
+<rect id="Активный_пункт" x="40" y="236" width="204" height="40" rx="12" fill="#F1EFFF"/>
+<text id="Пункт_Портфолио" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="52" y="261">Портфолио</tspan></text>
+<text id="Пункт_Условия_ToS" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="52" y="305">Условия (ToS)</tspan></text>
+</g>
+<g id="Портфолио">
+<text id="Заголовок_Портфолио" font-family="Young Serif, Georgia, serif" font-size="34" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="284" y="132">Портфолио</tspan></text>
+<g id="Кнопка_основная_Добавить_работу">
+<rect id="Фон_6" x="1228" y="96" width="180" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1318.0" y="121">Добавить работу</tspan></text>
+</g>
+<g id="Работа_1">
+<g id="Изображение_Изображение">
+<rect id="Фон_7" x="284.0" y="160" width="269.0" height="269.0" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_3" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="418.5" y="299.0">Изображение</tspan></text>
+</g>
+<text id="Текст_Название_работы" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="284.0" y="452.0">Название работы</tspan></text>
+<g id="Кнопка_Изменить">
+<rect id="Фон_8" x="284.0" y="465.0" width="130.5" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_4" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="349.25" y="490.0">Изменить</tspan></text>
+</g>
+<g id="Кнопка_Удалить">
+<rect id="Фон_9" x="422.5" y="465.0" width="130.5" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_5" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="487.75" y="490.0">Удалить</tspan></text>
+</g>
+</g>
+<g id="Работа_2">
+<g id="Изображение_Изображение_2">
+<rect id="Фон_10" x="569.0" y="160" width="269.0" height="269.0" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_6" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="703.5" y="299.0">Изображение</tspan></text>
+</g>
+<text id="Текст_Название_работы_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="569.0" y="452.0">Название работы</tspan></text>
+<g id="Кнопка_Изменить_2">
+<rect id="Фон_11" x="569.0" y="465.0" width="130.5" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_7" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="634.25" y="490.0">Изменить</tspan></text>
+</g>
+<g id="Кнопка_Удалить_2">
+<rect id="Фон_12" x="707.5" y="465.0" width="130.5" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_8" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="772.75" y="490.0">Удалить</tspan></text>
+</g>
+</g>
+<g id="Работа_3">
+<g id="Изображение_Изображение_3">
+<rect id="Фон_13" x="854.0" y="160" width="269.0" height="269.0" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_9" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="988.5" y="299.0">Изображение</tspan></text>
+</g>
+<text id="Текст_Название_работы_3" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="854.0" y="452.0">Название работы</tspan></text>
+<g id="Кнопка_Изменить_3">
+<rect id="Фон_14" x="854.0" y="465.0" width="130.5" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_10" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="919.25" y="490.0">Изменить</tspan></text>
+</g>
+<g id="Кнопка_Удалить_3">
+<rect id="Фон_15" x="992.5" y="465.0" width="130.5" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_11" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="1057.75" y="490.0">Удалить</tspan></text>
+</g>
+</g>
+<g id="Работа_4">
+<g id="Изображение_Изображение_4">
+<rect id="Фон_16" x="1139.0" y="160" width="269.0" height="269.0" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_12" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="1273.5" y="299.0">Изображение</tspan></text>
+</g>
+<text id="Текст_Название_работы_4" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="1139.0" y="452.0">Название работы</tspan></text>
+<g id="Кнопка_Изменить_4">
+<rect id="Фон_17" x="1139.0" y="465.0" width="130.5" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_13" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="1204.25" y="490.0">Изменить</tspan></text>
+</g>
+<g id="Кнопка_Удалить_4">
+<rect id="Фон_18" x="1277.5" y="465.0" width="130.5" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_14" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="1342.75" y="490.0">Удалить</tspan></text>
+</g>
+</g>
+<g id="Работа_5">
+<g id="Изображение_Изображение_5">
+<rect id="Фон_19" x="284.0" y="496" width="269.0" height="269.0" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_15" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="418.5" y="635.0">Изображение</tspan></text>
+</g>
+<text id="Текст_Название_работы_5" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="284.0" y="788.0">Название работы</tspan></text>
+<g id="Кнопка_Изменить_5">
+<rect id="Фон_20" x="284.0" y="801.0" width="130.5" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_16" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="349.25" y="826.0">Изменить</tspan></text>
+</g>
+<g id="Кнопка_Удалить_5">
+<rect id="Фон_21" x="422.5" y="801.0" width="130.5" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_17" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="487.75" y="826.0">Удалить</tspan></text>
+</g>
+</g>
+<g id="Работа_6">
+<g id="Изображение_Изображение_6">
+<rect id="Фон_22" x="569.0" y="496" width="269.0" height="269.0" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_18" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="703.5" y="635.0">Изображение</tspan></text>
+</g>
+<text id="Текст_Название_работы_6" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="569.0" y="788.0">Название работы</tspan></text>
+<g id="Кнопка_Изменить_6">
+<rect id="Фон_23" x="569.0" y="801.0" width="130.5" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_19" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="634.25" y="826.0">Изменить</tspan></text>
+</g>
+<g id="Кнопка_Удалить_6">
+<rect id="Фон_24" x="707.5" y="801.0" width="130.5" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_20" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="772.75" y="826.0">Удалить</tspan></text>
+</g>
+</g>
+<g id="Работа_7">
+<g id="Изображение_Изображение_7">
+<rect id="Фон_25" x="854.0" y="496" width="269.0" height="269.0" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_21" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="988.5" y="635.0">Изображение</tspan></text>
+</g>
+<text id="Текст_Название_работы_7" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="854.0" y="788.0">Название работы</tspan></text>
+<g id="Кнопка_Изменить_7">
+<rect id="Фон_26" x="854.0" y="801.0" width="130.5" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_22" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="919.25" y="826.0">Изменить</tspan></text>
+</g>
+<g id="Кнопка_Удалить_7">
+<rect id="Фон_27" x="992.5" y="801.0" width="130.5" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_23" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="1057.75" y="826.0">Удалить</tspan></text>
+</g>
+</g>
+<g id="Работа_8">
+<g id="Изображение_Изображение_8">
+<rect id="Фон_28" x="1139.0" y="496" width="269.0" height="269.0" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_24" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="1273.5" y="635.0">Изображение</tspan></text>
+</g>
+<text id="Текст_Название_работы_8" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="1139.0" y="788.0">Название работы</tspan></text>
+<g id="Кнопка_Изменить_8">
+<rect id="Фон_29" x="1139.0" y="801.0" width="130.5" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_25" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="1204.25" y="826.0">Изменить</tspan></text>
+</g>
+<g id="Кнопка_Удалить_8">
+<rect id="Фон_30" x="1277.5" y="801.0" width="130.5" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_26" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="1342.75" y="826.0">Удалить</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="13_Условия_ToS_dashboard_tos_frame" transform="translate(0,4457)"><text font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#2B2550" x="0" y="-30">13 Условия ToS — /dashboard/tos</text><defs><linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E2FF"/><stop offset="1" stop-color="#FFE3D1"/></linearGradient></defs>
+<g id="n13_Условия_ToS_dashboard_tos_2">
+<rect id="Фон" x="0" y="0" width="1440" height="827" fill="#F8F7FF"/>
+<g id="Шапка">
+<rect id="Фон" x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF"/>
+<line id="Нижняя_граница" x1="0" y1="64" x2="1440" y2="64" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Логотип">
+<path id="Искра" transform="translate(32,21) scale(0.9166666666666666)" d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z" fill="#9381FF"/>
+<text id="Название" font-family="Young Serif, Georgia, serif" font-size="24" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="62" y="42">Spark</tspan></text>
+</g>
+<g id="Поиск">
+<rect id="Поле" x="130" y="12" width="440" height="40" rx="20" fill="#F1EFFF"/>
+<text id="Плейсхолдер" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="144" y="38">Поиск по лотам и авторам</tspan></text>
+</g>
+<g id="Навигация">
+<text id="Ссылка_Каталог" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="610" y="38">Каталог</tspan></text>
+<text id="Ссылка_Мои_заказы" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="692" y="38">Мои заказы</tspan></text>
+<text id="Ссылка_Мои_лоты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="798" y="38">Мои лоты</tspan></text>
+<text id="Ссылка_Модерация" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="888" y="38">Модерация</tspan></text>
+</g>
+<g id="Уведомления_колокольчик">
+<rect id="Фон_2" x="1150" y="12" width="40" height="40" rx="20" fill="#F1EFFF"/>
+<path id="Иконка_колокольчик" transform="translate(1158,20)" d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0" fill="none" stroke="#2B2550" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="Счётчик_непрочитанных">
+<rect id="Фон_3" x="1174" y="10" width="20" height="18" rx="9" fill="#6B5BD6" stroke="#FFFFFF" stroke-width="2"/>
+<text id="Число" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle"><tspan x="1184" y="24">3</tspan></text>
+</g>
+</g>
+<g id="Кнопка_основная_Выставить_лот">
+<rect id="Фон_4" x="1206" y="12" width="150" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1281.0" y="37">Выставить лот</tspan></text>
+</g>
+<circle id="Аватар" cx="1390" cy="32" r="18" fill="url(#phGrad)"/>
+</g>
+<g id="Меню_кабинета">
+<rect id="Фон_5" x="32" y="96" width="220" height="236" rx="20" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Пункт_Мои_лоты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="52" y="129">Мои лоты</tspan></text>
+<text id="Пункт_Создать_лот" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="52" y="173">Создать лот</tspan></text>
+<text id="Пункт_Профиль_и_выплаты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="52" y="217">Профиль и выплаты</tspan></text>
+<text id="Пункт_Портфолио" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="52" y="261">Портфолио</tspan></text>
+<rect id="Активный_пункт" x="40" y="280" width="204" height="40" rx="12" fill="#F1EFFF"/>
+<text id="Пункт_Условия_ToS" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="52" y="305">Условия (ToS)</tspan></text>
+</g>
+<g id="Форма_ToS">
+<text id="Заголовок_Условия_ToS_текущая_версия_3" font-family="Young Serif, Georgia, serif" font-size="34" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="284" y="132">Условия (ToS) · текущая версия 3</tspan></text>
+<g id="Поле_Срок_выполнения_дней_не_больше_90">
+<text id="Метка" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="284.0" y="173">Срок выполнения, дней (не больше 90)</tspan></text>
+<rect id="Поле_ввода" x="284.0" y="182" width="364.0" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="296.0" y="208">30</tspan></text>
+</g>
+<g id="Поле_Правок_на_этап">
+<text id="Метка_2" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="664.0" y="173">Правок на этап</tspan></text>
+<rect id="Поле_ввода_2" x="664.0" y="182" width="364.0" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_3" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="676.0" y="208">2</tspan></text>
+</g>
+<g id="Поле_Права_на_работу">
+<text id="Метка_3" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="1044.0" y="173">Права на работу</tspan></text>
+<rect id="Поле_ввода_3" x="1044.0" y="182" width="364.0" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_4" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="1056.0" y="208">Личное использование ▾</tspan></text>
+</g>
+<g id="Текстовая_область_Текст_условий">
+<text id="Метка_4" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="284" y="249">Текст условий</tspan></text>
+<rect id="Поле_ввода_4" x="284" y="258" width="1124" height="220" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_5" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="296" y="283">Что рисую и не рисую, порядок работы, правила использования</tspan></text>
+</g>
+<text id="Текст_Сохранение_создаёт_новую" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="284" y="504">Сохранение создаёт новую версию. Заказы, уже выигранные по старой версии, работают по своим условиям.</tspan></text>
+<g id="Кнопка_основная_Сохранить_как_версию_4">
+<rect id="Фон_6" x="284" y="522" width="204" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="386.0" y="547">Сохранить как версию 4</tspan></text>
+</g>
+<text id="Текст_История_версий" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="284" y="601">История версий</tspan></text>
+<g id="Таблица">
+<rect id="Рамка" x="284" y="619" width="1124" height="176" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Заголовок_таблицы">
+<rect id="Фон_7" x="285" y="620" width="1122" height="43" rx="15" fill="#F1EFFF"/>
+<rect id="Фон_низ" x="285" y="647" width="1122" height="16" rx="0" fill="#F1EFFF"/>
+<text id="Колонка_Версия" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="300" y="647">Версия</tspan></text>
+<text id="Колонка_Срок" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="516" y="647">Срок</tspan></text>
+<text id="Колонка_Правок" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="732" y="647">Правок</tspan></text>
+<text id="Колонка_Создана" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="948" y="647">Создана</tspan></text>
+</g>
+<g id="Строка_1">
+<line id="Разделитель" x1="284" y1="663" x2="1408" y2="663" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="300" y="689.0">3 (текущая)</tspan></text>
+<text id="Ячейка_2" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="516" y="689.0">30 дней</tspan></text>
+<text id="Ячейка_3" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="732" y="689.0">2</tspan></text>
+<text id="Ячейка_4" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="948" y="689.0">10.11.2026</tspan></text>
+</g>
+<g id="Строка_2">
+<line id="Разделитель_2" x1="284" y1="707" x2="1408" y2="707" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка_5" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="300" y="733.0">2</tspan></text>
+<text id="Ячейка_6" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="516" y="733.0">21 день</tspan></text>
+<text id="Ячейка_7" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="732" y="733.0">2</tspan></text>
+<text id="Ячейка_8" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="948" y="733.0">01.10.2026</tspan></text>
+</g>
+<g id="Строка_3">
+<line id="Разделитель_3" x1="284" y1="751" x2="1408" y2="751" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка_9" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="300" y="777.0">1</tspan></text>
+<text id="Ячейка_10" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="516" y="777.0">14 дней</tspan></text>
+<text id="Ячейка_11" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="732" y="777.0">1</tspan></text>
+<text id="Ячейка_12" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="948" y="777.0">12.09.2026</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="14_Модерация_лотов_moderation_frame" transform="translate(1600,4457)"><text font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#2B2550" x="0" y="-30">14 Модерация лотов — /moderation</text><defs><linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E2FF"/><stop offset="1" stop-color="#FFE3D1"/></linearGradient></defs>
+<g id="n14_Модерация_лотов_moderation_2">
+<rect id="Фон" x="0" y="0" width="1440" height="1063" fill="#F8F7FF"/>
+<g id="Шапка">
+<rect id="Фон" x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF"/>
+<line id="Нижняя_граница" x1="0" y1="64" x2="1440" y2="64" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Логотип">
+<path id="Искра" transform="translate(32,21) scale(0.9166666666666666)" d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z" fill="#9381FF"/>
+<text id="Название" font-family="Young Serif, Georgia, serif" font-size="24" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="62" y="42">Spark</tspan></text>
+</g>
+<g id="Поиск">
+<rect id="Поле" x="130" y="12" width="440" height="40" rx="20" fill="#F1EFFF"/>
+<text id="Плейсхолдер" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="144" y="38">Поиск по лотам и авторам</tspan></text>
+</g>
+<g id="Навигация">
+<text id="Ссылка_Каталог" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="610" y="38">Каталог</tspan></text>
+<text id="Ссылка_Мои_заказы" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="692" y="38">Мои заказы</tspan></text>
+<text id="Ссылка_Мои_лоты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="798" y="38">Мои лоты</tspan></text>
+<text id="Ссылка_Модерация" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="888" y="38">Модерация</tspan></text>
+</g>
+<g id="Уведомления_колокольчик">
+<rect id="Фон_2" x="1150" y="12" width="40" height="40" rx="20" fill="#F1EFFF"/>
+<path id="Иконка_колокольчик" transform="translate(1158,20)" d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0" fill="none" stroke="#2B2550" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="Счётчик_непрочитанных">
+<rect id="Фон_3" x="1174" y="10" width="20" height="18" rx="9" fill="#6B5BD6" stroke="#FFFFFF" stroke-width="2"/>
+<text id="Число" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle"><tspan x="1184" y="24">3</tspan></text>
+</g>
+</g>
+<g id="Кнопка_основная_Выставить_лот">
+<rect id="Фон_4" x="1206" y="12" width="150" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1281.0" y="37">Выставить лот</tspan></text>
+</g>
+<circle id="Аватар" cx="1390" cy="32" r="18" fill="url(#phGrad)"/>
+</g>
+<g id="Очередь">
+<g id="Вкладки">
+<line id="Разделитель" x1="32" y1="136" x2="412" y2="136" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Вкладка_активная_Лоты_7">
+<text id="Подпись_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="44" y="121">Лоты (7)</tspan></text>
+<rect id="Индикатор" x="32" y="134" width="91" height="3" rx="1.5" fill="#9381FF"/>
+</g>
+<g id="Вкладка_Споры_2">
+<text id="Подпись_3" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="139" y="121">Споры (2)</tspan></text>
+</g>
+</g>
+<g id="Лот_в_очереди_1">
+<rect id="Фон_5" x="32" y="153" width="380" height="76" rx="16" fill="#F1EFFF" stroke="#9381FF" stroke-width="1"/>
+<g id="Изображение">
+<rect id="Фон_6" x="44" y="165" width="68" height="52" rx="12" fill="url(#phGrad)"/>
+</g>
+<text id="Текст_YCH_дуэт_на_крыше_au" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="124" y="182">«YCH: дуэт на крыше» @author</tspan></text>
+<text id="Текст_отправлен_2_ч_назад_ос" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="124" y="208">отправлен 2 ч назад · осталось 22 ч</tspan></text>
+</g>
+<g id="Лот_в_очереди_2">
+<rect id="Фон_7" x="32" y="241" width="380" height="76" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Изображение_2">
+<rect id="Фон_8" x="44" y="253" width="68" height="52" rx="12" fill="url(#phGrad)"/>
+</g>
+<text id="Текст_Лесной_дух_2_mira" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="124" y="270">«Лесной дух 2» @mira</tspan></text>
+<text id="Текст_отправлен_2_ч_назад_ос_2" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="124" y="296">отправлен 2 ч назад · осталось 22 ч</tspan></text>
+</g>
+<g id="Лот_в_очереди_3">
+<rect id="Фон_9" x="32" y="329" width="380" height="76" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Изображение_3">
+<rect id="Фон_10" x="44" y="341" width="68" height="52" rx="12" fill="url(#phGrad)"/>
+</g>
+<text id="Текст_Портрет_artist3" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="124" y="358">«Портрет» @artist3</tspan></text>
+<text id="Текст_отправлен_2_ч_назад_ос_3" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="124" y="384">отправлен 2 ч назад · осталось 22 ч</tspan></text>
+</g>
+<g id="Лот_в_очереди_4">
+<rect id="Фон_11" x="32" y="417" width="380" height="76" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Изображение_4">
+<rect id="Фон_12" x="44" y="429" width="68" height="52" rx="12" fill="url(#phGrad)"/>
+</g>
+<text id="Текст_Ночная_лиса_fox" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="124" y="446">«Ночная лиса» @fox</tspan></text>
+<text id="Текст_отправлен_2_ч_назад_ос_4" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="124" y="472">отправлен 2 ч назад · осталось 22 ч</tspan></text>
+</g>
+<g id="Лот_в_очереди_5">
+<rect id="Фон_13" x="32" y="505" width="380" height="76" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Изображение_5">
+<rect id="Фон_14" x="44" y="517" width="68" height="52" rx="12" fill="url(#phGrad)"/>
+</g>
+<text id="Текст_Чиби_neko" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="124" y="534">«Чиби» @neko</tspan></text>
+<text id="Текст_отправлен_2_ч_назад_ос_5" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="124" y="560">отправлен 2 ч назад · осталось 22 ч</tspan></text>
+</g>
+</g>
+<g id="Карточка_проверки">
+<g id="Метка_YCH">
+<rect id="Фон_15" x="444" y="96" width="40" height="22" rx="11" fill="#B8B8FF"/>
+<text id="Подпись_4" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="464.0" y="112">YCH</tspan></text>
+</g>
+<g id="Метка_SFW">
+<rect id="Фон_16" x="492" y="96" width="40" height="22" rx="11" fill="#F1EFFF"/>
+<text id="Подпись_5" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="512.0" y="112">SFW</tspan></text>
+</g>
+<text id="Текст_YCH_дуэт_на_крыше" font-family="Young Serif, Georgia, serif" font-size="28" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="444" y="159">YCH: дуэт на крыше</tspan></text>
+<text id="Текст_author_ToS_v3_выпла" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="444" y="187">@author · ToS v3 · выплаты: карта привязана</tspan></text>
+<g id="Изображение_Превью_1">
+<rect id="Фон_17" x="444.0" y="207" width="310.6666666666667" height="200" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_6" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="599.3333333333334" y="311.5">Превью 1</tspan></text>
+</g>
+<g id="Изображение_Превью_2">
+<rect id="Фон_18" x="770.6666666666667" y="207" width="310.6666666666667" height="200" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_7" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="926.0000000000001" y="311.5">Превью 2</tspan></text>
+</g>
+<g id="Изображение_Превью_3">
+<rect id="Фон_19" x="1097.3333333333335" y="207" width="310.6666666666667" height="200" rx="12" fill="url(#phGrad)"/>
+<text id="Подпись_8" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6E6799" text-anchor="middle"><tspan x="1252.6666666666667" y="311.5">Превью 3</tspan></text>
+</g>
+<text id="Текст_Описание_лота_что_входи" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="444" y="438">Описание лота: что входит в работу, чего автор не рисует.</tspan></text>
+<g id="Таблица">
+<rect id="Рамка" x="444" y="455" width="964" height="200" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Заголовок_таблицы">
+<rect id="Фон_20" x="445" y="456" width="962" height="39" rx="15" fill="#F1EFFF"/>
+<rect id="Фон_низ" x="445" y="479" width="962" height="16" rx="0" fill="#F1EFFF"/>
+<text id="Колонка_Параметр" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="460" y="483">Параметр</tspan></text>
+<text id="Колонка_Значение" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="776" y="483">Значение</tspan></text>
+</g>
+<g id="Строка_1">
+<line id="Разделитель_2" x1="444" y1="495" x2="1408" y2="495" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="460" y="519.0">Торги</tspan></text>
+<text id="Ячейка_2" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="776" y="519.0">26.11 12:00 — 28.11 12:00</tspan></text>
+</g>
+<g id="Строка_2">
+<line id="Разделитель_3" x1="444" y1="535" x2="1408" y2="535" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка_3" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="460" y="559.0">Стартовая ставка / шаг</tspan></text>
+<text id="Ячейка_4" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="776" y="559.0">500 ₽ / 100 ₽</tspan></text>
+</g>
+<g id="Строка_3">
+<line id="Разделитель_4" x1="444" y1="575" x2="1408" y2="575" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка_5" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="460" y="599.0">Выкуп</tspan></text>
+<text id="Ячейка_6" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="776" y="599.0">3 000 ₽</tspan></text>
+</g>
+<g id="Строка_4">
+<line id="Разделитель_5" x1="444" y1="615" x2="1408" y2="615" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка_7" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="460" y="639.0">Теги</tspan></text>
+<text id="Ячейка_8" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="776" y="639.0">дуэт, крыша, ночь</tspan></text>
+</g>
+</g>
+<text id="Текст_Критерии" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="444" y="692">Критерии</tspan></text>
+<g id="Флажок_Превью_собственные_работы_автора">
+<rect id="Квадрат" x="444" y="706" width="18" height="18" rx="5" fill="#FFFFFF" stroke="#9381FF" stroke-width="1.5"/>
+<text id="Подпись_9" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="470" y="720">Превью — собственные работы автора</tspan></text>
+</g>
+<g id="Флажок_Категория_соответствует_содержанию">
+<rect id="Квадрат_2" x="444" y="736" width="18" height="18" rx="5" fill="#FFFFFF" stroke="#9381FF" stroke-width="1.5"/>
+<text id="Подпись_10" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="470" y="750">Категория соответствует содержанию</tspan></text>
+</g>
+<g id="Флажок_NSFW_отмечен_верно">
+<rect id="Квадрат_3" x="444" y="766" width="18" height="18" rx="5" fill="#FFFFFF" stroke="#9381FF" stroke-width="1.5"/>
+<text id="Подпись_11" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="470" y="780">NSFW отмечен верно</tspan></text>
+</g>
+<g id="Флажок_В_описании_указано_что_входит_в_работу">
+<rect id="Квадрат_4" x="444" y="796" width="18" height="18" rx="5" fill="#FFFFFF" stroke="#9381FF" stroke-width="1.5"/>
+<text id="Подпись_12" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="470" y="810">В описании указано, что входит в работу</tspan></text>
+</g>
+<g id="Флажок_Контент_не_нарушает_правила">
+<rect id="Квадрат_5" x="444" y="826" width="18" height="18" rx="5" fill="#FFFFFF" stroke="#9381FF" stroke-width="1.5"/>
+<text id="Подпись_13" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="470" y="840">Контент не нарушает правила</tspan></text>
+</g>
+<g id="Текстовая_область_Причина_отказа_обязательна_при_отклонении">
+<text id="Метка" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="444" y="876">Причина отказа (обязательна при отклонении)</tspan></text>
+<rect id="Поле_ввода" x="444" y="885" width="964" height="90" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="456" y="910">Например: превью не являются работами автора</tspan></text>
+</g>
+<g id="Кнопка_основная_Одобрить">
+<rect id="Фон_21" x="444" y="991" width="160" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись_14" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="524.0" y="1016">Одобрить</tspan></text>
+</g>
+<g id="Кнопка_Отклонить">
+<rect id="Фон_22" x="616" y="991" width="160" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_15" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="696.0" y="1016">Отклонить</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="15_Уведомления_notifications_frame" transform="translate(3200,4457)"><text font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#2B2550" x="0" y="-30">15 Уведомления — /notifications</text><defs><linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E2FF"/><stop offset="1" stop-color="#FFE3D1"/></linearGradient></defs>
+<g id="n15_Уведомления_notifications_2">
+<rect id="Фон" x="0" y="0" width="1440" height="865" fill="#F8F7FF"/>
+<g id="Шапка">
+<rect id="Фон" x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF"/>
+<line id="Нижняя_граница" x1="0" y1="64" x2="1440" y2="64" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Логотип">
+<path id="Искра" transform="translate(32,21) scale(0.9166666666666666)" d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z" fill="#9381FF"/>
+<text id="Название" font-family="Young Serif, Georgia, serif" font-size="24" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="62" y="42">Spark</tspan></text>
+</g>
+<g id="Поиск">
+<rect id="Поле" x="130" y="12" width="440" height="40" rx="20" fill="#F1EFFF"/>
+<text id="Плейсхолдер" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="144" y="38">Поиск по лотам и авторам</tspan></text>
+</g>
+<g id="Навигация">
+<text id="Ссылка_Каталог" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="610" y="38">Каталог</tspan></text>
+<text id="Ссылка_Мои_заказы" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="692" y="38">Мои заказы</tspan></text>
+<text id="Ссылка_Мои_лоты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="798" y="38">Мои лоты</tspan></text>
+<text id="Ссылка_Модерация" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="888" y="38">Модерация</tspan></text>
+</g>
+<g id="Уведомления_колокольчик">
+<rect id="Фон_2" x="1150" y="12" width="40" height="40" rx="20" fill="#F1EFFF"/>
+<path id="Иконка_колокольчик" transform="translate(1158,20)" d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0" fill="none" stroke="#2B2550" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="Счётчик_непрочитанных">
+<rect id="Фон_3" x="1174" y="10" width="20" height="18" rx="9" fill="#6B5BD6" stroke="#FFFFFF" stroke-width="2"/>
+<text id="Число" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle"><tspan x="1184" y="24">3</tspan></text>
+</g>
+</g>
+<g id="Кнопка_основная_Выставить_лот">
+<rect id="Фон_4" x="1206" y="12" width="150" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1281.0" y="37">Выставить лот</tspan></text>
+</g>
+<circle id="Аватар" cx="1390" cy="32" r="18" fill="url(#phGrad)"/>
+</g>
+<g id="Уведомления">
+<text id="Заголовок_Уведомления" font-family="Young Serif, Georgia, serif" font-size="34" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="290.0" y="132">Уведомления</tspan></text>
+<g id="Кнопка_Отметить_все_прочитанными">
+<rect id="Фон_5" x="930.0" y="98" width="220" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="1040.0" y="123">Отметить все прочитанными</tspan></text>
+</g>
+<g id="Вкладки">
+<line id="Разделитель" x1="290.0" y1="196" x2="1150.0" y2="196" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Вкладка_активная_Все">
+<text id="Подпись_3" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="302.0" y="181">Все</tspan></text>
+<rect id="Индикатор" x="290.0" y="194" width="49" height="3" rx="1.5" fill="#9381FF"/>
+</g>
+<g id="Вкладка_Непрочитанные_3">
+<text id="Подпись_4" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="355.0" y="181">Непрочитанные (3)</tspan></text>
+</g>
+</g>
+<g id="Уведомление_1">
+<rect id="Фон_6" x="290.0" y="213" width="860" height="96" rx="16" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<circle id="Непрочитано" cx="312.0" cy="239" r="5" fill="#6B5BD6"/>
+<text id="Заголовок" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="330.0" y="245">Вашу ставку перебили</tspan></text>
+<text id="Время" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="end"><tspan x="1130.0" y="244">5 мин назад</tspan></text>
+<text id="Текст" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="330.0" y="269">«Лесной дух»: новая ставка 1 400 ₽. До конца торгов 12 мин.</tspan></text>
+<g id="Кнопка_Перейти_к_лоту">
+<rect id="Фон_7" x="989.0" y="257" width="141" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_5" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="1059.5" y="282">Перейти к лоту</tspan></text>
+</g>
+</g>
+<g id="Уведомление_2">
+<rect id="Фон_8" x="290.0" y="321" width="860" height="96" rx="16" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<circle id="Непрочитано_2" cx="312.0" cy="347" r="5" fill="#6B5BD6"/>
+<text id="Заголовок_2" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="330.0" y="353">Вы выиграли аукцион</tspan></text>
+<text id="Время_2" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="end"><tspan x="1130.0" y="352">1 ч назад</tspan></text>
+<text id="Текст_2" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="330.0" y="377">«YCH: котик в шляпе» — оплатите до 27.11 14:00, иначе заказ отменится.</tspan></text>
+<g id="Кнопка_Оплатить">
+<rect id="Фон_9" x="1036.0" y="365" width="94" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_6" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="1083.0" y="390">Оплатить</tspan></text>
+</g>
+</g>
+<g id="Уведомление_3">
+<rect id="Фон_10" x="290.0" y="429" width="860" height="96" rx="16" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<circle id="Непрочитано_3" cx="312.0" cy="455" r="5" fill="#6B5BD6"/>
+<text id="Заголовок_3" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="330.0" y="461">Этап загружен</tspan></text>
+<text id="Время_3" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="end"><tspan x="1130.0" y="460">3 ч назад</tspan></text>
+<text id="Текст_3" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="330.0" y="485">Автор загрузил «Финал» по заказу #1042. Проверьте и утвердите или запросите</tspan><tspan x="330.0" y="503">правки.</tspan></text>
+<g id="Кнопка_Открыть_заказ">
+<rect id="Фон_11" x="997.0" y="473" width="133" height="40" rx="12" fill="#FFFFFF" stroke="#B8B8FF" stroke-width="1"/>
+<text id="Подпись_7" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="middle"><tspan x="1063.5" y="498">Открыть заказ</tspan></text>
+</g>
+</g>
+<g id="Уведомление_4">
+<rect id="Фон_12" x="290.0" y="537" width="860" height="96" rx="16" fill="#F8F7FF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Заголовок_4" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="330.0" y="569">Лот одобрен</tspan></text>
+<text id="Время_4" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="end"><tspan x="1130.0" y="568">вчера</tspan></text>
+<text id="Текст_4" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="330.0" y="593">«Ночная лиса» прошёл модерацию, торги начнутся 26.11 в 12:00.</tspan></text>
+</g>
+<g id="Уведомление_5">
+<rect id="Фон_13" x="290.0" y="645" width="860" height="96" rx="16" fill="#F8F7FF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Заголовок_5" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="330.0" y="677">Спор решён</tspan></text>
+<text id="Время_5" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="end"><tspan x="1130.0" y="676">2 дня назад</tspan></text>
+<text id="Текст_5" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="330.0" y="701">Модератор продлил срок по заказу #1031 на 7 дней.</tspan></text>
+</g>
+<g id="Настройки_писем">
+<rect id="Фон_14" x="290.0" y="761" width="860" height="72" rx="16" fill="#F1EFFF"/>
+<g id="Флажок_Дублировать_важные_уведомления_на_почту">
+<rect id="Квадрат" x="310.0" y="776" width="18" height="18" rx="5" fill="#9381FF" stroke="#9381FF" stroke-width="1.5"/>
+<text id="Подпись_8" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="336.0" y="790">Дублировать важные уведомления на почту</tspan></text>
+</g>
+<text id="Пояснение" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="336.0" y="814">Письма об оплате, возврате и выплате приходят всегда.</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="16_Модерация_спор_moderation_tab_disputes_frame" transform="translate(4800,4457)"><text font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#2B2550" x="0" y="-30">16 Модерация: спор — /moderation?tab=disputes</text><defs><linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E2FF"/><stop offset="1" stop-color="#FFE3D1"/></linearGradient></defs>
+<g id="n16_Модерация_спор_moderation_tab_disputes_2">
+<rect id="Фон" x="0" y="0" width="1440" height="1043" fill="#F8F7FF"/>
+<g id="Шапка">
+<rect id="Фон" x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF"/>
+<line id="Нижняя_граница" x1="0" y1="64" x2="1440" y2="64" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Логотип">
+<path id="Искра" transform="translate(32,21) scale(0.9166666666666666)" d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z" fill="#9381FF"/>
+<text id="Название" font-family="Young Serif, Georgia, serif" font-size="24" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="62" y="42">Spark</tspan></text>
+</g>
+<g id="Поиск">
+<rect id="Поле" x="130" y="12" width="440" height="40" rx="20" fill="#F1EFFF"/>
+<text id="Плейсхолдер" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="144" y="38">Поиск по лотам и авторам</tspan></text>
+</g>
+<g id="Навигация">
+<text id="Ссылка_Каталог" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="610" y="38">Каталог</tspan></text>
+<text id="Ссылка_Мои_заказы" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="692" y="38">Мои заказы</tspan></text>
+<text id="Ссылка_Мои_лоты" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="798" y="38">Мои лоты</tspan></text>
+<text id="Ссылка_Модерация" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="888" y="38">Модерация</tspan></text>
+</g>
+<g id="Уведомления_колокольчик">
+<rect id="Фон_2" x="1150" y="12" width="40" height="40" rx="20" fill="#F1EFFF"/>
+<path id="Иконка_колокольчик" transform="translate(1158,20)" d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0" fill="none" stroke="#2B2550" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="Счётчик_непрочитанных">
+<rect id="Фон_3" x="1174" y="10" width="20" height="18" rx="9" fill="#6B5BD6" stroke="#FFFFFF" stroke-width="2"/>
+<text id="Число" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle"><tspan x="1184" y="24">3</tspan></text>
+</g>
+</g>
+<g id="Кнопка_основная_Выставить_лот">
+<rect id="Фон_4" x="1206" y="12" width="150" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="1281.0" y="37">Выставить лот</tspan></text>
+</g>
+<circle id="Аватар" cx="1390" cy="32" r="18" fill="url(#phGrad)"/>
+</g>
+<g id="Очередь_споров">
+<g id="Вкладки">
+<line id="Разделитель" x1="32" y1="136" x2="412" y2="136" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Вкладка_Лоты_7">
+<text id="Подпись_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="44" y="121">Лоты (7)</tspan></text>
+</g>
+<g id="Вкладка_активная_Споры_2">
+<text id="Подпись_3" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="134" y="121">Споры (2)</tspan></text>
+<rect id="Индикатор" x="122" y="134" width="99" height="3" rx="1.5" fill="#9381FF"/>
+</g>
+</g>
+<g id="Спор_в_очереди_1">
+<rect id="Фон_5" x="32" y="153" width="380" height="76" rx="16" fill="#F1EFFF" stroke="#9381FF" stroke-width="1"/>
+<text id="Текст_Заказ_1042_YCH" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="48" y="182">Заказ #1042 · YCH</tspan></text>
+<text id="Текст_срок_выполнения_прошёл" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="48" y="208">срок выполнения прошёл · осталось 41 ч</tspan></text>
+</g>
+<g id="Спор_в_очереди_2">
+<rect id="Фон_6" x="32" y="241" width="380" height="76" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Текст_Заказ_0987_Коммишен" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="48" y="270">Заказ #0987 · Коммишен</tspan></text>
+<text id="Текст_нет_ответа_на_правки_7_д" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="48" y="296">нет ответа на правки 7 дн · осталось 12 ч</tspan></text>
+</g>
+</g>
+<g id="Карточка_спора">
+<g id="Метка_YCH">
+<rect id="Фон_7" x="444" y="96" width="40" height="22" rx="11" fill="#B8B8FF"/>
+<text id="Подпись_4" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="464.0" y="112">YCH</tspan></text>
+</g>
+<g id="Метка_Спор_открыт">
+<rect id="Фон_8" x="492" y="96" width="93" height="22" rx="11" fill="#F1EFFF"/>
+<text id="Подпись_5" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="middle"><tspan x="538.5" y="112">Спор открыт</tspan></text>
+</g>
+<text id="Текст_Спор_по_заказу_1042" font-family="Young Serif, Georgia, serif" font-size="28" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="444" y="159">Спор по заказу #1042</tspan></text>
+<text id="Текст_Клиент_user42_Автор" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="444" y="187">Клиент @user42 · Автор @author · 1 260 ₽ удержано ЮKassa · решить до 29.11 14:00</tspan></text>
+<g id="Позиции_сторон">
+<rect id="Фон_Причина_Клиента" x="444.0" y="211" width="474.0" height="150" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Текст_Причина_Клиента" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="460.0" y="240">Причина Клиента</tspan></text>
+<text id="Текст_Срок_выполнения_прошёл_2" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="460.0" y="265">Срок выполнения прошёл 25.11, финал так и не загружен. Автор</tspan><tspan x="460.0" y="283">не отвечает в заказе.</tspan></text>
+<rect id="Фон_Объяснение_Автора" x="934.0" y="211" width="474.0" height="150" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Текст_Объяснение_Автора" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="950.0" y="240">Объяснение Автора</tspan></text>
+<text id="Текст_Заболела_финал_будет_го" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="950.0" y="265">Заболела, финал будет готов за 3–4 дня. Скетч утверждён,</tspan><tspan x="950.0" y="283">работа в процессе.</tspan></text>
+</g>
+<text id="Текст_История_заказа" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="444" y="398">История заказа</tspan></text>
+<g id="Таблица">
+<rect id="Рамка" x="444" y="411" width="964" height="240" rx="16" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<g id="Заголовок_таблицы">
+<rect id="Фон_9" x="445" y="412" width="962" height="39" rx="15" fill="#F1EFFF"/>
+<rect id="Фон_низ" x="445" y="435" width="962" height="16" rx="0" fill="#F1EFFF"/>
+<text id="Колонка_Когда" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="460" y="439">Когда</tspan></text>
+<text id="Колонка_Событие" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E6799" text-anchor="start"><tspan x="676" y="439">Событие</tspan></text>
+</g>
+<g id="Строка_1">
+<line id="Разделитель_2" x1="444" y1="451" x2="1408" y2="451" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="460" y="475.0">20.11 14:02</tspan></text>
+<text id="Ячейка_2" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="676" y="475.0">Оплачен, деньги удержаны (HOLD)</tspan></text>
+</g>
+<g id="Строка_2">
+<line id="Разделитель_3" x1="444" y1="491" x2="1408" y2="491" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка_3" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="460" y="515.0">21.11 18:30</tspan></text>
+<text id="Ячейка_4" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="676" y="515.0">Скетч загружен</tspan></text>
+</g>
+<g id="Строка_3">
+<line id="Разделитель_4" x1="444" y1="531" x2="1408" y2="531" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка_5" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="460" y="555.0">22.11 10:05</tspan></text>
+<text id="Ячейка_6" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="676" y="555.0">Скетч утверждён</tspan></text>
+</g>
+<g id="Строка_4">
+<line id="Разделитель_5" x1="444" y1="571" x2="1408" y2="571" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка_7" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="460" y="595.0">25.11 23:59</tspan></text>
+<text id="Ячейка_8" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="676" y="595.0">Срок выполнения истёк</tspan></text>
+</g>
+<g id="Строка_5">
+<line id="Разделитель_6" x1="444" y1="611" x2="1408" y2="611" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Ячейка_9" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="460" y="635.0">27.11 14:00</tspan></text>
+<text id="Ячейка_10" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="676" y="635.0">Клиент открыл спор</tspan></text>
+</g>
+</g>
+<text id="Текст_Решение" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2550" text-anchor="start"><tspan x="444" y="688">Решение</tspan></text>
+<g id="Флажок_Вернуть_деньги_Клиенту_REFUND_заказ_отменяется">
+<rect id="Квадрат" x="444" y="702" width="18" height="18" rx="5" fill="#FFFFFF" stroke="#9381FF" stroke-width="1.5"/>
+<text id="Подпись_6" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="470" y="716">Вернуть деньги Клиенту (REFUND, заказ отменяется)</tspan></text>
+</g>
+<g id="Флажок_Продолжить_заказ_и_продлить_срок">
+<rect id="Квадрат_2" x="444" y="734" width="18" height="18" rx="5" fill="#9381FF" stroke="#9381FF" stroke-width="1.5"/>
+<text id="Подпись_7" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2550" text-anchor="start"><tspan x="470" y="748">Продолжить заказ и продлить срок</tspan></text>
+</g>
+<g id="Поле_Продлить_на_дней">
+<text id="Метка" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="444" y="780">Продлить на, дней</tspan></text>
+<rect id="Поле_ввода" x="444" y="789" width="240" height="40" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_2" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="456" y="815">7</tspan></text>
+</g>
+<g id="Текстовая_область_Комментарий_для_сторон_обязателен">
+<text id="Метка_2" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#2B2550" text-anchor="start"><tspan x="444" y="856">Комментарий для сторон (обязателен)</tspan></text>
+<rect id="Поле_ввода_2" x="444" y="865" width="964" height="90" rx="10" fill="#FFFFFF" stroke="#E6E3FA" stroke-width="1"/>
+<text id="Плейсхолдер_3" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#6E6799" text-anchor="start"><tspan x="456" y="890">Почему принято это решение</tspan></text>
+</g>
+<g id="Кнопка_основная_Вынести_решение">
+<rect id="Фон_10" x="444" y="971" width="200" height="40" rx="12" fill="#6B5BD6"/>
+<text id="Подпись_8" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle"><tspan x="544.0" y="996">Вынести решение</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</svg>

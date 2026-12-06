@@ -1,0 +1,16 @@
+.env
+node_modules/
+dist/
+coverage/
+*.log
+frontend/test-results/
+frontend/playwright-report/
+.DS_Store
+
+# Инструкции и документация — только локально, в репозиторий не пушатся
+AGENTS.md
+CLAUDE.md
+README.md
+docs/*
+!docs/design/
+.claude/

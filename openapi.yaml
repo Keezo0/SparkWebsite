@@ -1,0 +1,2094 @@
+openapi: 3.1.0
+info:
+  title: Spark API
+  version: 0.1.0
+  description: |
+    REST API платформы аукционов для художников Spark (SPEC 3.3, раздел 8).
+
+    Соглашения:
+    - Префикс всех путей — `/api/v1`.
+    - Все суммы (`Money`) — целые **копейки** (int64). В БД хранятся как numeric(12,2).
+    - Все даты — RFC 3339 в UTC. Дедлайны считает сервер; клиент показывает таймер
+      от серверных значений с поправкой на `server_time` (FR-AUC-07).
+    - Ошибки — единый формат `Error` (`code`, `message` на русском, `details`).
+    - Аутентификация: access-токен (15 мин) в заголовке `Authorization: Bearer …`;
+      refresh-токен (7 дней) — httpOnly-cookie `refresh_token`. Запросы, которые
+      используют cookie (`/auth/refresh`, `/auth/logout`), защищены от CSRF:
+      заголовок `X-CSRF-Token` должен совпадать с cookie `csrf_token` (double submit).
+    - Пагинация — по курсору: `cursor` из `next_cursor` предыдущей страницы.
+servers:
+  - url: /api/v1
+
+tags:
+  - name: auth
+  - name: me
+  - name: artists
+  - name: portfolio
+  - name: tos
+  - name: lots
+  - name: bids
+  - name: orders
+  - name: moderation
+  - name: files
+  - name: payments
+  - name: notifications
+  - name: realtime
+  - name: system
+
+security:
+  - bearerAuth: []
+
+paths:
+  /healthz:
+    get:
+      tags: [system]
+      summary: Проверка живости (NFR-06). Отдаётся без префикса /api/v1 тоже.
+      security: []
+      responses:
+        "200":
+          description: Сервис работает
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: { type: string, enum: [ok] }
+
+  # ---------------------------------------------------------------- auth
+  /auth/register:
+    post:
+      tags: [auth]
+      summary: Регистрация (FR-AUTH-01). Отправляет письмо подтверждения (FR-NOT-06).
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RegisterRequest" }
+      responses:
+        "201":
+          description: Аккаунт создан, пользователь вошёл. Ставит cookie refresh_token и csrf_token.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AuthResponse" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "409":
+          description: "Email или username заняты (code: EMAIL_TAKEN | USERNAME_TAKEN)"
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /auth/login:
+    post:
+      tags: [auth]
+      summary: Вход по email и паролю (FR-AUTH-02). Ограничение частоты (NFR-02).
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LoginRequest" }
+      responses:
+        "200":
+          description: Успешный вход. Ставит cookie refresh_token и csrf_token.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AuthResponse" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401":
+          description: "Неверный email или пароль (code: INVALID_CREDENTIALS)"
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+  /auth/refresh:
+    post:
+      tags: [auth]
+      summary: Новый access-токен по refresh-cookie (ротация refresh-токена).
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/CsrfHeader"
+      responses:
+        "200":
+          description: Новая пара токенов
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AuthResponse" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /auth/logout:
+    post:
+      tags: [auth]
+      summary: Выход — аннулирует refresh-токен и стирает cookie (FR-AUTH-02).
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/CsrfHeader"
+      responses:
+        "204": { description: Вышли }
+  /auth/verify-email:
+    post:
+      tags: [auth]
+      summary: Подтверждение email по токену из письма (ссылка живёт 24 часа, FR-NOT-06).
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: { type: string }
+      responses:
+        "204": { description: Адрес подтверждён }
+        "400":
+          description: "Ссылка недействительна или истекла (code: TOKEN_INVALID | TOKEN_EXPIRED)"
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /email/unsubscribe:
+    get:
+      tags: [notifications]
+      summary: Отключение писем по ссылке из письма (FR-NOT-05). Письма о деньгах продолжают приходить.
+      security: []
+      parameters:
+        - name: token
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        "303":
+          description: Перенаправление на страницу /notifications?unsubscribed=1
+        "400": { $ref: "#/components/responses/ValidationError" }
+
+  # ---------------------------------------------------------------- me
+  /me:
+    get:
+      tags: [me]
+      summary: Свой профиль
+      responses:
+        "200":
+          description: Профиль
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Me" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    patch:
+      tags: [me]
+      summary: Изменить профиль, способ выплат и настройку писем (FR-PROF-01, FR-PAY-05, FR-NOT-05)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/UpdateMeRequest" }
+      responses:
+        "200":
+          description: Обновлённый профиль
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Me" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "409":
+          description: "Username занят (code: USERNAME_TAKEN)"
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /me/lots:
+    get:
+      tags: [lots]
+      summary: Мои лоты во всех статусах, включая черновики и отклонённые (FR-LOT-03, экран 09)
+      parameters:
+        - name: status
+          in: query
+          schema: { $ref: "#/components/schemas/LotStatus" }
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Страница лотов
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MyLotPage" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  # ---------------------------------------------------------------- portfolio
+  /me/portfolio:
+    get:
+      tags: [portfolio]
+      summary: Мои работы портфолио
+      parameters:
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Страница работ
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PortfolioPage" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      tags: [portfolio]
+      summary: Добавить работу (FR-PROF-02). Файл предварительно загружается через POST /files.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PortfolioItemInput" }
+      responses:
+        "201":
+          description: Работа добавлена
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PortfolioItem" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /me/portfolio/{itemId}:
+    parameters:
+      - name: itemId
+        in: path
+        required: true
+        schema: { $ref: "#/components/schemas/Id" }
+    patch:
+      tags: [portfolio]
+      summary: Изменить работу
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PortfolioItemPatch" }
+      responses:
+        "200":
+          description: Изменено
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PortfolioItem" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [portfolio]
+      summary: Удалить работу
+      responses:
+        "204": { description: Удалено }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  # ---------------------------------------------------------------- tos
+  /me/tos:
+    get:
+      tags: [tos]
+      summary: История версий своих ToS, новые сверху (экран 13)
+      responses:
+        "200":
+          description: Версии
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/TosVersion" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      tags: [tos]
+      summary: Сохранить ToS — всегда создаёт новую версию (FR-PROF-04)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TosInput" }
+      responses:
+        "201":
+          description: Создана новая версия
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TosVersion" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  # ---------------------------------------------------------------- artists
+  /artists/{username}:
+    parameters:
+      - $ref: "#/components/parameters/Username"
+    get:
+      tags: [artists]
+      summary: Публичный профиль Автора (FR-PROF-01)
+      security: []
+      responses:
+        "200":
+          description: Профиль
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ArtistProfile" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /artists/{username}/portfolio:
+    parameters:
+      - $ref: "#/components/parameters/Username"
+    get:
+      tags: [portfolio]
+      summary: Портфолио Автора, 24 работы на страницу (FR-PROF-02)
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: Страница работ
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PortfolioPage" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /artists/{username}/reviews:
+    parameters:
+      - $ref: "#/components/parameters/Username"
+    get:
+      tags: [artists]
+      summary: Отзывы об Авторе (FR-REV-01)
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Страница отзывов
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ReviewPage" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /artists/{username}/tos:
+    parameters:
+      - $ref: "#/components/parameters/Username"
+    get:
+      tags: [tos]
+      summary: Актуальная версия ToS Автора
+      security: []
+      responses:
+        "200":
+          description: Текущая версия
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TosVersion" }
+        "404":
+          description: "Автор не найден или ToS не заполнены (code: NOT_FOUND | TOS_NOT_SET)"
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+
+  # ---------------------------------------------------------------- lots
+  /lots:
+    get:
+      tags: [lots]
+      summary: Каталог (FR-CAT-01…04). По умолчанию — ACTIVE и SCHEDULED, сортировка ending_soon.
+      security: []
+      parameters:
+        - name: category
+          in: query
+          schema: { $ref: "#/components/schemas/LotCategory" }
+        - name: sort
+          in: query
+          schema: { $ref: "#/components/schemas/LotSort" }
+        - name: q
+          in: query
+          description: Полнотекстовый поиск по названию лота и username Автора (FR-CAT-03)
+          schema: { type: string, maxLength: 100 }
+        - name: price_min
+          in: query
+          schema: { $ref: "#/components/schemas/Money" }
+        - name: price_max
+          in: query
+          schema: { $ref: "#/components/schemas/Money" }
+        - name: has_buyout
+          in: query
+          schema: { type: boolean }
+        - name: tags
+          in: query
+          description: Теги через запятую
+          schema: { type: string }
+        - name: content
+          in: query
+          schema: { $ref: "#/components/schemas/ContentFilter" }
+        - name: artist
+          in: query
+          description: Только лоты этого Автора (вкладка «Лоты» в профиле)
+          schema: { type: string }
+        - $ref: "#/components/parameters/Cursor"
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 48, default: 24 }
+      responses:
+        "200":
+          description: Страница каталога
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LotPage" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+    post:
+      tags: [lots]
+      summary: Создать лот — черновик (FR-LOT-01)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LotInput" }
+      responses:
+        "201":
+          description: Черновик создан
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LotDetail" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /lots/{lotId}:
+    parameters:
+      - $ref: "#/components/parameters/LotId"
+    get:
+      tags: [lots]
+      summary: Лот (FR-LOT-04). DRAFT, PENDING_REVIEW, REJECTED видны только владельцу и Модератору.
+      security: [{}, { bearerAuth: [] }]
+      responses:
+        "200":
+          description: Лот
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LotDetail" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    patch:
+      tags: [lots]
+      summary: Изменить лот — только в DRAFT или REJECTED (REJECTED → DRAFT), FR-LOT-03
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LotInput" }
+      responses:
+        "200":
+          description: Изменено
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LotDetail" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/InvalidState" }
+  /lots/{lotId}/submit:
+    parameters:
+      - $ref: "#/components/parameters/LotId"
+    post:
+      tags: [lots]
+      summary: Отправить на модерацию DRAFT → PENDING_REVIEW (FR-AUTH-03, FR-AUTH-04)
+      responses:
+        "200":
+          description: Лот отправлен
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LotDetail" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409":
+          description: "Не заполнены ToS или способ выплат, либо неверный статус (code: TOS_REQUIRED | PAYOUT_REQUIRED | INVALID_STATE)"
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /lots/{lotId}/cancel:
+    parameters:
+      - $ref: "#/components/parameters/LotId"
+    post:
+      tags: [lots]
+      summary: Отменить лот — DRAFT, PENDING_REVIEW, SCHEDULED или ACTIVE без ставок (FR-LOT-03)
+      responses:
+        "200":
+          description: Лот отменён
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LotDetail" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409":
+          description: "Есть ставки или неверный статус (code: HAS_BIDS | INVALID_STATE)"
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /lots/{lotId}/tos-accept:
+    parameters:
+      - $ref: "#/components/parameters/LotId"
+    post:
+      tags: [tos]
+      summary: Принять актуальную ToS Автора для этого лота (FR-PROF-05)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tos_version_id]
+              properties:
+                tos_version_id: { $ref: "#/components/schemas/Id" }
+      responses:
+        "204": { description: Принято }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409":
+          description: "Версия устарела — Автор обновил ToS (code: TOS_OUTDATED)"
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /lots/{lotId}/bids:
+    parameters:
+      - $ref: "#/components/parameters/LotId"
+    get:
+      tags: [bids]
+      summary: История ставок, новые сверху
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Страница ставок
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BidPage" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    post:
+      tags: [bids]
+      summary: Ставка (FR-AUC-01/02/04). Ставка на сумму выкупа работает как выкуп (FR-AUC-03).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BidRequest" }
+      responses:
+        "201":
+          description: Ставка принята
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BidResult" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403":
+          description: "Нельзя ставить на свой лот или ToS не принята (code: OWN_LOT | TOS_NOT_ACCEPTED)"
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409":
+          description: |
+            Цена устарела, вы уже лидер или торги не идут
+            (code: STALE_PRICE | ALREADY_LEADER | AUCTION_NOT_ACTIVE).
+            Для STALE_PRICE `details` — `StalePriceDetails` с актуальной ценой.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+  /lots/{lotId}/buyout:
+    parameters:
+      - $ref: "#/components/parameters/LotId"
+    post:
+      tags: [bids]
+      summary: Мгновенный выкуп — лот → BOUGHT_OUT, создаётся заказ (FR-AUC-03, FR-ORD-01)
+      responses:
+        "201":
+          description: Лот выкуплен
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BuyoutResult" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403":
+          description: "code: OWN_LOT | TOS_NOT_ACCEPTED"
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409":
+          description: "Выкуп недоступен (code: NO_BUYOUT | AUCTION_NOT_ACTIVE)"
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+
+  # ---------------------------------------------------------------- orders
+  /orders:
+    get:
+      tags: [orders]
+      summary: Мои заказы — «Я покупаю» (role=buyer) и «Я продаю» (role=artist)
+      parameters:
+        - name: role
+          in: query
+          required: true
+          schema: { $ref: "#/components/schemas/OrderRole" }
+        - name: status
+          in: query
+          schema: { $ref: "#/components/schemas/OrderStatus" }
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Страница заказов
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OrderPage" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /orders/{orderId}:
+    parameters:
+      - $ref: "#/components/parameters/OrderId"
+    get:
+      tags: [orders]
+      summary: Заказ с этапами, правками, брифом и журналом. Не участнику и не Модератору — 404 (FR-ORD-09).
+      responses:
+        "200":
+          description: Заказ
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OrderDetail" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /orders/{orderId}/brief:
+    parameters:
+      - $ref: "#/components/parameters/OrderId"
+    put:
+      tags: [orders]
+      summary: Сохранить бриф — YCH и Коммишен, только в AWAITING_PAYMENT, только Клиент (FR-ORD-02)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BriefInput" }
+      responses:
+        "200":
+          description: Бриф сохранён
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OrderDetail" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/InvalidState" }
+  /orders/{orderId}/pay:
+    parameters:
+      - $ref: "#/components/parameters/OrderId"
+    post:
+      tags: [payments]
+      summary: Создать сделку и платёж в ЮKassa, вернуть ссылку на оплату (FR-PAY-01, FR-PAY-06)
+      responses:
+        "200":
+          description: Ссылка на страницу оплаты ЮKassa
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PayResult" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409":
+          description: "Бриф не заполнен, срок оплаты истёк или неверный статус (code: BRIEF_REQUIRED | PAYMENT_DEADLINE_PASSED | INVALID_STATE)"
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "502": { $ref: "#/components/responses/ProviderError" }
+  /orders/{orderId}/stages/{stageId}/submit:
+    parameters:
+      - $ref: "#/components/parameters/OrderId"
+      - $ref: "#/components/parameters/StageId"
+    post:
+      tags: [orders]
+      summary: Автор загружает файл этапа → SUBMITTED (FR-ORD-05)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/StageSubmitInput" }
+      responses:
+        "200":
+          description: Этап загружен
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OrderDetail" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/InvalidState" }
+  /orders/{orderId}/stages/{stageId}/approve:
+    parameters:
+      - $ref: "#/components/parameters/OrderId"
+      - $ref: "#/components/parameters/StageId"
+    post:
+      tags: [orders]
+      summary: Клиент утверждает этап → APPROVED; последний — заказ COMPLETED и выплата (FR-ORD-06/07)
+      responses:
+        "200":
+          description: Этап утверждён
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OrderDetail" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/InvalidState" }
+  /orders/{orderId}/stages/{stageId}/revisions:
+    parameters:
+      - $ref: "#/components/parameters/OrderId"
+      - $ref: "#/components/parameters/StageId"
+    post:
+      tags: [orders]
+      summary: Клиент запрашивает правки → REVISION_REQUESTED (FR-ORD-06)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RevisionInput" }
+      responses:
+        "200":
+          description: Правки запрошены
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OrderDetail" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409":
+          description: "Лимит правок исчерпан или правки недоступны (code: REVISION_LIMIT | INVALID_STATE)"
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /orders/{orderId}/cancel:
+    parameters:
+      - $ref: "#/components/parameters/OrderId"
+    post:
+      tags: [orders]
+      summary: Автор отменяет заказ IN_PROGRESS с причиной, Клиенту полный возврат (FR-ORD-08)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string, minLength: 1, maxLength: 2000 }
+      responses:
+        "200":
+          description: Заказ отменён, возврат запущен
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OrderDetail" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/InvalidState" }
+        "502": { $ref: "#/components/responses/ProviderError" }
+  /orders/{orderId}/dispute:
+    parameters:
+      - $ref: "#/components/parameters/OrderId"
+    post:
+      tags: [orders]
+      summary: Клиент открывает спор (FR-ORD-11)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DisputeInput" }
+      responses:
+        "201":
+          description: Спор открыт, заказ в DISPUTE
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OrderDetail" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409":
+          description: |
+            Спор пока недоступен или уже открыт (code: DISPUTE_NOT_AVAILABLE | DISPUTE_ALREADY_OPEN).
+            Для DISPUTE_NOT_AVAILABLE в details.available_at — когда станет доступен.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /orders/{orderId}/dispute/reply:
+    parameters:
+      - $ref: "#/components/parameters/OrderId"
+    put:
+      tags: [orders]
+      summary: Объяснение Автора по открытому спору (FR-ORD-11)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text: { type: string, minLength: 1, maxLength: 2000 }
+      responses:
+        "200":
+          description: Объяснение сохранено
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OrderDetail" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/InvalidState" }
+  /orders/{orderId}/review:
+    parameters:
+      - $ref: "#/components/parameters/OrderId"
+    post:
+      tags: [orders]
+      summary: Отзыв Клиента по заказу COMPLETED, один на заказ (FR-REV-01)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ReviewInput" }
+      responses:
+        "201":
+          description: Отзыв сохранён
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Review" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409":
+          description: "Отзыв уже есть или заказ не завершён (code: REVIEW_EXISTS | INVALID_STATE)"
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+
+  # ---------------------------------------------------------------- moderation
+  /moderation/lots:
+    get:
+      tags: [moderation]
+      summary: Очередь лотов PENDING_REVIEW в порядке отправки (FR-AUTH-04). Только Модератор.
+      parameters:
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Очередь
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ModerationLotPage" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /moderation/lots/{lotId}/approve:
+    parameters:
+      - $ref: "#/components/parameters/LotId"
+    post:
+      tags: [moderation]
+      summary: Одобрить — SCHEDULED или ACTIVE со сдвигом старта (FR-AUTH-04)
+      responses:
+        "200":
+          description: Лот одобрен
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LotDetail" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/InvalidState" }
+  /moderation/lots/{lotId}/reject:
+    parameters:
+      - $ref: "#/components/parameters/LotId"
+    post:
+      tags: [moderation]
+      summary: Отклонить с обязательной причиной → REJECTED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string, minLength: 1, maxLength: 2000 }
+      responses:
+        "200":
+          description: Лот отклонён
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LotDetail" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/InvalidState" }
+  /moderation/disputes:
+    get:
+      tags: [moderation]
+      summary: Открытые споры, старые сверху (FR-ORD-12). Только Модератор.
+      parameters:
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Очередь споров
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DisputePage" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /moderation/disputes/{disputeId}/resolve:
+    parameters:
+      - name: disputeId
+        in: path
+        required: true
+        schema: { $ref: "#/components/schemas/Id" }
+    post:
+      tags: [moderation]
+      summary: Решить спор — REFUND (заказ CANCELLED) или CONTINUE (IN_PROGRESS + продление) (FR-ORD-12)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DisputeResolveInput" }
+      responses:
+        "200":
+          description: Решение сохранено
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Dispute" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/InvalidState" }
+        "502": { $ref: "#/components/responses/ProviderError" }
+
+  # ---------------------------------------------------------------- files
+  /files:
+    post:
+      tags: [files]
+      summary: Загрузить файл (SPEC 6.6). Тип проверяется по содержимому; лимиты зависят от purpose.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, purpose]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                purpose: { $ref: "#/components/schemas/FilePurpose" }
+                order_id:
+                  $ref: "#/components/schemas/Id"
+                  description: Обязателен для приватных файлов (бриф, этап, правки, спор)
+                stage_id:
+                  $ref: "#/components/schemas/Id"
+                  description: Для STAGE_FILE — от него зависят допустимые типы (ZIP/PSD только на финале)
+      responses:
+        "201":
+          description: Файл загружен
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/FileRef" }
+        "400":
+          description: "Неверный тип или размер (code: FILE_TYPE_NOT_ALLOWED | FILE_TOO_LARGE | VALIDATION_ERROR)"
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  # ---------------------------------------------------------------- payments
+  /webhooks/yookassa:
+    post:
+      tags: [payments]
+      summary: Уведомления ЮKassa (FR-PAY-03/04). Дедупликация по payment_events, статус перепроверяется в API.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [type, event, object]
+              properties:
+                type: { type: string, enum: [notification] }
+                event:
+                  type: string
+                  enum:
+                    - payment.succeeded
+                    - payment.canceled
+                    - refund.succeeded
+                    - payout.succeeded
+                    - payout.canceled
+                    - deal.closed
+                object:
+                  type: object
+                  additionalProperties: true
+      responses:
+        "200": { description: Принято (в том числе повторное уведомление) }
+
+  # ---------------------------------------------------------------- notifications
+  /notifications:
+    get:
+      tags: [notifications]
+      summary: Уведомления, новые сверху, по 20 (FR-NOT-01)
+      parameters:
+        - name: unread_only
+          in: query
+          schema: { type: boolean, default: false }
+        - $ref: "#/components/parameters/Cursor"
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 50, default: 20 }
+      responses:
+        "200":
+          description: Страница уведомлений
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NotificationPage" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /notifications/unread-count:
+    get:
+      tags: [notifications]
+      summary: Счётчик непрочитанных для колокольчика
+      responses:
+        "200":
+          description: Счётчик
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [count]
+                properties:
+                  count: { type: integer, minimum: 0 }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /notifications/read:
+    post:
+      tags: [notifications]
+      summary: Отметить выбранные прочитанными
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ids]
+              properties:
+                ids:
+                  type: array
+                  minItems: 1
+                  maxItems: 100
+                  items: { $ref: "#/components/schemas/Id" }
+      responses:
+        "204": { description: Отмечено }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /notifications/read-all:
+    post:
+      tags: [notifications]
+      summary: Прочитать все
+      responses:
+        "204": { description: Отмечено }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  # ---------------------------------------------------------------- realtime
+  /ws:
+    get:
+      tags: [realtime]
+      summary: WebSocket (SPEC 6.4)
+      description: |
+        Один WebSocket на вкладку. Токен передаётся в query `access_token` (браузер не умеет
+        ставить заголовки в WebSocket). Гость может подключиться без токена и подписаться только на lot:{id}.
+
+        Клиент → сервер: `RealtimeClientMessage` (subscribe / unsubscribe на комнаты
+        `lot:{id}`, `order:{id}`; комната `user:{id}` подключается автоматически).
+        Сервер → клиент: `RealtimeEvent`. Событие только сообщает, что данные изменились —
+        клиент перезапрашивает их по REST.
+      security: [{}, { bearerAuth: [] }]
+      parameters:
+        - name: access_token
+          in: query
+          schema: { type: string }
+      responses:
+        "101": { description: Переключение протокола }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    Cursor:
+      name: cursor
+      in: query
+      description: Непрозрачный курсор из next_cursor
+      schema: { type: string }
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 50, default: 20 }
+    Username:
+      name: username
+      in: path
+      required: true
+      schema: { type: string }
+    LotId:
+      name: lotId
+      in: path
+      required: true
+      schema: { $ref: "#/components/schemas/Id" }
+    OrderId:
+      name: orderId
+      in: path
+      required: true
+      schema: { $ref: "#/components/schemas/Id" }
+    StageId:
+      name: stageId
+      in: path
+      required: true
+      schema: { $ref: "#/components/schemas/Id" }
+    CsrfHeader:
+      name: X-CSRF-Token
+      in: header
+      required: true
+      description: Значение cookie csrf_token
+      schema: { type: string }
+
+  responses:
+    ValidationError:
+      description: "Ошибка валидации (code: VALIDATION_ERROR). details.fields — ошибки по полям."
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Unauthorized:
+      description: "Нужен вход (code: UNAUTHORIZED)"
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Forbidden:
+      description: "Недостаточно прав (code: FORBIDDEN)"
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    NotFound:
+      description: "Не найдено (code: NOT_FOUND)"
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    InvalidState:
+      description: "Действие недоступно в текущем статусе (code: INVALID_STATE)"
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    TooManyRequests:
+      description: "Слишком часто (code: RATE_LIMITED)"
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    ProviderError:
+      description: "ЮKassa недоступна или вернула ошибку (code: PAYMENT_PROVIDER_ERROR)"
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+
+  schemas:
+    # ------------------------------------------------------------ базовые
+    Id:
+      type: string
+      format: uuid
+    Money:
+      type: integer
+      format: int64
+      minimum: 0
+      description: Сумма в копейках (RUB)
+    Timestamp:
+      type: string
+      format: date-time
+    Error:
+      type: object
+      required: [code, message, details]
+      properties:
+        code:
+          $ref: "#/components/schemas/ErrorCode"
+        message:
+          type: string
+          description: Сообщение на русском, можно показать пользователю
+        details:
+          type: object
+          additionalProperties: true
+          description: |
+            Доп. данные. Для VALIDATION_ERROR — `{ fields: { <поле>: <сообщение> } }`,
+            для STALE_PRICE — `StalePriceDetails`, для DISPUTE_NOT_AVAILABLE — `{ available_at }`.
+    ErrorCode:
+      type: string
+      enum:
+        - VALIDATION_ERROR
+        - UNAUTHORIZED
+        - FORBIDDEN
+        - NOT_FOUND
+        - INVALID_STATE
+        - RATE_LIMITED
+        - INTERNAL
+        - EMAIL_TAKEN
+        - USERNAME_TAKEN
+        - INVALID_CREDENTIALS
+        - TOKEN_INVALID
+        - TOKEN_EXPIRED
+        - CSRF_FAILED
+        - TOS_NOT_SET
+        - TOS_REQUIRED
+        - PAYOUT_REQUIRED
+        - TOS_OUTDATED
+        - TOS_NOT_ACCEPTED
+        - OWN_LOT
+        - ALREADY_LEADER
+        - STALE_PRICE
+        - AUCTION_NOT_ACTIVE
+        - NO_BUYOUT
+        - HAS_BIDS
+        - BRIEF_REQUIRED
+        - PAYMENT_DEADLINE_PASSED
+        - REVISION_LIMIT
+        - DISPUTE_NOT_AVAILABLE
+        - DISPUTE_ALREADY_OPEN
+        - REVIEW_EXISTS
+        - FILE_TYPE_NOT_ALLOWED
+        - FILE_TOO_LARGE
+        - PAYMENT_PROVIDER_ERROR
+    StalePriceDetails:
+      type: object
+      required: [current_bid, min_next_bid, ends_at]
+      properties:
+        current_bid: { $ref: "#/components/schemas/Money" }
+        min_next_bid: { $ref: "#/components/schemas/Money" }
+        ends_at: { $ref: "#/components/schemas/Timestamp" }
+
+    # ------------------------------------------------------------ перечисления (SPEC 5, 7)
+    LotStatus:
+      type: string
+      enum: [DRAFT, PENDING_REVIEW, SCHEDULED, ACTIVE, FINISHED, BOUGHT_OUT, CANCELLED, REJECTED]
+    LotCategory:
+      type: string
+      enum: [ADOPT, YCH, COMMISSION]
+    OrderStatus:
+      type: string
+      enum: [AWAITING_PAYMENT, IN_PROGRESS, COMPLETED, CANCELLED, DISPUTE]
+    OrderCancelReason:
+      type: string
+      description: Почему заказ CANCELLED
+      enum: [UNPAID, ARTIST_CANCELLED, DISPUTE_REFUND]
+    StageStatus:
+      type: string
+      enum: [PENDING, SUBMITTED, APPROVED, REVISION_REQUESTED]
+    DisputeStatus:
+      type: string
+      enum: [OPEN, RESOLVED_REFUND, RESOLVED_CONTINUE]
+    TransactionType:
+      type: string
+      enum: [HOLD, RELEASE, REFUND]
+    TransactionStatus:
+      type: string
+      enum: [PENDING, SUCCEEDED, FAILED]
+    NotificationType:
+      type: string
+      description: События из таблицы SPEC 4.8
+      enum:
+        - BID_ON_YOUR_LOT
+        - OUTBID
+        - AUCTION_EXTENDED
+        - AUCTION_WON
+        - LOT_FINISHED
+        - AUCTION_LOST
+        - PAYMENT_REMINDER
+        - ORDER_PAID
+        - ORDER_CANCELLED_UNPAID
+        - STAGE_SUBMITTED
+        - REVISION_REQUESTED
+        - STAGE_APPROVED
+        - AUTO_APPROVE_REMINDER
+        - ORDER_COMPLETED
+        - ORDER_CANCELLED_BY_ARTIST
+        - LOT_APPROVED
+        - LOT_REJECTED
+        - DISPUTE_OPENED
+        - DISPUTE_RESOLVED
+        - REVIEW_RECEIVED
+    AvailabilityStatus:
+      type: string
+      enum: [OPEN, WAITLIST, CLOSED]
+    TosRights:
+      type: string
+      enum: [PERSONAL, COMMERCIAL]
+    PayoutMethod:
+      type: string
+      enum: [CARD, YOOMONEY]
+    FileVisibility:
+      type: string
+      enum: [PUBLIC, PRIVATE]
+    FilePurpose:
+      type: string
+      description: |
+        PUBLIC: AVATAR, BANNER, PORTFOLIO (JPG/PNG/WebP ≤ 20 МБ), LOT_PREVIEW.
+        PRIVATE: BRIEF_REFERENCE (≤ 10 МБ), STAGE_FILE (≤ 20 МБ; финал и «Передача» — ещё ZIP/PSD ≤ 100 МБ),
+        REVISION_ATTACHMENT (≤ 10 МБ), DISPUTE_ATTACHMENT.
+      enum:
+        - AVATAR
+        - BANNER
+        - PORTFOLIO
+        - LOT_PREVIEW
+        - BRIEF_REFERENCE
+        - STAGE_FILE
+        - REVISION_ATTACHMENT
+        - DISPUTE_ATTACHMENT
+    LotSort:
+      type: string
+      enum: [ending_soon, newest, price_asc, price_desc]
+      default: ending_soon
+    ContentFilter:
+      type: string
+      enum: [all, sfw, nsfw]
+      default: all
+    OrderRole:
+      type: string
+      enum: [buyer, artist]
+    DisputeDecision:
+      type: string
+      enum: [REFUND, CONTINUE]
+
+    # ------------------------------------------------------------ пользователи
+    UserPublic:
+      type: object
+      required: [id, username, display_name, avatar_url]
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        username: { type: string }
+        display_name: { type: string }
+        avatar_url: { type: [string, "null"] }
+    Me:
+      type: object
+      required:
+        - id
+        - email
+        - username
+        - display_name
+        - bio
+        - avatar_url
+        - banner_url
+        - availability
+        - is_moderator
+        - email_verified
+        - email_notifications
+        - payout_method
+        - payout_display
+        - has_tos
+        - unpaid_count
+        - created_at
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        email: { type: string, format: email }
+        username: { type: string }
+        display_name: { type: string }
+        bio: { type: string }
+        avatar_url: { type: [string, "null"] }
+        banner_url: { type: [string, "null"] }
+        availability: { $ref: "#/components/schemas/AvailabilityStatus" }
+        is_moderator: { type: boolean }
+        email_verified: { type: boolean }
+        email_notifications: { type: boolean }
+        payout_method:
+          oneOf:
+            - $ref: "#/components/schemas/PayoutMethod"
+            - type: "null"
+        payout_display:
+          type: [string, "null"]
+          description: Маска для показа, например «•••• 4242» или «4100 •••• 1234»
+        has_tos: { type: boolean, description: Есть хотя бы одна версия ToS }
+        unpaid_count: { type: integer, minimum: 0 }
+        created_at: { $ref: "#/components/schemas/Timestamp" }
+    UpdateMeRequest:
+      type: object
+      properties:
+        display_name: { type: string, minLength: 1, maxLength: 50 }
+        username: { type: string, pattern: "^[a-z0-9_]{3,30}$" }
+        bio: { type: string, maxLength: 500 }
+        avatar_file_id: { $ref: "#/components/schemas/Id" }
+        banner_file_id: { $ref: "#/components/schemas/Id" }
+        availability: { $ref: "#/components/schemas/AvailabilityStatus" }
+        email_notifications: { type: boolean }
+        payout:
+          type: object
+          description: Новый способ выплат (FR-PAY-02 — только синоним карты от виджета ЮKassa или номер кошелька)
+          required: [method]
+          properties:
+            method: { $ref: "#/components/schemas/PayoutMethod" }
+            card_synonym: { type: string, description: Синоним карты из виджета ЮKassa (для CARD) }
+            yoomoney_wallet: { type: string, pattern: "^41001[0-9]{6,15}$", description: Для YOOMONEY }
+    ArtistProfile:
+      type: object
+      required:
+        - id
+        - username
+        - display_name
+        - bio
+        - avatar_url
+        - banner_url
+        - availability
+        - rating
+        - reviews_count
+        - completed_orders_count
+        - unpaid_count
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        username: { type: string }
+        display_name: { type: string }
+        bio: { type: string }
+        avatar_url: { type: [string, "null"] }
+        banner_url: { type: [string, "null"] }
+        availability: { $ref: "#/components/schemas/AvailabilityStatus" }
+        rating:
+          type: [number, "null"]
+          description: Среднее по отзывам (FR-REV-02), null — отзывов нет
+        reviews_count: { type: integer }
+        completed_orders_count: { type: integer }
+        unpaid_count: { type: integer, description: Неоплаченные выигранные лоты (FR-ORD-03) }
+
+    # ------------------------------------------------------------ auth
+    RegisterRequest:
+      type: object
+      required: [email, username, password]
+      properties:
+        email: { type: string, format: email, maxLength: 254 }
+        username: { type: string, pattern: "^[a-z0-9_]{3,30}$" }
+        password: { type: string, minLength: 8, maxLength: 128 }
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string }
+    AuthResponse:
+      type: object
+      required: [access_token, expires_in, user]
+      properties:
+        access_token: { type: string }
+        expires_in: { type: integer, description: Секунды жизни access-токена (900) }
+        user: { $ref: "#/components/schemas/Me" }
+
+    # ------------------------------------------------------------ портфолио
+    PortfolioItem:
+      type: object
+      required: [id, image_url, title, tags, is_nsfw, lot_id, created_at]
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        image_url: { type: string }
+        width: { type: integer }
+        height: { type: integer }
+        title: { type: string }
+        tags: { type: array, items: { type: string } }
+        is_nsfw: { type: boolean }
+        lot_id:
+          oneOf:
+            - $ref: "#/components/schemas/Id"
+            - type: "null"
+        created_at: { $ref: "#/components/schemas/Timestamp" }
+    PortfolioItemInput:
+      type: object
+      required: [file_id, title]
+      properties:
+        file_id: { $ref: "#/components/schemas/Id" }
+        title: { type: string, minLength: 1, maxLength: 100 }
+        tags: { type: array, maxItems: 10, items: { type: string, maxLength: 30 } }
+        is_nsfw: { type: boolean, default: false }
+        lot_id: { $ref: "#/components/schemas/Id" }
+    PortfolioItemPatch:
+      type: object
+      properties:
+        title: { type: string, minLength: 1, maxLength: 100 }
+        tags: { type: array, maxItems: 10, items: { type: string, maxLength: 30 } }
+        is_nsfw: { type: boolean }
+        lot_id:
+          oneOf:
+            - $ref: "#/components/schemas/Id"
+            - type: "null"
+    PortfolioPage:
+      type: object
+      required: [items, next_cursor]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/PortfolioItem" } }
+        next_cursor: { type: [string, "null"] }
+
+    # ------------------------------------------------------------ ToS
+    TosVersion:
+      type: object
+      required: [id, version, turnaround_days, revisions_per_stage, rights, text, created_at]
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        version: { type: integer, minimum: 1 }
+        turnaround_days: { type: integer, minimum: 1, maximum: 90 }
+        revisions_per_stage: { type: integer, minimum: 0 }
+        rights: { $ref: "#/components/schemas/TosRights" }
+        text: { type: string }
+        created_at: { $ref: "#/components/schemas/Timestamp" }
+    TosInput:
+      type: object
+      required: [turnaround_days, revisions_per_stage, rights, text]
+      properties:
+        turnaround_days: { type: integer, minimum: 1, maximum: 90 }
+        revisions_per_stage: { type: integer, minimum: 0, maximum: 20, default: 3 }
+        rights: { $ref: "#/components/schemas/TosRights" }
+        text: { type: string, minLength: 1, maxLength: 5000 }
+
+    # ------------------------------------------------------------ лоты
+    LotCard:
+      type: object
+      description: Карточка каталога (FR-CAT-05)
+      required:
+        - id
+        - title
+        - category
+        - status
+        - preview_url
+        - artist
+        - is_nsfw
+        - starting_bid
+        - current_bid
+        - buyout_price
+        - bids_count
+        - starts_at
+        - ends_at
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        title: { type: string }
+        category: { $ref: "#/components/schemas/LotCategory" }
+        status: { $ref: "#/components/schemas/LotStatus" }
+        preview_url: { type: [string, "null"] }
+        artist: { $ref: "#/components/schemas/UserPublic" }
+        is_nsfw: { type: boolean }
+        starting_bid: { $ref: "#/components/schemas/Money" }
+        current_bid:
+          oneOf:
+            - $ref: "#/components/schemas/Money"
+            - type: "null"
+        buyout_price:
+          oneOf:
+            - $ref: "#/components/schemas/Money"
+            - type: "null"
+        bids_count: { type: integer }
+        starts_at: { $ref: "#/components/schemas/Timestamp" }
+        ends_at: { $ref: "#/components/schemas/Timestamp" }
+    LotPage:
+      type: object
+      required: [items, next_cursor, total, server_time]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/LotCard" } }
+        next_cursor: { type: [string, "null"] }
+        total: { type: integer, description: Всего лотов по фильтру («Найдено 128 лотов») }
+        server_time: { $ref: "#/components/schemas/Timestamp" }
+    LotDetail:
+      allOf:
+        - $ref: "#/components/schemas/LotCard"
+        - type: object
+          required:
+            - description
+            - previews
+            - tags
+            - min_step
+            - min_next_bid
+            - leader
+            - extensions_count
+            - service_fee_percent
+            - tos
+            - my_tos_accepted
+            - is_mine
+            - submitted_at
+            - rejection_reason
+            - order_id
+            - server_time
+          properties:
+            description: { type: string }
+            previews: { type: array, items: { type: string }, minItems: 0, maxItems: 6 }
+            preview_file_ids:
+              type: array
+              items: { $ref: "#/components/schemas/Id" }
+              description: Только владельцу — для формы редактирования
+            tags: { type: array, items: { type: string } }
+            min_step: { $ref: "#/components/schemas/Money" }
+            min_next_bid:
+              $ref: "#/components/schemas/Money"
+              description: Минимум для следующей ставки (стартовая или текущая + шаг)
+            leader:
+              oneOf:
+                - $ref: "#/components/schemas/UserPublic"
+                - type: "null"
+            extensions_count: { type: integer, minimum: 0, maximum: 3 }
+            service_fee_percent: { type: number, description: Сервисный сбор, по умолчанию 5 (FR-PAY-06) }
+            tos:
+              oneOf:
+                - $ref: "#/components/schemas/TosVersion"
+                - type: "null"
+              description: Актуальная ToS Автора
+            my_tos_accepted: { type: boolean, description: Текущий пользователь принял актуальную ToS для этого лота }
+            is_mine: { type: boolean }
+            submitted_at:
+              oneOf:
+                - $ref: "#/components/schemas/Timestamp"
+                - type: "null"
+            rejection_reason: { type: [string, "null"] }
+            order_id:
+              oneOf:
+                - $ref: "#/components/schemas/Id"
+                - type: "null"
+              description: Заказ по лоту — только победителю и Автору
+            server_time: { $ref: "#/components/schemas/Timestamp" }
+    LotInput:
+      type: object
+      description: Черновик можно сохранять неполным; полнота проверяется при /submit (FR-LOT-01)
+      required: [category, title]
+      properties:
+        category: { $ref: "#/components/schemas/LotCategory" }
+        title: { type: string, minLength: 1, maxLength: 100 }
+        description: { type: string, maxLength: 3000 }
+        preview_file_ids:
+          type: array
+          maxItems: 6
+          items: { $ref: "#/components/schemas/Id" }
+        tags: { type: array, maxItems: 10, items: { type: string, maxLength: 30 } }
+        is_nsfw: { type: boolean }
+        starting_bid: { $ref: "#/components/schemas/Money" }
+        min_step: { $ref: "#/components/schemas/Money" }
+        buyout_price:
+          oneOf:
+            - $ref: "#/components/schemas/Money"
+            - type: "null"
+          description: Больше стартовой ставки
+        starts_at: { $ref: "#/components/schemas/Timestamp" }
+        ends_at:
+          $ref: "#/components/schemas/Timestamp"
+          description: Длительность от 1 часа до 14 суток
+    MyLot:
+      allOf:
+        - $ref: "#/components/schemas/LotCard"
+        - type: object
+          required: [rejection_reason, order_id]
+          properties:
+            rejection_reason: { type: [string, "null"] }
+            order_id:
+              oneOf:
+                - $ref: "#/components/schemas/Id"
+                - type: "null"
+    MyLotPage:
+      type: object
+      required: [items, next_cursor]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/MyLot" } }
+        next_cursor: { type: [string, "null"] }
+    ModerationLot:
+      allOf:
+        - $ref: "#/components/schemas/LotDetail"
+        - type: object
+          required: [review_deadline, artist_has_payout]
+          properties:
+            review_deadline:
+              $ref: "#/components/schemas/Timestamp"
+              description: submitted_at + 24 ч
+            artist_has_payout: { type: boolean }
+    ModerationLotPage:
+      type: object
+      required: [items, next_cursor, total]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/ModerationLot" } }
+        next_cursor: { type: [string, "null"] }
+        total: { type: integer }
+
+    # ------------------------------------------------------------ ставки
+    Bid:
+      type: object
+      required: [id, bidder, amount, created_at]
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        bidder: { $ref: "#/components/schemas/UserPublic" }
+        amount: { $ref: "#/components/schemas/Money" }
+        created_at: { $ref: "#/components/schemas/Timestamp" }
+    BidPage:
+      type: object
+      required: [items, next_cursor]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/Bid" } }
+        next_cursor: { type: [string, "null"] }
+    BidRequest:
+      type: object
+      required: [amount]
+      properties:
+        amount: { $ref: "#/components/schemas/Money" }
+    BidResult:
+      type: object
+      required: [bid, lot]
+      properties:
+        bid: { $ref: "#/components/schemas/Bid" }
+        lot: { $ref: "#/components/schemas/LotDetail" }
+    BuyoutResult:
+      type: object
+      required: [order_id, lot]
+      properties:
+        order_id: { $ref: "#/components/schemas/Id" }
+        lot: { $ref: "#/components/schemas/LotDetail" }
+
+    # ------------------------------------------------------------ файлы
+    FileRef:
+      type: object
+      required: [id, url, content_type, size, visibility, original_name]
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        url:
+          type: string
+          description: Публичный URL или подписанная ссылка на 15 минут для PRIVATE
+        url_expires_at:
+          oneOf:
+            - $ref: "#/components/schemas/Timestamp"
+            - type: "null"
+        content_type: { type: string }
+        size: { type: integer, description: Байты }
+        visibility: { $ref: "#/components/schemas/FileVisibility" }
+        original_name: { type: string }
+
+    # ------------------------------------------------------------ заказы
+    LotRef:
+      type: object
+      required: [id, title, category, preview_url]
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        title: { type: string }
+        category: { $ref: "#/components/schemas/LotCategory" }
+        preview_url: { type: [string, "null"] }
+    StageRef:
+      type: object
+      required: [id, title, status]
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        title: { type: string }
+        status: { $ref: "#/components/schemas/StageStatus" }
+    OrderSummary:
+      type: object
+      required:
+        - id
+        - number
+        - lot
+        - status
+        - cancel_reason_type
+        - buyer
+        - artist
+        - amount
+        - service_fee
+        - total
+        - current_stage
+        - payment_deadline
+        - has_review
+        - created_at
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        number: { type: integer, description: Номер для показа (#1042) }
+        lot: { $ref: "#/components/schemas/LotRef" }
+        status: { $ref: "#/components/schemas/OrderStatus" }
+        cancel_reason_type:
+          oneOf:
+            - $ref: "#/components/schemas/OrderCancelReason"
+            - type: "null"
+        buyer: { $ref: "#/components/schemas/UserPublic" }
+        artist: { $ref: "#/components/schemas/UserPublic" }
+        amount: { $ref: "#/components/schemas/Money" }
+        service_fee: { $ref: "#/components/schemas/Money" }
+        total: { $ref: "#/components/schemas/Money", description: amount + service_fee }
+        current_stage:
+          oneOf:
+            - $ref: "#/components/schemas/StageRef"
+            - type: "null"
+        payment_deadline: { $ref: "#/components/schemas/Timestamp" }
+        has_review: { type: boolean }
+        created_at: { $ref: "#/components/schemas/Timestamp" }
+    OrderPage:
+      type: object
+      required: [items, next_cursor]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/OrderSummary" } }
+        next_cursor: { type: [string, "null"] }
+    Brief:
+      type: object
+      required: [text, references, deadline_wish]
+      properties:
+        text: { type: string }
+        references: { type: array, items: { $ref: "#/components/schemas/FileRef" } }
+        deadline_wish: { type: [string, "null"] }
+    BriefInput:
+      type: object
+      required: [text, reference_file_ids]
+      properties:
+        text: { type: string, minLength: 1, maxLength: 2000 }
+        reference_file_ids:
+          type: array
+          maxItems: 5
+          items: { $ref: "#/components/schemas/Id" }
+          description: Для YCH обязателен хотя бы один референс персонажа
+        deadline_wish: { type: string, maxLength: 200 }
+    StageRevision:
+      type: object
+      required: [id, comment, attachment, created_at]
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        comment: { type: string }
+        attachment:
+          oneOf:
+            - $ref: "#/components/schemas/FileRef"
+            - type: "null"
+        created_at: { $ref: "#/components/schemas/Timestamp" }
+    Stage:
+      type: object
+      required:
+        - id
+        - stage_order
+        - title
+        - status
+        - revisions_used
+        - revisions_limit
+        - is_final
+        - file
+        - note
+        - version
+        - submitted_at
+        - auto_approve_at
+        - revisions
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        stage_order: { type: integer, minimum: 1 }
+        title: { type: string, description: "Передача | Скетч | Цвет | Финал" }
+        status: { $ref: "#/components/schemas/StageStatus" }
+        revisions_used: { type: integer }
+        revisions_limit:
+          type: integer
+          description: Из ToS заказа; для «Передачи» адопта — 0
+        is_final: { type: boolean }
+        file:
+          oneOf:
+            - $ref: "#/components/schemas/FileRef"
+            - type: "null"
+        note: { type: [string, "null"] }
+        version: { type: integer, description: Номер загруженной версии файла, 0 — не загружен }
+        submitted_at:
+          oneOf:
+            - $ref: "#/components/schemas/Timestamp"
+            - type: "null"
+        auto_approve_at:
+          oneOf:
+            - $ref: "#/components/schemas/Timestamp"
+            - type: "null"
+          description: submitted_at + 7 суток; null, если не SUBMITTED или заказ в споре
+        revisions: { type: array, items: { $ref: "#/components/schemas/StageRevision" } }
+    OrderEvent:
+      type: object
+      required: [id, actor, from_status, to_status, title, created_at]
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        actor:
+          oneOf:
+            - $ref: "#/components/schemas/UserPublic"
+            - type: "null"
+          description: null — система (таймер, вебхук)
+        from_status:
+          oneOf:
+            - $ref: "#/components/schemas/OrderStatus"
+            - type: "null"
+        to_status:
+          oneOf:
+            - $ref: "#/components/schemas/OrderStatus"
+            - type: "null"
+        title: { type: string, description: Человекочитаемое описание («Скетч утверждён») }
+        created_at: { $ref: "#/components/schemas/Timestamp" }
+    Transaction:
+      type: object
+      required: [id, type, status, amount, created_at]
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        type: { $ref: "#/components/schemas/TransactionType" }
+        status: { $ref: "#/components/schemas/TransactionStatus" }
+        amount: { $ref: "#/components/schemas/Money" }
+        created_at: { $ref: "#/components/schemas/Timestamp" }
+    Dispute:
+      type: object
+      required:
+        - id
+        - order_id
+        - status
+        - opened_by
+        - reason
+        - attachments
+        - artist_reply
+        - resolution_comment
+        - extend_days
+        - resolve_deadline
+        - created_at
+        - resolved_at
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        order_id: { $ref: "#/components/schemas/Id" }
+        status: { $ref: "#/components/schemas/DisputeStatus" }
+        opened_by: { $ref: "#/components/schemas/UserPublic" }
+        reason: { type: string }
+        attachments: { type: array, items: { $ref: "#/components/schemas/FileRef" } }
+        artist_reply: { type: [string, "null"] }
+        resolution_comment: { type: [string, "null"] }
+        extend_days: { type: [integer, "null"] }
+        resolve_deadline:
+          $ref: "#/components/schemas/Timestamp"
+          description: created_at + 48 ч (FR-ORD-12)
+        created_at: { $ref: "#/components/schemas/Timestamp" }
+        resolved_at:
+          oneOf:
+            - $ref: "#/components/schemas/Timestamp"
+            - type: "null"
+    DisputeQueueItem:
+      allOf:
+        - $ref: "#/components/schemas/Dispute"
+        - type: object
+          required: [order]
+          properties:
+            order: { $ref: "#/components/schemas/OrderSummary" }
+    DisputePage:
+      type: object
+      required: [items, next_cursor, total]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/DisputeQueueItem" } }
+        next_cursor: { type: [string, "null"] }
+        total: { type: integer }
+    OrderDetail:
+      allOf:
+        - $ref: "#/components/schemas/OrderSummary"
+        - type: object
+          required:
+            - my_role
+            - tos
+            - brief
+            - work_deadline
+            - cancel_reason
+            - stages
+            - events
+            - transactions
+            - dispute
+            - disputes_history
+            - dispute_available_at
+            - review
+            - server_time
+          properties:
+            my_role:
+              type: string
+              enum: [buyer, artist, moderator]
+            tos: { $ref: "#/components/schemas/TosVersion", description: Версия ToS, принятая перед ставкой }
+            brief:
+              oneOf:
+                - $ref: "#/components/schemas/Brief"
+                - type: "null"
+            work_deadline:
+              oneOf:
+                - $ref: "#/components/schemas/Timestamp"
+                - type: "null"
+              description: Момент оплаты + срок из ToS (+ продления по спорам)
+            cancel_reason: { type: [string, "null"] }
+            stages: { type: array, items: { $ref: "#/components/schemas/Stage" } }
+            events: { type: array, items: { $ref: "#/components/schemas/OrderEvent" } }
+            transactions: { type: array, items: { $ref: "#/components/schemas/Transaction" } }
+            dispute:
+              oneOf:
+                - $ref: "#/components/schemas/Dispute"
+                - type: "null"
+              description: Открытый спор
+            disputes_history: { type: array, items: { $ref: "#/components/schemas/Dispute" } }
+            dispute_available_at:
+              oneOf:
+                - $ref: "#/components/schemas/Timestamp"
+                - type: "null"
+              description: Когда Клиент сможет открыть спор (FR-ORD-11); в прошлом — уже можно
+            review:
+              oneOf:
+                - $ref: "#/components/schemas/Review"
+                - type: "null"
+            server_time: { $ref: "#/components/schemas/Timestamp" }
+    StageSubmitInput:
+      type: object
+      required: [file_id]
+      properties:
+        file_id: { $ref: "#/components/schemas/Id" }
+        note: { type: string, maxLength: 2000 }
+    RevisionInput:
+      type: object
+      required: [comment]
+      properties:
+        comment: { type: string, minLength: 1, maxLength: 2000 }
+        attachment_file_id: { $ref: "#/components/schemas/Id" }
+    DisputeInput:
+      type: object
+      required: [reason]
+      properties:
+        reason: { type: string, minLength: 1, maxLength: 2000 }
+        file_ids: { type: array, maxItems: 5, items: { $ref: "#/components/schemas/Id" } }
+    DisputeResolveInput:
+      type: object
+      required: [decision, comment]
+      properties:
+        decision: { $ref: "#/components/schemas/DisputeDecision" }
+        extend_days:
+          type: integer
+          minimum: 1
+          maximum: 90
+          default: 7
+          description: Только для CONTINUE
+        comment: { type: string, minLength: 1, maxLength: 2000 }
+    PayResult:
+      type: object
+      required: [confirmation_url]
+      properties:
+        confirmation_url: { type: string, description: Страница оплаты ЮKassa }
+
+    # ------------------------------------------------------------ отзывы
+    Review:
+      type: object
+      required: [id, rating, comment, author, lot, created_at]
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        rating: { type: integer, minimum: 1, maximum: 5 }
+        comment: { type: string }
+        author: { $ref: "#/components/schemas/UserPublic" }
+        lot: { $ref: "#/components/schemas/LotRef" }
+        created_at: { $ref: "#/components/schemas/Timestamp" }
+    ReviewInput:
+      type: object
+      required: [rating]
+      properties:
+        rating: { type: integer, minimum: 1, maximum: 5 }
+        comment: { type: string, maxLength: 1000 }
+    ReviewPage:
+      type: object
+      required: [items, next_cursor]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/Review" } }
+        next_cursor: { type: [string, "null"] }
+
+    # ------------------------------------------------------------ уведомления
+    Notification:
+      type: object
+      required: [id, type, title, body, link, is_read, created_at]
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        type: { $ref: "#/components/schemas/NotificationType" }
+        title: { type: string }
+        body: { type: string }
+        link: { type: [string, "null"], description: "Путь на сайте: /lot/…, /orders/…" }
+        is_read: { type: boolean }
+        created_at: { $ref: "#/components/schemas/Timestamp" }
+    NotificationPage:
+      type: object
+      required: [items, next_cursor]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/Notification" } }
+        next_cursor: { type: [string, "null"] }
+
+    # ------------------------------------------------------------ realtime (SPEC 6.4)
+    RealtimeEventType:
+      type: string
+      enum:
+        - bid_placed
+        - time_extended
+        - auction_finished
+        - auction_bought_out
+        - order_status_changed
+        - stage_updated
+        - notification_created
+    RealtimeEvent:
+      type: object
+      required: [type, room, at]
+      properties:
+        type: { $ref: "#/components/schemas/RealtimeEventType" }
+        room: { type: string, description: "lot:{id} | order:{id} | user:{id}" }
+        at: { $ref: "#/components/schemas/Timestamp" }
+        data:
+          type: object
+          additionalProperties: true
+          description: Подсказка для UI (например, новая цена); источник истины — REST
+    RealtimeClientMessage:
+      type: object
+      required: [action, room]
+      properties:
+        action: { type: string, enum: [subscribe, unsubscribe] }
+        room: { type: string }

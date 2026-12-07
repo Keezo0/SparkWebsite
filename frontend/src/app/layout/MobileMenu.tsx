@@ -27,7 +27,7 @@ export function MobileMenu({ nav }: { nav: NavItem[] }) {
         <Dialog.Overlay className="fixed inset-0 z-40 bg-text/40 lg:hidden" />
         <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-[min(320px,100vw)] flex-col gap-6 border-l border-border bg-surface p-6 shadow-popover lg:hidden">
           <div className="flex items-center justify-between">
-            <Dialog.Title className="font-display text-display-sm text-text">Меню</Dialog.Title>
+            <Dialog.Title className="text-display-sm font-semibold text-text">Меню</Dialog.Title>
             <Dialog.Description className="sr-only">Навигация по сайту</Dialog.Description>
             <Dialog.Close aria-label="Закрыть меню" className="rounded-button p-2 text-text-muted hover:bg-surface-muted">
               <CloseIcon />

@@ -1,7 +1,8 @@
 /* Spark — дизайн-токены. Единственное место, где живут цвета, шрифты, радиусы и тени.
    Компоненты используют только var(--…) или классы Tailwind из tailwind.preset.js. */
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Young+Serif&display=swap");
+/* Young Serif — только логотип; Heebo — весь интерфейс; Inter — суммы, ставки и таймеры (DESIGN.md, «Типографика»). */
+@import url("https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Inter:wght@500;700&family=Young+Serif&display=swap");
 
 :root {
   /* Палитра (исходные цвета) */
@@ -44,8 +45,9 @@
   --gradient-placeholder: linear-gradient(135deg, #E4E2FF 0%, #FFE3D1 100%);
 
   /* Шрифты */
-  --font-display: "Young Serif", Georgia, serif;
-  --font-body: "Inter", Arial, sans-serif;
+  --font-display: "Young Serif", Georgia, serif;   /* только логотип */
+  --font-body: "Heebo", Arial, sans-serif;          /* весь остальной текст */
+  --font-numeric: "Inter", Arial, sans-serif;       /* суммы, ставки, таймеры — вместе с tabular-nums */
 
   /* Радиусы */
   --radius-badge: 999px;

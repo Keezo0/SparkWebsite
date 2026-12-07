@@ -1,54 +1,109 @@
-// Временный экран входа для этапа Ф1: даёт проверить защиту маршрутов и шапку в разных ролях.
-// Полноценная форма с валидацией (экран 04_login, FR-AUTH-02) делается на этапе Ф2.
+// Вход (экран 04_login, FR-AUTH-02). После входа RequireGuest сам вернёт на ?next= или в каталог.
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
-import { useSession } from "@/entities/session";
+import { useForm } from "react-hook-form";
+import { Link, useLocation } from "react-router";
+import { z } from "zod";
+import { emailSchema, useSession } from "@/entities/session";
 import { isApiError } from "@/shared/api/errors";
-import { Button, Panel, SparkIcon, useToast } from "@/shared/ui";
+import { routes } from "@/shared/config/routes";
+import { Button, Field, Notice } from "@/shared/ui";
+import { AuthCard } from "../auth/AuthCard";
 
 const mocksEnabled = import.meta.env.DEV && import.meta.env.VITE_API_MOCKS !== "false";
 
+const schema = z.object({
+  email: emailSchema,
+  password: z.string().min(1, "Введите пароль"),
+});
+type Values = z.infer<typeof schema>;
+
 export function LoginPage() {
   const { login } = useSession();
-  const { toast } = useToast();
-  const [pending, setPending] = useState<string | null>(null);
+  const location = useLocation();
+  const [formError, setFormError] = useState<string | null>(null);
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    formState: { errors, isSubmitting },
+  } = useForm<Values>({ resolver: zodResolver(schema), defaultValues: { email: "", password: "" } });
 
-  const signIn = async (email: string) => {
-    setPending(email);
+  const onSubmit = handleSubmit(async ({ email, password }) => {
+    setFormError(null);
     try {
-      await login(email, "password");
-      // RequireGuest сам вернёт на ?next= или в каталог.
+      await login(email, password);
     } catch (e) {
-      toast({ title: "Не удалось войти", description: isApiError(e) ? e.message : undefined, tone: "error" });
-    } finally {
-      setPending(null);
+      // INVALID_CREDENTIALS, RATE_LIMITED и прочее — сообщение сервера можно показать как есть.
+      setFormError(isApiError(e) ? e.message : "Не удалось войти. Проверьте соединение и попробуйте ещё раз.");
     }
-  };
+  });
 
   return (
-    <div className="flex justify-center pt-8 sm:pt-16">
-      <Panel className="flex w-full max-w-105 flex-col gap-6 p-8">
-        <div className="flex items-center gap-3">
-          <SparkIcon size={24} className="text-accent" />
-          <h1 className="font-display text-display-md text-text">Вход</h1>
-        </div>
-        <p className="text-base text-text-muted">Форма входа появится на этапе Ф2 (экран 04_login).</p>
-        {mocksEnabled && (
-          <div className="flex flex-col gap-3">
-            <p className="text-caption text-text-muted">Демо-вход на моках:</p>
-            <Button fullWidth loading={pending === "user@spark.test"} onClick={() => signIn("user@spark.test")}>
-              Войти как Клиент
-            </Button>
-            <Button
-              variant="secondary"
-              fullWidth
-              loading={pending === "mod@spark.test"}
-              onClick={() => signIn("mod@spark.test")}
-            >
-              Войти как Модератор
-            </Button>
-          </div>
+    <AuthCard
+      title="Вход"
+      footer={
+        <>
+          Нет аккаунта?{" "}
+          <Link to={routes.register() + location.search} className="font-medium text-primary hover:underline">
+            Зарегистрироваться
+          </Link>
+        </>
+      }
+    >
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+        <Field
+          label="Email"
+          type="email"
+          autoComplete="email"
+          inputMode="email"
+          placeholder="you@mail.ru"
+          error={errors.email?.message}
+          {...register("email")}
+        />
+        <Field
+          label="Пароль"
+          type="password"
+          autoComplete="current-password"
+          placeholder="••••••••"
+          error={errors.password?.message}
+          {...register("password")}
+        />
+        {formError && (
+          <Notice role="alert" title="Не удалось войти">
+            {formError}
+          </Notice>
         )}
-      </Panel>
-    </div>
+        <Button type="submit" fullWidth loading={isSubmitting}>
+          Войти
+        </Button>
+      </form>
+
+      {mocksEnabled && (
+        <div className="flex flex-col gap-2 border-t border-border pt-4">
+          <p className="text-caption text-text-muted">Демо-вход на моках (пароль у всех — password):</p>
+          <div className="flex flex-wrap gap-2">
+            {[
+              ["user@spark.test", "Клиент"],
+              ["author@spark.test", "Автор"],
+              ["mod@spark.test", "Модератор"],
+            ].map(([email, role]) => (
+              <Button
+                key={email}
+                size="sm"
+                variant="secondary"
+                onClick={() => {
+                  setValue("email", email!);
+                  setValue("password", "password");
+                  void onSubmit();
+                }}
+              >
+                {role}
+              </Button>
+            ))}
+          </div>
+        </div>
+      )}
+    </AuthCard>
   );
 }

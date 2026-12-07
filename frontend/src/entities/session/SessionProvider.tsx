@@ -5,7 +5,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api, refreshSession, unwrap } from "@/shared/api/client";
 import { readCsrfCookie, tokenStore } from "@/shared/api/tokenStore";
-import type { Me } from "@/shared/api/types";
+import type { Me, RegisterRequest } from "@/shared/api/types";
 
 type SessionStatus = "loading" | "authenticated" | "guest";
 
@@ -13,9 +13,13 @@ interface SessionValue {
   status: SessionStatus;
   user: Me | null;
   login: (email: string, password: string) => Promise<Me>;
+  /** Регистрация (FR-AUTH-01): сервер сразу выдаёт токены, пользователь входит. */
+  register: (body: RegisterRequest) => Promise<Me>;
   logout: () => Promise<void>;
   /** Обновить профиль в контексте после PATCH /me. */
   setUser: (user: Me) => void;
+  /** Перечитать GET /me (например, после подтверждения email). */
+  refreshUser: () => Promise<void>;
 }
 
 const SessionContext = createContext<SessionValue | null>(null);
@@ -59,6 +63,25 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     [setUser],
   );
 
+  const register = useCallback(
+    async (body: RegisterRequest) => {
+      const res = await unwrap(api.POST("/auth/register", { body }));
+      tokenStore.set(res.access_token);
+      setUser(res.user);
+      return res.user;
+    },
+    [setUser],
+  );
+
+  const refreshUser = useCallback(async () => {
+    if (!tokenStore.get()) return;
+    try {
+      setUser(await unwrap(api.GET("/me")));
+    } catch {
+      /* профиль останется прежним; ошибку сети покажет следующий запрос */
+    }
+  }, [setUser]);
+
   const logout = useCallback(async () => {
     try {
       await api.POST("/auth/logout", { params: { header: { "X-CSRF-Token": readCsrfCookie() } } });
@@ -70,8 +93,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [queryClient, setUser]);
 
   const value = useMemo<SessionValue>(
-    () => ({ status, user, login, logout, setUser }),
-    [status, user, login, logout, setUser],
+    () => ({ status, user, login, register, logout, setUser, refreshUser }),
+    [status, user, login, register, logout, setUser, refreshUser],
   );
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }

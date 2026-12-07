@@ -69,3 +69,16 @@ export const MoonIcon = (p: IconProps) => (
     <path {...stroke} d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
   </svg>
 );
+export const StarIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path
+      fill="currentColor"
+      d="M12 2.8l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.1 6.4 20l1.1-6.2L3 9.4l6.2-.9L12 2.8z"
+    />
+  </svg>
+);
+export const FilterIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path {...stroke} d="M4 6h16M7 12h10M10 18h4" />
+  </svg>
+);

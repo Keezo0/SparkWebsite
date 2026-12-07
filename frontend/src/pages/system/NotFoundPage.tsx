@@ -5,7 +5,7 @@ import { Button, PageTitle } from "@/shared/ui";
 export function NotFoundPage() {
   return (
     <div className="mx-auto flex max-w-lg flex-col items-center gap-4 py-16 text-center">
-      <p className="font-display text-display-lg text-accent">404</p>
+      <p className="tabular text-display-lg font-bold text-accent">404</p>
       <PageTitle>Страница не найдена</PageTitle>
       <p className="text-base text-text-muted">
         Возможно, ссылка устарела или лот снят с торгов. Проверьте адрес или вернитесь в каталог.

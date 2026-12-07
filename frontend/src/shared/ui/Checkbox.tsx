@@ -1,21 +1,23 @@
 import * as CheckboxPrimitive from "@radix-ui/react-checkbox";
 import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
-import { useId, type ReactNode } from "react";
+import { useId, type ReactNode, type Ref } from "react";
 import { cn } from "@/shared/lib/cn";
 import { CheckIcon } from "./icons";
 
 export interface CheckboxProps extends Omit<CheckboxPrimitive.CheckboxProps, "children"> {
+  ref?: Ref<HTMLButtonElement>;
   label: ReactNode;
   description?: ReactNode;
 }
 
 /** Чекбокс 18 px, радиус 5, обводка и заливка accent (DESIGN.md). */
-export function Checkbox({ id, label, description, className, ...rest }: CheckboxProps) {
+export function Checkbox({ ref, id, label, description, className, ...rest }: CheckboxProps) {
   const autoId = useId();
   const boxId = id ?? autoId;
   return (
     <div className={cn("flex items-start gap-2", className)}>
       <CheckboxPrimitive.Root
+        ref={ref}
         id={boxId}
         className={cn(
           "mt-px flex size-4.5 shrink-0 items-center justify-center rounded-[5px] border-[1.5px] border-accent bg-surface",

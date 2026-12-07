@@ -27,6 +27,22 @@ export function formatDateTime(iso: string | Date): string {
   return `${pad(d.getDate())}.${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
+/** История ставок: «сегодня 14:02», «вчера 22:15», раньше — «25.11 09:30». */
+export function formatRelativeDateTime(iso: string | Date, now: Date = new Date()): string {
+  const d = typeof iso === "string" ? new Date(iso) : iso;
+  const time = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const startOfDay = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const days = Math.round((startOfDay(now) - startOfDay(d)) / 86_400_000);
+  if (days === 0) return `сегодня ${time}`;
+  if (days === 1) return `вчера ${time}`;
+  return formatDateTime(d);
+}
+
+/** Рейтинг 4.833 → «4,8». */
+export function formatRating(rating: number): string {
+  return rating.toLocaleString("ru-RU", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
+
 /** «27.11.2026». */
 export function formatDate(iso: string | Date): string {
   const d = typeof iso === "string" ? new Date(iso) : iso;

@@ -43,3 +43,53 @@ describe("каталог", () => {
     expect(await screen.findByText("Лотов пока нет")).toBeInTheDocument();
   });
 });
+
+describe("фильтры, сортировка и поиск в URL (FR-CAT-02, FR-CAT-03)", () => {
+  it("сортировка пишется в URL, по умолчанию не пишется", async () => {
+    const { router } = renderApp("/");
+    await screen.findByText("Найдено 30 лотов");
+    await userEvent.selectOptions(screen.getByLabelText("Сортировка"), "price_asc");
+    await waitFor(() => expect(router.state.location.search).toBe("?sort=price_asc"));
+    await userEvent.selectOptions(screen.getByLabelText("Сортировка"), "ending_soon");
+    await waitFor(() => expect(router.state.location.search).toBe(""));
+  });
+
+  it("фильтры сужают выдачу и сбрасываются одной кнопкой", async () => {
+    const { router } = renderApp("/");
+    await screen.findByText("Найдено 30 лотов");
+    await userEvent.click(screen.getByRole("checkbox", { name: "Есть цена выкупа" }));
+    await waitFor(() => expect(new URLSearchParams(router.state.location.search).get("has_buyout")).toBe("true"));
+    await userEvent.type(screen.getByLabelText("Ставка от"), "2000");
+    await waitFor(() => expect(new URLSearchParams(router.state.location.search).get("price_from")).toBe("2000"));
+    const found = await screen.findByText(/Найдено \d+ лот/);
+    await waitFor(() => expect(found.textContent).not.toBe("Найдено 30 лотов"));
+
+    await userEvent.click(screen.getByRole("button", { name: "Сбросить фильтры" }));
+    await waitFor(() => expect(router.state.location.search).toBe(""));
+    expect(await screen.findByText("Найдено 30 лотов")).toBeInTheDocument();
+  });
+
+  it("фильтры из ссылки восстанавливаются в полях", async () => {
+    renderApp("/?price_from=1500&tags=фурри&has_buyout=true&content=sfw");
+    expect(await screen.findByLabelText("Ставка от")).toHaveValue("1500");
+    expect(screen.getByLabelText("Теги")).toHaveValue("фурри");
+    expect(screen.getByRole("checkbox", { name: "Есть цена выкупа" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "SFW" })).toBeChecked();
+  });
+
+  it("поиск в шапке обновляет ?q= через 300 мс после ввода", async () => {
+    const { router } = renderApp("/");
+    await screen.findByText("Найдено 30 лотов");
+    await userEvent.type(screen.getByRole("searchbox", { name: "Поиск по лотам и авторам" }), "лиса");
+    expect(router.state.location.search).toBe(""); // сразу после ввода — ещё нет
+    await waitFor(() => expect(new URLSearchParams(router.state.location.search).get("q")).toBe("лиса"));
+    await waitFor(() => expect(screen.getAllByRole("article").length).toBeLessThan(24));
+  });
+
+  it("поиск с другой страницы ведёт в каталог по Enter", async () => {
+    const { router } = renderApp("/artist/author");
+    await userEvent.type(await screen.findByRole("searchbox", { name: "Поиск по лотам и авторам" }), "котик{Enter}");
+    await waitFor(() => expect(router.state.location.pathname).toBe("/"));
+    expect(new URLSearchParams(router.state.location.search).get("q")).toBe("котик");
+  });
+});

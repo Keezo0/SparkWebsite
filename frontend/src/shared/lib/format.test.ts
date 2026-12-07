@@ -1,4 +1,4 @@
-import { formatCountdown, formatDateTime, formatRub, NBSP, plural, rublesToKopecks } from "./format";
+import { formatCountdown, formatDateTime, formatRating, formatRelativeDateTime, formatRub, NBSP, plural, rublesToKopecks } from "./format";
 
 
 describe("formatRub", () => {
@@ -57,5 +57,23 @@ describe("plural", () => {
     [128, "лотов"],
   ])("%i %s", (n, expected) => {
     expect(plural(n, forms)).toBe(expected);
+  });
+});
+
+describe("formatRelativeDateTime", () => {
+  const now = new Date(2026, 11, 7, 15, 0);
+  it("сегодня и вчера — словами", () => {
+    expect(formatRelativeDateTime(new Date(2026, 11, 7, 14, 2), now)).toBe("сегодня 14:02");
+    expect(formatRelativeDateTime(new Date(2026, 11, 6, 22, 15), now)).toBe("вчера 22:15");
+  });
+  it("раньше — датой", () => {
+    expect(formatRelativeDateTime(new Date(2026, 10, 25, 9, 30), now)).toBe("25.11 09:30");
+  });
+});
+
+describe("formatRating", () => {
+  it("одна цифра после запятой", () => {
+    expect(formatRating(4.833)).toBe("4,8");
+    expect(formatRating(5)).toBe("5,0");
   });
 });

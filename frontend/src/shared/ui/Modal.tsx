@@ -34,7 +34,7 @@ export function Modal({ open, onOpenChange, trigger, title, description, childre
         >
           <div className="flex items-start justify-between gap-4 p-6 pb-0">
             <div className="flex flex-col gap-1">
-              <Dialog.Title className="font-display text-display-sm text-text">{title}</Dialog.Title>
+              <Dialog.Title className="text-display-sm font-semibold text-text">{title}</Dialog.Title>
               {description ? (
                 <Dialog.Description className="text-base text-text-muted">{description}</Dialog.Description>
               ) : (

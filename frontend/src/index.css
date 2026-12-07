@@ -11,8 +11,10 @@
     @apply bg-bg text-text font-sans text-base antialiased;
     min-height: 100dvh;
   }
-  /* Суммы, ставки и таймеры — табличные цифры (DESIGN.md, Типографика). */
+  /* Суммы, ставки и таймеры — Inter с табличными цифрами (DESIGN.md, «Типографика»).
+     Жирность задаётся на месте: суммы и таймер — 700. */
   .tabular {
+    font-family: var(--font-numeric);
     font-variant-numeric: tabular-nums;
   }
 }

@@ -22,8 +22,9 @@ module.exports = {
         },
       },
       fontFamily: {
-        display: ["Young Serif", "Georgia", "serif"],
-        sans: ["Inter", "Arial", "sans-serif"],
+        display: ["Young Serif", "Georgia", "serif"], // только логотип
+        sans: ["Heebo", "Arial", "sans-serif"],
+        numeric: ["Inter", "Arial", "sans-serif"], // суммы и таймеры, вместе с tabular-nums
       },
       fontSize: {
         // [размер, высота строки]

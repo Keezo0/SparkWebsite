@@ -1,5 +1,15 @@
 // Русские подписи для перечислений из openapi.yaml. Одно действие/статус называется одинаково везде.
-import type { LotCategory, LotStatus, OrderStatus, StageStatus, DisputeStatus } from "@/shared/api/types";
+import type {
+  AvailabilityStatus,
+  ContentFilter,
+  DisputeStatus,
+  LotCategory,
+  LotSort,
+  LotStatus,
+  OrderStatus,
+  StageStatus,
+  TosRights,
+} from "@/shared/api/types";
 
 export const CATEGORY_LABEL: Record<LotCategory, string> = {
   ADOPT: "Адопт",
@@ -44,4 +54,37 @@ export const DISPUTE_STATUS_LABEL: Record<DisputeStatus, string> = {
   OPEN: "Спор открыт",
   RESOLVED_REFUND: "Деньги возвращены",
   RESOLVED_CONTINUE: "Срок продлён",
+};
+
+/** Статус приёма заказов — переключатель в профиле (экран 11). */
+export const AVAILABILITY_LABEL: Record<AvailabilityStatus, string> = {
+  OPEN: "Открыт",
+  WAITLIST: "Лист ожидания",
+  CLOSED: "Закрыт",
+};
+
+/** Тот же статус в публичном профиле Автора (экран 03). */
+export const AVAILABILITY_PUBLIC_LABEL: Record<AvailabilityStatus, string> = {
+  OPEN: "Принимает заказы",
+  WAITLIST: "Лист ожидания",
+  CLOSED: "Заказы закрыты",
+};
+
+export const TOS_RIGHTS_LABEL: Record<TosRights, string> = {
+  PERSONAL: "Личное использование",
+  COMMERCIAL: "Коммерческое использование",
+};
+
+/** Сортировка каталога (FR-CAT-02). Порядок — как в выпадающем списке. */
+export const LOT_SORT_LABEL: Record<LotSort, string> = {
+  ending_soon: "Скоро заканчиваются",
+  newest: "Новые",
+  price_asc: "Ставка по возрастанию",
+  price_desc: "Ставка по убыванию",
+};
+
+export const CONTENT_FILTER_LABEL: Record<ContentFilter, string> = {
+  all: "Все",
+  sfw: "SFW",
+  nsfw: "NSFW",
 };

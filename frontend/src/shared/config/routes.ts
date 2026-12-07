@@ -1,10 +1,15 @@
 // Маршруты фронтенда (SPEC 6.3). Используйте эти функции вместо строк в компонентах.
+export type ArtistTab = "portfolio" | "lots" | "tos" | "reviews";
+
 export const routes = {
   catalog: () => "/",
   lot: (id: string) => `/lot/${id}`,
-  artist: (username: string) => `/artist/${username}`,
+  artist: (username: string, tab?: ArtistTab) =>
+    tab && tab !== "portfolio" ? `/artist/${username}?tab=${tab}` : `/artist/${username}`,
   login: (next?: string) => (next ? `/login?next=${encodeURIComponent(next)}` : "/login"),
   register: () => "/register",
+  /** Ссылка из письма подтверждения: /verify-email?token=… (FR-NOT-06). */
+  verifyEmail: () => "/verify-email",
   checkout: (orderId: string) => `/checkout/${orderId}`,
   orders: () => "/orders",
   order: (id: string) => `/orders/${id}`,

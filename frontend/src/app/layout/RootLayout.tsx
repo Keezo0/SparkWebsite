@@ -1,4 +1,5 @@
 import { Outlet, ScrollRestoration } from "react-router";
+import { EmailVerificationBanner } from "@/features/email-verification/EmailVerificationBanner";
 import { Header } from "./Header";
 
 export function RootLayout() {
@@ -11,6 +12,7 @@ export function RootLayout() {
         Перейти к содержимому
       </a>
       <Header />
+      <EmailVerificationBanner />
       <main id="main" tabIndex={-1} className="mx-auto w-full max-w-container px-(--page-padding) py-8 outline-none">
         <Outlet />
       </main>

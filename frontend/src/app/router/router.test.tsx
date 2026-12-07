@@ -23,7 +23,7 @@ describe("роутинг и защита маршрутов (FR-AUTH-05)", () =>
     const { router } = renderApp("/dashboard", "client");
     await waitFor(() => expect(router.state.location.pathname).toBe("/dashboard/lots"));
     const menu = await screen.findByRole("navigation", { name: "Меню кабинета" });
-    expect(within(menu).getByRole("link", { name: "Мои лоты" })).toHaveAttribute("aria-current", "page");
+    await waitFor(() => expect(within(menu).getByRole("link", { name: "Мои лоты" })).toHaveAttribute("aria-current", "page"));
   });
 
   it("Клиенту ссылка «Модерация» не показывается, а страница закрыта", async () => {

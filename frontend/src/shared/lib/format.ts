@@ -60,6 +60,39 @@ export function formatCountdown(ms: number): string {
   return days > 0 ? `${days}${NBSP}дн ${hms}` : hms;
 }
 
+/**
+ * Крупная длительность для сроков: «6 дн 23 ч», «22 ч», «41 мин». Меньше минуты — «меньше минуты».
+ * Отрицательное → «0 мин». Для таймеров торгов — formatCountdown.
+ */
+export function formatDuration(ms: number): string {
+  const totalMin = Math.max(0, Math.floor(ms / 60_000));
+  const days = Math.floor(totalMin / 1440);
+  const hours = Math.floor((totalMin % 1440) / 60);
+  const minutes = totalMin % 60;
+  if (days > 0) return hours > 0 ? `${days}${NBSP}дн ${hours}${NBSP}ч` : `${days}${NBSP}дн`;
+  if (hours > 0) return `${hours}${NBSP}ч`;
+  if (ms > 0 && totalMin === 0) return "меньше минуты";
+  return `${minutes}${NBSP}мин`;
+}
+
+/**
+ * Сколько прошло: «только что», «5 мин назад», «3 ч назад», «вчера», «2 дня назад»; старше недели — «25.11».
+ * Время уведомлений и очереди модерации (экраны 14, 15).
+ */
+export function formatTimeAgo(iso: string | Date, now: Date | number = Date.now()): string {
+  const d = typeof iso === "string" ? new Date(iso) : iso;
+  const nowMs = typeof now === "number" ? now : now.getTime();
+  const diffMin = Math.floor((nowMs - d.getTime()) / 60_000);
+  if (diffMin < 1) return "только что";
+  if (diffMin < 60) return `${diffMin}${NBSP}мин назад`;
+  const hours = Math.floor(diffMin / 60);
+  if (hours < 24) return `${hours}${NBSP}ч назад`;
+  const days = Math.floor(hours / 24);
+  if (days === 1) return "вчера";
+  if (days < 7) return `${days}${NBSP}${plural(days, ["день", "дня", "дней"])} назад`;
+  return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}`;
+}
+
 /** Склонение: plural(5, ["лот", "лота", "лотов"]) → «лотов». */
 export function plural(n: number, forms: readonly [string, string, string]): string {
   const mod10 = n % 10;

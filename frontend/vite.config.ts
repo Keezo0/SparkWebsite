@@ -23,5 +23,8 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
     css: false,
+    // Тесты страниц проходят весь поток (загрузка файла, оплата) через MSW; при параллельном прогоне
+    // всех файлов 5 секунд по умолчанию не хватает.
+    testTimeout: 15_000,
   },
 });

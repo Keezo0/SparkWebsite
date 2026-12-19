@@ -1,12 +1,20 @@
-// Маршруты (SPEC 6.3). Экраны следующих этапов (Ф4–Ф6) пока — заглушки из pages/stubs.
+// Маршруты (SPEC 6.3).
 import { createBrowserRouter, Navigate, type RouteObject } from "react-router";
 import { ArtistPage } from "@/pages/artist/ArtistPage";
 import { CatalogPage } from "@/pages/catalog/CatalogPage";
+import { CheckoutPage } from "@/pages/checkout/CheckoutPage";
+import { EditLotPage, NewLotPage } from "@/pages/dashboard/lots/LotFormPage";
+import { MyLotsPage } from "@/pages/dashboard/lots/MyLotsPage";
+import { PortfolioPage } from "@/pages/dashboard/portfolio/PortfolioPage";
 import { ProfilePage } from "@/pages/dashboard/profile/ProfilePage";
+import { TosPage } from "@/pages/dashboard/tos/TosPage";
 import { LoginPage } from "@/pages/login/LoginPage";
+import { ModerationPage } from "@/pages/moderation/ModerationPage";
+import { NotificationsPage } from "@/pages/notifications/NotificationsPage";
 import { LotPage } from "@/pages/lot/LotPage";
+import { OrderPage } from "@/pages/order/OrderPage";
+import { OrdersPage } from "@/pages/orders/OrdersPage";
 import { RegisterPage } from "@/pages/register/RegisterPage";
-import * as Stub from "@/pages/stubs";
 import { ErrorPage } from "@/pages/system/ErrorPage";
 import { NotFoundPage } from "@/pages/system/NotFoundPage";
 import { UiKitPage } from "@/pages/ui-kit/UiKitPage";
@@ -43,20 +51,21 @@ export const routeObjects: RouteObject[] = [
           {
             element: <RequireAuth />,
             children: [
-              { path: "checkout/:orderId", element: <Stub.CheckoutPage /> },
-              { path: "orders", element: <Stub.OrdersPage /> },
-              { path: "orders/:id", element: <Stub.OrderPage /> },
-              { path: "notifications", element: <Stub.NotificationsPage /> },
+              { path: "checkout/:orderId", element: <CheckoutPage /> },
+              { path: "orders", element: <OrdersPage /> },
+              { path: "orders/:id", element: <OrderPage /> },
+              { path: "notifications", element: <NotificationsPage /> },
               {
                 path: "dashboard",
                 element: <DashboardLayout />,
                 children: [
                   { index: true, element: <Navigate to="lots" replace /> },
-                  { path: "lots", element: <Stub.MyLotsPage /> },
-                  { path: "lots/new", element: <Stub.NewLotPage /> },
+                  { path: "lots", element: <MyLotsPage /> },
+                  { path: "lots/new", element: <NewLotPage /> },
+                  { path: "lots/:id/edit", element: <EditLotPage /> },
                   { path: "profile", element: <ProfilePage /> },
-                  { path: "portfolio", element: <Stub.PortfolioPage /> },
-                  { path: "tos", element: <Stub.TosPage /> },
+                  { path: "portfolio", element: <PortfolioPage /> },
+                  { path: "tos", element: <TosPage /> },
                 ],
               },
             ],
@@ -65,7 +74,7 @@ export const routeObjects: RouteObject[] = [
           // Модератор
           {
             element: <RequireModerator />,
-            children: [{ path: "moderation", element: <Stub.ModerationPage /> }],
+            children: [{ path: "moderation", element: <ModerationPage /> }],
           },
 
           // Витрина компонентов — только в разработке

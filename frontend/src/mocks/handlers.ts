@@ -1,20 +1,34 @@
 // Обработчики MSW по контракту openapi.yaml. Ведут себя как сервер: проверяют права и бизнес-правила
-// (FR-AUC-01…04, FR-PROF-05, FR-AUTH-06) и меняют базу моков из data.ts.
-// Новые эндпоинты добавляются вместе с экранами (Ф4–Ф6).
+// (FR-AUC-01…04, FR-PROF-05, FR-AUTH-03/04/06, FR-LOT-01…03, FR-ORD-01…12, FR-REV-01, FR-NOT-01/02)
+// и меняют базу моков из data.ts. Фоновые задачи сервера (неоплата, старт торгов) моки выполняют при чтении.
 import { http, HttpResponse, delay, ws } from "msw";
 import type { components } from "@/shared/api/schema";
 import {
+  AUTO_APPROVE_MS,
+  DAY,
+  DISPUTE_RESOLVE_MS,
+  HOUR,
   MOCK_PASSWORD,
+  SERVICE_FEE_PERCENT,
   currentTos,
   db,
+  disputeAvailableAt,
   effectiveStatus,
+  findOrder,
   findUser,
   findUserByUsername,
-  mockOrders,
+  iso,
+  markPaid,
+  newOrder,
+  nextOrderNumber,
+  orderEvent,
   resetMockDb,
   toPublic,
+  transaction,
   type MockLot,
+  type MockOrder,
   type MockRole,
+  type MockStage,
 } from "./data";
 
 type S = components["schemas"];
@@ -22,11 +36,11 @@ type Me = S["Me"];
 const API = "*/api/v1";
 const isTest = import.meta.env.MODE === "test";
 
-// Правила аукциона — те же значения, что в конфигурации сервера (FR-AUC-02, FR-PAY-06).
+// Правила аукциона — те же значения, что в конфигурации сервера (FR-AUC-02).
 const ANTI_SNIPE_WINDOW_MS = 3 * 60_000;
 const ANTI_SNIPE_EXTEND_MS = 5 * 60_000;
 const ANTI_SNIPE_MAX = 3;
-const SERVICE_FEE_PERCENT = 5;
+const REVIEW_WINDOW_MS = 24 * HOUR; // модерация лота — до 24 часов (FR-AUTH-04)
 
 // ---------------------------------------------------------------- сессия: переживает перезагрузку в браузере
 const SESSION_KEY = "spark.mock.session";
@@ -61,7 +75,10 @@ const error = (status: number, code: S["ErrorCode"], message: string, details: R
 const validation = (fields: Record<string, string>) =>
   error(400, "VALIDATION_ERROR", "Проверьте выделенные поля", { fields });
 const unauthorized = (): Response => error(401, "UNAUTHORIZED", "Войдите, чтобы продолжить");
+const forbidden = (message = "Недостаточно прав"): Response => error(403, "FORBIDDEN", message);
 const notFound = (message = "Не найдено"): Response => error(404, "NOT_FOUND", message);
+const invalidState = (message: string): Response => error(409, "INVALID_STATE", message);
+const noContent = () => new HttpResponse(null, { status: 204 });
 
 const tokenFor = (user: Me) => `mock-token-${user.id}`;
 const userFromToken = (token: string | null | undefined) => findUser(token?.replace(/^(Bearer )?mock-token-/, ""));
@@ -71,7 +88,42 @@ function authResponse(user: Me): S["AuthResponse"] {
 }
 const currentUser = (request: Request) => userFromToken(request.headers.get("Authorization"));
 
-const iso = (ms: number) => new Date(ms).toISOString();
+/** Список значений из query: `status=A,B` или `status=A&status=B`. */
+function listParam(url: URL, name: string): string[] {
+  return url.searchParams
+    .getAll(name)
+    .flatMap((v) => v.split(","))
+    .map((v) => v.trim())
+    .filter(Boolean);
+}
+
+function page<T>(items: T[], url: URL, defaultLimit: number) {
+  const limit = Number(url.searchParams.get("limit") ?? defaultLimit);
+  const offset = Number(url.searchParams.get("cursor") ?? 0);
+  return {
+    items: items.slice(offset, offset + limit),
+    next_cursor: offset + limit < items.length ? String(offset + limit) : null,
+  };
+}
+
+// ---------------------------------------------------------------- уведомления (FR-NOT-01/02)
+
+/** Уведомление создаётся вместе с событием и сразу уходит в личную комнату user:{id}. */
+function notify(userId: string, type: S["NotificationType"], title: string, body: string, link: string | null) {
+  db.notifications.unshift({
+    id: crypto.randomUUID(),
+    userId,
+    type,
+    title,
+    body,
+    link,
+    is_read: false,
+    created_at: new Date().toISOString(),
+  });
+  emitRealtime(`user:${userId}`, "notification_created", { type });
+}
+const notifyModerators = (type: S["NotificationType"], title: string, body: string, link: string | null) =>
+  db.users.filter((u) => u.is_moderator).forEach((u) => notify(u.id, type, title, body, link));
 
 // ---------------------------------------------------------------- лоты → ответы API
 
@@ -100,20 +152,31 @@ const minNextBid = (lot: MockLot) => {
 };
 const tosKey = (userId: string, lotId: string, tosId: string) => `${userId}:${lotId}:${tosId}`;
 
+/** Заказ на победителя (FR-ORD-01). Сервер создаёт его тикером при завершении торгов, моки — при чтении. */
+function ensureOrder(lot: MockLot, now = Date.now()) {
+  const status = effectiveStatus(lot, now);
+  const last = lot.bids.at(-1);
+  if ((status !== "FINISHED" && status !== "BOUGHT_OUT") || !last) return;
+  if (lot.order_id && findOrder(lot.order_id)) return;
+  const order = newOrder(lot, last.bidderId, last.amount, nextOrderNumber(), Math.min(now, lot.ends_at));
+  db.orders.push(order);
+  lot.order_id = order.id;
+}
+
 function toDetail(lot: MockLot, viewer: Me | null): S["LotDetail"] {
   const now = Date.now();
+  ensureOrder(lot, now);
   const card = toCard(lot, now);
   const last = lot.bids.at(-1);
   const tos = currentTos(lot.artistId);
   const isMine = viewer?.id === lot.artistId;
   const finished = card.status === "FINISHED" || card.status === "BOUGHT_OUT";
-  // Заказ создаётся при завершении с победителем (FR-ORD-01); в моках — при первом чтении.
-  if (finished && last && !lot.order_id) lot.order_id = `66666666-6666-4666-8666-${lot.id.slice(-12)}`;
   const isWinner = Boolean(viewer && finished && last?.bidderId === viewer.id);
   return {
     ...card,
     description: lot.description,
     previews: lot.previews,
+    preview_file_ids: isMine ? lot.previewFileIds : undefined,
     tags: lot.tags,
     min_step: lot.min_step,
     min_next_bid: minNextBid(lot),
@@ -123,10 +186,24 @@ function toDetail(lot: MockLot, viewer: Me | null): S["LotDetail"] {
     tos,
     my_tos_accepted: Boolean(viewer && tos && db.tosAcceptances.has(tosKey(viewer.id, lot.id, tos.id))),
     is_mine: isMine,
-    submitted_at: null,
-    rejection_reason: null,
+    submitted_at: lot.submitted_at === null ? null : iso(lot.submitted_at),
+    rejection_reason: isMine || viewer?.is_moderator ? lot.rejection_reason : null,
     order_id: isMine || isWinner ? lot.order_id : null,
     server_time: new Date(now).toISOString(),
+  };
+}
+
+const toMyLot = (lot: MockLot): S["MyLot"] => {
+  ensureOrder(lot);
+  return { ...toCard(lot), rejection_reason: lot.rejection_reason, order_id: lot.order_id };
+};
+
+function toModerationLot(lot: MockLot, viewer: Me): S["ModerationLot"] {
+  const artist = findUser(lot.artistId)!;
+  return {
+    ...toDetail(lot, viewer),
+    review_deadline: iso((lot.submitted_at ?? lot.created_at) + REVIEW_WINDOW_MS),
+    artist_has_payout: artist.payout_method !== null,
   };
 }
 
@@ -164,7 +241,8 @@ function placeBid(lot: MockLot, user: Me, amount: number): Response | null {
   });
   if (buyout) {
     lot.status = "BOUGHT_OUT";
-    lot.order_id = crypto.randomUUID();
+    lot.ends_at = now;
+    ensureOrder(lot, now);
     emitRealtime(`lot:${lot.id}`, "auction_bought_out", { current_bid: lot.buyout_price });
     return null;
   }
@@ -186,6 +264,189 @@ export function mockPlaceBid(lotId: string, role: MockRole, amount?: number) {
   if (tos) db.tosAcceptances.add(tosKey(user.id, lot.id, tos.id));
   return placeBid(lot, user, amount ?? minNextBid(lot));
 }
+
+// ---------------------------------------------------------------- создание и проверка лота (FR-LOT-01)
+
+const MIN_DURATION_MS = HOUR;
+const MAX_DURATION_MS = 14 * DAY;
+
+function lotInputErrors(body: Partial<S["LotInput"]>): Record<string, string> {
+  const f: Record<string, string> = {};
+  if (!body.category || !["ADOPT", "YCH", "COMMISSION"].includes(body.category)) f.category = "Выберите категорию";
+  if (!body.title?.trim()) f.title = "Введите название";
+  else if (body.title.length > 100) f.title = "Не больше 100 символов";
+  if ((body.description?.length ?? 0) > 3000) f.description = "Не больше 3000 символов";
+  if ((body.preview_file_ids?.length ?? 0) > 6) f.preview_file_ids = "Не больше 6 превью";
+  if ((body.tags?.length ?? 0) > 10) f.tags = "Не больше 10 тегов";
+  else if (body.tags?.some((t) => t.length > 30)) f.tags = "Тег — не длиннее 30 символов";
+  if (body.buyout_price != null && body.starting_bid !== undefined && body.buyout_price <= body.starting_bid) {
+    f.buyout_price = "Цена выкупа должна быть больше стартовой ставки";
+  }
+  if (body.starts_at && body.ends_at) {
+    const duration = Date.parse(body.ends_at) - Date.parse(body.starts_at);
+    if (duration < MIN_DURATION_MS || duration > MAX_DURATION_MS) f.ends_at = "Длительность торгов — от 1 часа до 14 суток";
+  }
+  return f;
+}
+
+/** Полнота лота перед модерацией: черновик можно сохранять неполным, отправить — нет (openapi.yaml, LotInput). */
+function lotSubmitErrors(lot: MockLot): Record<string, string> {
+  const f: Record<string, string> = {};
+  if (!lot.description.trim()) f.description = "Опишите, что входит в работу";
+  if (lot.previewFileIds.length < 1) f.preview_file_ids = "Добавьте хотя бы одно превью";
+  if (lot.starting_bid <= 0) f.starting_bid = "Укажите стартовую ставку";
+  if (lot.min_step <= 0) f.min_step = "Укажите минимальный шаг";
+  return f;
+}
+
+function applyLotInput(lot: MockLot, body: S["LotInput"]) {
+  lot.category = body.category;
+  lot.title = body.title.trim();
+  if (body.description !== undefined) lot.description = body.description;
+  if (body.preview_file_ids !== undefined) {
+    lot.previewFileIds = body.preview_file_ids;
+    lot.previews = body.preview_file_ids.map((id) => db.files.get(id)?.url ?? "");
+  }
+  if (body.tags !== undefined) lot.tags = body.tags;
+  if (body.is_nsfw !== undefined) lot.is_nsfw = body.is_nsfw;
+  if (body.starting_bid !== undefined) lot.starting_bid = body.starting_bid;
+  if (body.min_step !== undefined) lot.min_step = body.min_step;
+  if (body.buyout_price !== undefined) lot.buyout_price = body.buyout_price;
+  if (body.starts_at) lot.starts_at = Date.parse(body.starts_at);
+  if (body.ends_at) lot.ends_at = Date.parse(body.ends_at);
+}
+
+// ---------------------------------------------------------------- заказы → ответы API
+
+/** Фоновые задачи сервера (SPEC 6.5), выполняемые моками при чтении: неоплата 24 ч → CANCELLED. */
+function runOrderTimers(now = Date.now()) {
+  for (const o of db.orders) {
+    if (o.status === "AWAITING_PAYMENT" && o.payment_deadline <= now) {
+      o.status = "CANCELLED";
+      o.cancel_reason_type = "UNPAID";
+      o.events.push(orderEvent(null, "Не оплачен за 24 часа — заказ отменён", now, "AWAITING_PAYMENT", "CANCELLED"));
+      const buyer = findUser(o.buyerId);
+      if (buyer) buyer.unpaid_count += 1;
+    }
+  }
+}
+
+const activeMockStage = (o: MockOrder): MockStage | null => o.stages.find((s) => s.status !== "APPROVED") ?? null;
+
+function toOrderSummary(o: MockOrder): S["OrderSummary"] {
+  const stage = o.status === "IN_PROGRESS" || o.status === "DISPUTE" ? activeMockStage(o) : null;
+  return {
+    id: o.id,
+    number: o.number,
+    lot: o.lot,
+    status: o.status,
+    cancel_reason_type: o.cancel_reason_type,
+    buyer: toPublic(findUser(o.buyerId)!),
+    artist: toPublic(findUser(o.artistId)!),
+    amount: o.amount,
+    service_fee: o.service_fee,
+    total: o.amount + o.service_fee,
+    current_stage: stage ? { id: stage.id, title: stage.title, status: stage.status } : null,
+    payment_deadline: iso(o.payment_deadline),
+    has_review: o.review !== null,
+    created_at: iso(o.created_at),
+  };
+}
+
+function toStage(o: MockOrder, s: MockStage): S["Stage"] {
+  const autoApprove = s.status === "SUBMITTED" && o.status === "IN_PROGRESS" && s.submitted_at !== null;
+  return {
+    id: s.id,
+    stage_order: s.stage_order,
+    title: s.title,
+    status: s.status,
+    revisions_used: s.revisions_used,
+    revisions_limit: s.revisions_limit,
+    is_final: s.is_final,
+    file: s.file,
+    note: s.note,
+    version: s.version,
+    submitted_at: s.submitted_at === null ? null : iso(s.submitted_at),
+    auto_approve_at: autoApprove ? iso(s.submitted_at! + AUTO_APPROVE_MS) : null,
+    revisions: s.revisions,
+  };
+}
+
+function toDispute(o: MockOrder, d: MockOrder["disputes"][number]): S["Dispute"] {
+  return {
+    id: d.id,
+    order_id: o.id,
+    status: d.status,
+    opened_by: toPublic(findUser(d.openedById)!),
+    reason: d.reason,
+    attachments: d.attachments,
+    artist_reply: d.artist_reply,
+    resolution_comment: d.resolution_comment,
+    extend_days: d.extend_days,
+    resolve_deadline: iso(d.created_at + DISPUTE_RESOLVE_MS),
+    created_at: iso(d.created_at),
+    resolved_at: d.resolved_at === null ? null : iso(d.resolved_at),
+  };
+}
+
+type OrderRoleView = S["OrderDetail"]["my_role"];
+function orderRole(o: MockOrder, me: Me): OrderRoleView | null {
+  if (o.buyerId === me.id) return "buyer";
+  if (o.artistId === me.id) return "artist";
+  return me.is_moderator ? "moderator" : null;
+}
+
+function toOrderDetail(o: MockOrder, role: OrderRoleView): S["OrderDetail"] {
+  const open = o.disputes.find((d) => d.status === "OPEN") ?? null;
+  const available = disputeAvailableAt(o);
+  return {
+    ...toOrderSummary(o),
+    my_role: role,
+    tos: o.tos,
+    brief: o.brief,
+    work_deadline: o.work_deadline === null ? null : iso(o.work_deadline),
+    cancel_reason: o.cancel_reason,
+    stages: o.stages.map((s) => toStage(o, s)),
+    events: o.events.map((e) => ({
+      id: e.id,
+      actor: e.actorId ? toPublic(findUser(e.actorId)!) : null,
+      from_status: e.from_status,
+      to_status: e.to_status,
+      title: e.title,
+      created_at: iso(e.created_at),
+    })),
+    transactions: o.transactions,
+    dispute: open ? toDispute(o, open) : null,
+    disputes_history: o.disputes.filter((d) => d.status !== "OPEN").map((d) => toDispute(o, d)),
+    dispute_available_at: available === null ? null : iso(available),
+    review: o.review,
+    server_time: new Date().toISOString(),
+  };
+}
+
+/** Заказ для участника или Модератора; остальным — 404, как требует FR-ORD-09. */
+function loadOrder(request: Request, id: string | readonly string[] | undefined) {
+  const me = currentUser(request);
+  if (!me) return { failure: unauthorized() } as const;
+  runOrderTimers();
+  const order = findOrder(id);
+  const role = order ? orderRole(order, me) : null;
+  if (!order || !role) return { failure: notFound("Заказ не найден") } as const;
+  return { me, order, role } as const;
+}
+
+const orderLink = (o: MockOrder) => `/orders/${o.id}`;
+const lotTitle = (o: MockOrder) => `«${o.lot.title}»`;
+
+/** Смена статуса заказа: журнал order_events и событие в комнату order:{id} (FR-ORD-10, SPEC 6.4). */
+function setOrderStatus(o: MockOrder, to: S["OrderStatus"], actorId: string | null, title: string) {
+  o.events.push(orderEvent(actorId, title, Date.now(), o.status, to));
+  o.status = to;
+  emitRealtime(`order:${o.id}`, "order_status_changed", { status: to });
+}
+
+const respondOrder = (o: MockOrder, role: OrderRoleView, status = 200) =>
+  HttpResponse.json<S["OrderDetail"]>(toOrderDetail(o, role), { status });
 
 // ---------------------------------------------------------------- real-time (SPEC 6.4)
 
@@ -248,8 +509,10 @@ const realtimeHandler = realtime.addEventListener("connection", ({ client }) => 
     if (typeof event.data !== "string") return;
     try {
       const msg = JSON.parse(event.data) as S["RealtimeClientMessage"];
-      // Гость может подписаться только на lot:{id}; order:{id} — только участникам (здесь упрощено).
-      if (msg.action === "subscribe" && (msg.room.startsWith("lot:") || user)) join(msg.room);
+      // Гость — только lot:{id}; user:{id} — только своя комната; order:{id} — участникам (здесь упрощено).
+      const allowed =
+        msg.room.startsWith("lot:") || (user && (msg.room.startsWith("order:") || msg.room === `user:${user.id}`));
+      if (msg.action === "subscribe" && allowed) join(msg.room);
       if (msg.action === "unsubscribe") leave(msg.room);
     } catch {
       /* мусор игнорируем, как и сервер */
@@ -258,20 +521,65 @@ const realtimeHandler = realtime.addEventListener("connection", ({ client }) => 
   client.addEventListener("close", () => [...joined].forEach(leave));
 });
 
-// ---------------------------------------------------------------- файлы
+// ---------------------------------------------------------------- файлы (SPEC 6.6)
 
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MB = 1024 * 1024;
-const fileLimits: Partial<Record<S["FilePurpose"], { types: string[]; max: number }>> = {
+const PRIVATE_PURPOSES: S["FilePurpose"][] = ["BRIEF_REFERENCE", "STAGE_FILE", "REVISION_ATTACHMENT", "DISPUTE_ATTACHMENT"];
+const fileLimits: Record<S["FilePurpose"], { types: string[]; max: number }> = {
   AVATAR: { types: IMAGE_TYPES, max: 20 * MB },
   BANNER: { types: IMAGE_TYPES, max: 20 * MB },
   PORTFOLIO: { types: IMAGE_TYPES, max: 20 * MB },
   LOT_PREVIEW: { types: IMAGE_TYPES, max: 20 * MB },
+  BRIEF_REFERENCE: { types: IMAGE_TYPES, max: 10 * MB },
+  STAGE_FILE: { types: IMAGE_TYPES, max: 20 * MB },
+  REVISION_ATTACHMENT: { types: IMAGE_TYPES, max: 10 * MB },
+  DISPUTE_ATTACHMENT: { types: IMAGE_TYPES, max: 10 * MB },
 };
 
-function objectUrl(file: File, id: string): string {
+interface Upload {
+  fields: Record<string, string>;
+  /** blob есть только в браузере — для превью через createObjectURL */
+  file: { name: string; type: string; size: number; blob: Blob | null } | null;
+}
+
+/**
+ * Разбор multipart/form-data. В браузере — request.formData(); под Vitest + jsdom undici не может создать
+ * File при разборе, поэтому части читаются вручную (мокам нужны только имя, тип и размер файла).
+ */
+async function readUpload(request: Request): Promise<Upload> {
+  const result: Upload = { fields: {}, file: null };
   try {
-    if (typeof URL.createObjectURL === "function") return URL.createObjectURL(file);
+    const form = await request.clone().formData();
+    form.forEach((value, key) => {
+      if (typeof value === "string") result.fields[key] = value;
+      else if (key === "file") result.file = { name: value.name, type: value.type, size: value.size, blob: value };
+    });
+    return result;
+  } catch {
+    const boundary = /boundary=(.+)$/.exec(request.headers.get("content-type") ?? "")?.[1];
+    if (!boundary) return result;
+    const text = new TextDecoder("latin1").decode(await request.arrayBuffer());
+    for (const part of text.split(`--${boundary}`)) {
+      const sep = part.indexOf("\r\n\r\n");
+      const head = sep < 0 ? "" : part.slice(0, sep);
+      const name = /name="([^"]*)"/.exec(head)?.[1];
+      if (!name) continue;
+      const body = part.slice(sep + 4).replace(/\r\n$/, "");
+      const filename = /filename="([^"]*)"/.exec(head)?.[1];
+      if (filename === undefined) result.fields[name] = body;
+      else {
+        const type = /content-type:\s*(\S+)/i.exec(head)?.[1] ?? "";
+        result.file = { name: filename, type, size: body.length, blob: null };
+      }
+    }
+    return result;
+  }
+}
+
+function objectUrl(file: Blob | null, id: string): string {
+  try {
+    if (file && typeof URL.createObjectURL === "function") return URL.createObjectURL(file);
   } catch {
     /* jsdom не умеет createObjectURL */
   }
@@ -297,19 +605,17 @@ function artistProfile(user: Me): S["ArtistProfile"] {
     availability: user.availability,
     rating,
     reviews_count: reviews.length,
-    completed_orders_count: reviews.length + 3,
+    completed_orders_count: db.orders.filter((o) => o.artistId === user.id && o.status === "COMPLETED").length + 3,
     unpaid_count: user.unpaid_count,
   };
 }
 
-function page<T>(items: T[], url: URL, defaultLimit: number) {
-  const limit = Number(url.searchParams.get("limit") ?? defaultLimit);
-  const offset = Number(url.searchParams.get("cursor") ?? 0);
-  return {
-    items: items.slice(offset, offset + limit),
-    next_cursor: offset + limit < items.length ? String(offset + limit) : null,
-  };
-}
+const requireModerator = (request: Request) => {
+  const me = currentUser(request);
+  if (!me) return { failure: unauthorized() } as const;
+  if (!me.is_moderator) return { failure: forbidden("Раздел доступен только Модератору") } as const;
+  return { me } as const;
+};
 
 export const handlers = [
   realtimeHandler,
@@ -365,7 +671,7 @@ export const handlers = [
   }),
   http.post(`${API}/auth/logout`, () => {
     setSessionUserId(null);
-    return new HttpResponse(null, { status: 204 });
+    return noContent();
   }),
   // Токены в моках: «expired…» — истёк, «invalid…» или пустой — недействителен, остальные — подтверждают
   // email текущего пользователя (на сервере токен сам указывает на пользователя).
@@ -379,7 +685,7 @@ export const handlers = [
     const user = findUser(getSessionUserId());
     if (user) user.email_verified = true;
     db.verifiedTokens.add(token);
-    return new HttpResponse(null, { status: 204 });
+    return noContent();
   }),
 
   // ---- me
@@ -424,30 +730,146 @@ export const handlers = [
     }
     return HttpResponse.json(me);
   }),
+  http.get(`${API}/me/lots`, async ({ request }) => {
+    await delay(200);
+    const me = currentUser(request);
+    if (!me) return unauthorized();
+    const url = new URL(request.url);
+    const statuses = listParam(url, "status");
+    const now = Date.now();
+    const items = db.lots
+      .filter((l) => l.artistId === me.id)
+      .filter((l) => !statuses.length || statuses.includes(effectiveStatus(l, now)))
+      .sort((a, b) => b.created_at - a.created_at)
+      .map(toMyLot);
+    return HttpResponse.json<S["MyLotPage"]>(page(items, url, 20));
+  }),
+
+  // ---- portfolio (FR-PROF-02)
+  http.get(`${API}/me/portfolio`, ({ request }) => {
+    const me = currentUser(request);
+    if (!me) return unauthorized();
+    return HttpResponse.json<S["PortfolioPage"]>(page(db.portfolio[me.id] ?? [], new URL(request.url), 24));
+  }),
+  http.post(`${API}/me/portfolio`, async ({ request }) => {
+    await delay(250);
+    const me = currentUser(request);
+    if (!me) return unauthorized();
+    const body = (await request.json()) as S["PortfolioItemInput"];
+    const fields: Record<string, string> = {};
+    const file = db.files.get(body.file_id);
+    if (!file) fields.file_id = "Загрузите изображение";
+    if (!body.title?.trim()) fields.title = "Введите название";
+    else if (body.title.length > 100) fields.title = "Не больше 100 символов";
+    if ((body.tags?.length ?? 0) > 10) fields.tags = "Не больше 10 тегов";
+    if (Object.keys(fields).length) return validation(fields);
+    const item: S["PortfolioItem"] = {
+      id: crypto.randomUUID(),
+      image_url: file!.url,
+      title: body.title.trim(),
+      tags: body.tags ?? [],
+      is_nsfw: body.is_nsfw ?? false,
+      lot_id: body.lot_id ?? null,
+      created_at: new Date().toISOString(),
+    };
+    (db.portfolio[me.id] ??= []).unshift(item);
+    return HttpResponse.json(item, { status: 201 });
+  }),
+  http.patch(`${API}/me/portfolio/:itemId`, async ({ request, params }) => {
+    await delay(200);
+    const me = currentUser(request);
+    if (!me) return unauthorized();
+    const item = db.portfolio[me.id]?.find((i) => i.id === params.itemId);
+    if (!item) return notFound("Работа не найдена");
+    const body = (await request.json()) as S["PortfolioItemPatch"];
+    if (body.title !== undefined && !body.title.trim()) return validation({ title: "Введите название" });
+    if ((body.tags?.length ?? 0) > 10) return validation({ tags: "Не больше 10 тегов" });
+    if (body.title !== undefined) item.title = body.title.trim();
+    if (body.tags !== undefined) item.tags = body.tags;
+    if (body.is_nsfw !== undefined) item.is_nsfw = body.is_nsfw;
+    if (body.lot_id !== undefined) item.lot_id = body.lot_id;
+    return HttpResponse.json(item);
+  }),
+  http.delete(`${API}/me/portfolio/:itemId`, ({ request, params }) => {
+    const me = currentUser(request);
+    if (!me) return unauthorized();
+    const list = db.portfolio[me.id] ?? [];
+    if (!list.some((i) => i.id === params.itemId)) return notFound("Работа не найдена");
+    db.portfolio[me.id] = list.filter((i) => i.id !== params.itemId);
+    return noContent();
+  }),
+
+  // ---- ToS (FR-PROF-04): каждое сохранение — новая версия
+  http.get(`${API}/me/tos`, ({ request }) => {
+    const me = currentUser(request);
+    if (!me) return unauthorized();
+    return HttpResponse.json<S["TosVersion"][]>(db.tos[me.id] ?? []);
+  }),
+  http.post(`${API}/me/tos`, async ({ request }) => {
+    await delay(250);
+    const me = currentUser(request);
+    if (!me) return unauthorized();
+    const body = (await request.json()) as S["TosInput"];
+    const fields: Record<string, string> = {};
+    if (!Number.isInteger(body.turnaround_days) || body.turnaround_days < 1 || body.turnaround_days > 90) {
+      fields.turnaround_days = "От 1 до 90 дней";
+    }
+    if (!Number.isInteger(body.revisions_per_stage) || body.revisions_per_stage < 0 || body.revisions_per_stage > 20) {
+      fields.revisions_per_stage = "От 0 до 20 правок";
+    }
+    if (!body.text?.trim()) fields.text = "Опишите условия";
+    else if (body.text.length > 5000) fields.text = "Не больше 5000 символов";
+    if (Object.keys(fields).length) return validation(fields);
+    const versions = (db.tos[me.id] ??= []);
+    const tos: S["TosVersion"] = {
+      id: crypto.randomUUID(),
+      version: (versions[0]?.version ?? 0) + 1,
+      turnaround_days: body.turnaround_days,
+      revisions_per_stage: body.revisions_per_stage,
+      rights: body.rights,
+      text: body.text,
+      created_at: new Date().toISOString(),
+    };
+    versions.unshift(tos);
+    me.has_tos = true;
+    return HttpResponse.json(tos, { status: 201 });
+  }),
 
   // ---- files
   http.post(`${API}/files`, async ({ request }) => {
     await delay(300);
-    if (!currentUser(request)) return unauthorized();
-    const form = await request.formData();
-    const file = form.get("file");
-    const purpose = form.get("purpose") as S["FilePurpose"] | null;
-    if (!(file instanceof File) || !purpose) return validation({ file: "Выберите файл" });
-    const limits = fileLimits[purpose];
-    if (limits && !limits.types.includes(file.type)) {
+    const me = currentUser(request);
+    if (!me) return unauthorized();
+    const { fields, file } = await readUpload(request);
+    const purpose = fields.purpose as S["FilePurpose"] | undefined;
+    if (!file || !purpose || !fileLimits[purpose]) return validation({ file: "Выберите файл" });
+    const isPrivate = PRIVATE_PURPOSES.includes(purpose);
+    const orderIdParam = fields.order_id;
+    if (isPrivate) {
+      const order = typeof orderIdParam === "string" ? findOrder(orderIdParam) : null;
+      if (!order || !orderRole(order, me)) return notFound("Заказ не найден");
+    }
+    let limits = fileLimits[purpose];
+    if (purpose === "STAGE_FILE") {
+      const stageId = fields.stage_id;
+      const order = findOrder(String(orderIdParam));
+      const stage = order?.stages.find((s) => s.id === stageId);
+      const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+      // Финал и «Передача»: ещё ZIP и PSD до 100 МБ (FR-ORD-05).
+      if (stage?.is_final && ["zip", "psd"].includes(ext)) limits = { types: [file.type], max: 100 * MB };
+    }
+    if (!limits.types.includes(file.type)) {
       return error(400, "FILE_TYPE_NOT_ALLOWED", "Подходят только изображения JPG, PNG или WebP");
     }
-    if (limits && file.size > limits.max) {
-      return error(400, "FILE_TOO_LARGE", `Файл больше ${Math.round(limits.max / MB)} МБ`);
-    }
+    if (file.size > limits.max) return error(400, "FILE_TOO_LARGE", `Файл больше ${Math.round(limits.max / MB)} МБ`);
     const id = crypto.randomUUID();
     const ref: S["FileRef"] = {
       id,
-      url: objectUrl(file, id),
-      url_expires_at: null,
-      content_type: file.type,
+      url: objectUrl(file.blob, id),
+      url_expires_at: isPrivate ? iso(Date.now() + 15 * 60_000) : null,
+      content_type: file.type || "application/octet-stream",
       size: file.size,
-      visibility: "PUBLIC",
+      visibility: isPrivate ? "PRIVATE" : "PUBLIC",
       original_name: file.name,
     };
     db.files.set(id, ref);
@@ -501,11 +923,94 @@ export const handlers = [
       server_time: new Date(now).toISOString(),
     });
   }),
+  http.post(`${API}/lots`, async ({ request }) => {
+    await delay(250);
+    const me = currentUser(request);
+    if (!me) return unauthorized();
+    const body = (await request.json()) as S["LotInput"];
+    const fields = lotInputErrors(body);
+    if (Object.keys(fields).length) return validation(fields);
+    const now = Date.now();
+    const lot: MockLot = {
+      id: crypto.randomUUID(),
+      title: "",
+      category: body.category,
+      status: "DRAFT",
+      artistId: me.id,
+      description: "",
+      previews: [],
+      previewFileIds: [],
+      tags: [],
+      is_nsfw: false,
+      starting_bid: 0,
+      min_step: 0,
+      buyout_price: null,
+      starts_at: now + HOUR,
+      ends_at: now + DAY,
+      extensions_count: 0,
+      bids: [],
+      order_id: null,
+      submitted_at: null,
+      rejection_reason: null,
+      created_at: now,
+    };
+    applyLotInput(lot, body);
+    db.lots.push(lot);
+    return HttpResponse.json(toDetail(lot, me), { status: 201 });
+  }),
   http.get(`${API}/lots/:lotId`, async ({ request, params }) => {
     await delay(200);
     const lot = findLot(params.lotId);
     const me = currentUser(request);
     if (!lot || (!isPublic(lot) && me?.id !== lot.artistId && !me?.is_moderator)) return notFound("Лот не найден");
+    return HttpResponse.json(toDetail(lot, me));
+  }),
+  http.patch(`${API}/lots/:lotId`, async ({ request, params }) => {
+    await delay(250);
+    const me = currentUser(request);
+    if (!me) return unauthorized();
+    const lot = findLot(params.lotId);
+    if (!lot || lot.artistId !== me.id) return notFound("Лот не найден");
+    // После одобрения лот не редактируется (FR-LOT-03); отклонённый при правке возвращается в черновик.
+    if (lot.status !== "DRAFT" && lot.status !== "REJECTED") {
+      return invalidState("Лот уже на модерации или одобрен — изменить его нельзя, можно только отменить");
+    }
+    const body = (await request.json()) as S["LotInput"];
+    const fields = lotInputErrors(body);
+    if (Object.keys(fields).length) return validation(fields);
+    applyLotInput(lot, body);
+    lot.status = "DRAFT";
+    return HttpResponse.json(toDetail(lot, me));
+  }),
+  http.post(`${API}/lots/:lotId/submit`, async ({ request, params }) => {
+    await delay(250);
+    const me = currentUser(request);
+    if (!me) return unauthorized();
+    const lot = findLot(params.lotId);
+    if (!lot || lot.artistId !== me.id) return notFound("Лот не найден");
+    if (lot.status !== "DRAFT") return invalidState("Отправить на модерацию можно только черновик");
+    // FR-AUTH-03: без ToS и способа выплат лот на модерацию не уходит.
+    if (!currentTos(me.id)) return error(409, "TOS_REQUIRED", "Заполните условия (ToS) — без них лот не отправить на модерацию");
+    if (!me.payout_method) return error(409, "PAYOUT_REQUIRED", "Привяжите способ выплат — без него лот не отправить на модерацию");
+    const fields = { ...lotSubmitErrors(lot), ...lotInputErrors({ ...lot, starts_at: iso(lot.starts_at), ends_at: iso(lot.ends_at) }) };
+    if (Object.keys(fields).length) return validation(fields);
+    lot.status = "PENDING_REVIEW";
+    lot.submitted_at = Date.now();
+    lot.rejection_reason = null;
+    return HttpResponse.json(toDetail(lot, me));
+  }),
+  http.post(`${API}/lots/:lotId/cancel`, async ({ request, params }) => {
+    await delay(200);
+    const me = currentUser(request);
+    if (!me) return unauthorized();
+    const lot = findLot(params.lotId);
+    if (!lot || lot.artistId !== me.id) return notFound("Лот не найден");
+    const status = effectiveStatus(lot);
+    if (!["DRAFT", "PENDING_REVIEW", "SCHEDULED", "ACTIVE"].includes(status)) {
+      return invalidState("Этот лот уже нельзя отменить");
+    }
+    if (lot.bids.length > 0) return error(409, "HAS_BIDS", "На лот уже есть ставки — отменить его нельзя");
+    lot.status = "CANCELLED";
     return HttpResponse.json(toDetail(lot, me));
   }),
   http.get(`${API}/lots/:lotId/bids`, ({ request, params }) => {
@@ -531,7 +1036,7 @@ export const handlers = [
       return error(409, "TOS_OUTDATED", "Автор обновил условия — прочитайте новую версию и примите её");
     }
     db.tosAcceptances.add(tosKey(me.id, lot.id, tos.id));
-    return new HttpResponse(null, { status: 204 });
+    return noContent();
   }),
   http.post(`${API}/lots/:lotId/bids`, async ({ request, params }) => {
     await delay(300);
@@ -561,31 +1066,371 @@ export const handlers = [
     return HttpResponse.json<S["BuyoutResult"]>({ order_id: lot.order_id!, lot: toDetail(lot, me) }, { status: 201 });
   }),
 
-  // ---- notifications
-  http.get(`${API}/notifications/unread-count`, ({ request }) => {
-    if (!currentUser(request)) return unauthorized();
-    return HttpResponse.json({ count: db.notifications.filter((n) => !n.is_read).length });
+  // ---- moderation (FR-AUTH-04, FR-ORD-12)
+  http.get(`${API}/moderation/lots`, async ({ request }) => {
+    await delay(200);
+    const auth = requireModerator(request);
+    if ("failure" in auth) return auth.failure;
+    const queue = db.lots
+      .filter((l) => l.status === "PENDING_REVIEW")
+      .sort((a, b) => (a.submitted_at ?? 0) - (b.submitted_at ?? 0));
+    const url = new URL(request.url);
+    return HttpResponse.json<S["ModerationLotPage"]>({
+      ...page(queue.map((l) => toModerationLot(l, auth.me)), url, 20),
+      total: queue.length,
+    });
   }),
-  http.get(`${API}/notifications`, ({ request }) => {
-    if (!currentUser(request)) return unauthorized();
-    const unreadOnly = new URL(request.url).searchParams.get("unread_only") === "true";
-    const items = unreadOnly ? db.notifications.filter((n) => !n.is_read) : db.notifications;
-    return HttpResponse.json<S["NotificationPage"]>({ items, next_cursor: null });
+  http.post(`${API}/moderation/lots/:lotId/approve`, async ({ request, params }) => {
+    await delay(250);
+    const auth = requireModerator(request);
+    if ("failure" in auth) return auth.failure;
+    const lot = findLot(params.lotId);
+    if (!lot) return notFound("Лот не найден");
+    if (lot.status !== "PENDING_REVIEW") return invalidState("Лот уже проверен");
+    const now = Date.now();
+    // Старт прошёл, пока лот был на проверке, — сдвигаем на момент одобрения, длительность сохраняется.
+    if (lot.starts_at <= now) {
+      const duration = lot.ends_at - lot.starts_at;
+      lot.starts_at = now;
+      lot.ends_at = now + duration;
+      lot.status = "ACTIVE";
+    } else {
+      lot.status = "SCHEDULED";
+    }
+    notify(lot.artistId, "LOT_APPROVED", "Лот одобрен", `«${lot.title}» прошёл модерацию.`, `/lot/${lot.id}`);
+    return HttpResponse.json(toDetail(lot, auth.me));
   }),
-  http.post(`${API}/notifications/read-all`, ({ request }) => {
-    if (!currentUser(request)) return unauthorized();
-    db.notifications = db.notifications.map((n) => ({ ...n, is_read: true }));
-    return new HttpResponse(null, { status: 204 });
+  http.post(`${API}/moderation/lots/:lotId/reject`, async ({ request, params }) => {
+    await delay(250);
+    const auth = requireModerator(request);
+    if ("failure" in auth) return auth.failure;
+    const lot = findLot(params.lotId);
+    if (!lot) return notFound("Лот не найден");
+    const { reason } = (await request.json()) as { reason: string };
+    if (!reason?.trim()) return validation({ reason: "Укажите причину отказа" });
+    if (lot.status !== "PENDING_REVIEW") return invalidState("Лот уже проверен");
+    lot.status = "REJECTED";
+    lot.rejection_reason = reason.trim();
+    notify(lot.artistId, "LOT_REJECTED", "Лот отклонён", `«${lot.title}»: ${lot.rejection_reason}`, "/dashboard/lots");
+    return HttpResponse.json(toDetail(lot, auth.me));
+  }),
+  http.get(`${API}/moderation/disputes`, async ({ request }) => {
+    await delay(200);
+    const auth = requireModerator(request);
+    if ("failure" in auth) return auth.failure;
+    const open = db.orders
+      .flatMap((o) => o.disputes.filter((d) => d.status === "OPEN").map((d) => ({ o, d })))
+      .sort((a, b) => a.d.created_at - b.d.created_at)
+      .map<S["DisputeQueueItem"]>(({ o, d }) => ({ ...toDispute(o, d), order: toOrderSummary(o) }));
+    return HttpResponse.json<S["DisputePage"]>({ ...page(open, new URL(request.url), 20), total: open.length });
+  }),
+  http.post(`${API}/moderation/disputes/:disputeId/resolve`, async ({ request, params }) => {
+    await delay(300);
+    const auth = requireModerator(request);
+    if ("failure" in auth) return auth.failure;
+    const order = db.orders.find((o) => o.disputes.some((d) => d.id === params.disputeId));
+    const dispute = order?.disputes.find((d) => d.id === params.disputeId);
+    if (!order || !dispute) return notFound("Спор не найден");
+    if (dispute.status !== "OPEN") return invalidState("Спор уже решён");
+    const body = (await request.json()) as S["DisputeResolveInput"];
+    const fields: Record<string, string> = {};
+    if (!body.comment?.trim()) fields.comment = "Объясните решение сторонам";
+    const days = body.extend_days ?? 7;
+    if (body.decision === "CONTINUE" && (!Number.isInteger(days) || days < 1 || days > 90)) fields.extend_days = "От 1 до 90 дней";
+    if (Object.keys(fields).length) return validation(fields);
+
+    const now = Date.now();
+    dispute.resolution_comment = body.comment.trim();
+    dispute.resolved_at = now;
+    if (body.decision === "REFUND") {
+      dispute.status = "RESOLVED_REFUND";
+      order.transactions.push(transaction("REFUND", order.amount + order.service_fee, now));
+      order.cancel_reason_type = "DISPUTE_REFUND";
+      setOrderStatus(order, "CANCELLED", auth.me.id, "Спор решён в пользу Клиента, деньги возвращены (REFUND)");
+    } else {
+      dispute.status = "RESOLVED_CONTINUE";
+      dispute.extend_days = days;
+      order.work_deadline = Math.max(order.work_deadline ?? now, now) + days * DAY;
+      setOrderStatus(order, "IN_PROGRESS", auth.me.id, `Спор решён в пользу Автора, срок продлён на ${days} дн.`);
+    }
+    const text =
+      body.decision === "REFUND"
+        ? `Модератор вернул деньги Клиенту по заказу #${order.number}.`
+        : `Модератор продлил срок по заказу #${order.number} на ${days} дн.`;
+    notify(order.buyerId, "DISPUTE_RESOLVED", "Спор решён", text, orderLink(order));
+    notify(order.artistId, "DISPUTE_RESOLVED", "Спор решён", text, orderLink(order));
+    return HttpResponse.json(toDispute(order, dispute));
   }),
 
-  // ---- orders
-  http.get(`${API}/orders`, ({ request }) => {
+  // ---- notifications (FR-NOT-01)
+  http.get(`${API}/notifications/unread-count`, ({ request }) => {
     const me = currentUser(request);
     if (!me) return unauthorized();
-    const role = new URL(request.url).searchParams.get("role");
-    const author = findUser(db.roles.author)!;
-    const items = role === "buyer" ? mockOrders(toPublic(me), toPublic(author)) : [];
-    return HttpResponse.json<S["OrderPage"]>({ items, next_cursor: null });
+    return HttpResponse.json({ count: db.notifications.filter((n) => n.userId === me.id && !n.is_read).length });
+  }),
+  http.get(`${API}/notifications`, ({ request }) => {
+    const me = currentUser(request);
+    if (!me) return unauthorized();
+    const url = new URL(request.url);
+    const unreadOnly = url.searchParams.get("unread_only") === "true";
+    const items = db.notifications
+      .filter((n) => n.userId === me.id && (!unreadOnly || !n.is_read))
+      .map(({ userId: _userId, ...n }) => n);
+    return HttpResponse.json<S["NotificationPage"]>(page(items, url, 20));
+  }),
+  http.post(`${API}/notifications/read`, async ({ request }) => {
+    const me = currentUser(request);
+    if (!me) return unauthorized();
+    const { ids } = (await request.json()) as { ids: string[] };
+    db.notifications.forEach((n) => {
+      if (n.userId === me.id && ids.includes(n.id)) n.is_read = true;
+    });
+    return noContent();
+  }),
+  http.post(`${API}/notifications/read-all`, ({ request }) => {
+    const me = currentUser(request);
+    if (!me) return unauthorized();
+    db.notifications.forEach((n) => {
+      if (n.userId === me.id) n.is_read = true;
+    });
+    return noContent();
+  }),
+
+  // ---- orders (FR-ORD-*)
+  http.get(`${API}/orders`, async ({ request }) => {
+    await delay(200);
+    const me = currentUser(request);
+    if (!me) return unauthorized();
+    runOrderTimers();
+    const url = new URL(request.url);
+    const role = url.searchParams.get("role");
+    if (role !== "buyer" && role !== "artist") return validation({ role: "Укажите роль: buyer или artist" });
+    const statuses = listParam(url, "status");
+    const items = db.orders
+      .filter((o) => (role === "buyer" ? o.buyerId : o.artistId) === me.id)
+      .filter((o) => !statuses.length || statuses.includes(o.status))
+      .sort((a, b) => b.created_at - a.created_at)
+      .map(toOrderSummary);
+    return HttpResponse.json<S["OrderPage"]>(page(items, url, 20));
+  }),
+  http.get(`${API}/orders/:orderId`, async ({ request, params }) => {
+    await delay(200);
+    const r = loadOrder(request, params.orderId);
+    if ("failure" in r) return r.failure;
+    return respondOrder(r.order, r.role);
+  }),
+  http.put(`${API}/orders/:orderId/brief`, async ({ request, params }) => {
+    await delay(250);
+    const r = loadOrder(request, params.orderId);
+    if ("failure" in r) return r.failure;
+    const { order } = r;
+    if (r.role !== "buyer") return notFound("Заказ не найден");
+    if (order.lot.category === "ADOPT") return invalidState("Для адопта бриф не нужен");
+    if (order.status !== "AWAITING_PAYMENT") return invalidState("Бриф меняется только до оплаты");
+    const body = (await request.json()) as S["BriefInput"];
+    const fields: Record<string, string> = {};
+    if (!body.text?.trim()) fields.text = "Опишите, что нарисовать";
+    else if (body.text.length > 2000) fields.text = "Не больше 2000 символов";
+    if (body.reference_file_ids.length > 5) fields.reference_file_ids = "Не больше 5 референсов";
+    if (order.lot.category === "YCH" && body.reference_file_ids.length === 0) {
+      fields.reference_file_ids = "Для YCH нужен референс персонажа";
+    }
+    if (Object.keys(fields).length) return validation(fields);
+    order.brief = {
+      text: body.text.trim(),
+      references: body.reference_file_ids.map((id) => db.files.get(id)).filter((f) => f !== undefined),
+      deadline_wish: body.deadline_wish?.trim() || null,
+    };
+    return respondOrder(order, r.role);
+  }),
+  http.post(`${API}/orders/:orderId/pay`, async ({ request, params }) => {
+    await delay(400);
+    const r = loadOrder(request, params.orderId);
+    if ("failure" in r) return r.failure;
+    const { order } = r;
+    if (r.role !== "buyer") return notFound("Заказ не найден");
+    if (order.status === "CANCELLED" && order.cancel_reason_type === "UNPAID") {
+      return error(409, "PAYMENT_DEADLINE_PASSED", "Срок оплаты истёк — заказ отменён");
+    }
+    if (order.status !== "AWAITING_PAYMENT") return invalidState("Заказ уже оплачен");
+    if (order.lot.category !== "ADOPT" && !order.brief) {
+      return error(409, "BRIEF_REQUIRED", "Заполните бриф — без него Автор не начнёт работу");
+    }
+    // FakeGateway (FR-PAY-01): платёж сразу проходит, как будто ЮKassa прислала payment.succeeded.
+    // confirmation_url ведёт обратно на страницу заказа — так же, как return_url после страницы ЮKassa.
+    markPaid(order, Date.now());
+    emitRealtime(`order:${order.id}`, "order_status_changed", { status: order.status });
+    notify(order.artistId, "ORDER_PAID", "Заказ оплачен", `${lotTitle(order)}: Клиент оплатил заказ #${order.number}. Можно начинать работу.`, orderLink(order));
+    return HttpResponse.json<S["PayResult"]>({ confirmation_url: `${orderLink(order)}?payment=return` });
+  }),
+  http.post(`${API}/orders/:orderId/stages/:stageId/submit`, async ({ request, params }) => {
+    await delay(300);
+    const r = loadOrder(request, params.orderId);
+    if ("failure" in r) return r.failure;
+    const { order } = r;
+    if (r.role !== "artist") return notFound("Заказ не найден");
+    const stage = order.stages.find((s) => s.id === params.stageId);
+    if (!stage) return notFound("Этап не найден");
+    if (order.status !== "IN_PROGRESS") return invalidState("Пока заказ не в работе, этапы не загружаются");
+    if (activeMockStage(order) !== stage || (stage.status !== "PENDING" && stage.status !== "REVISION_REQUESTED")) {
+      return invalidState("Этот этап сейчас нельзя загрузить");
+    }
+    const body = (await request.json()) as S["StageSubmitInput"];
+    const file = db.files.get(body.file_id);
+    if (!file) return validation({ file_id: "Загрузите файл этапа" });
+    if ((body.note?.length ?? 0) > 2000) return validation({ note: "Не больше 2000 символов" });
+    stage.status = "SUBMITTED";
+    stage.version += 1;
+    stage.submitted_at = Date.now();
+    stage.file = file;
+    stage.note = body.note?.trim() || null;
+    order.events.push(orderEvent(order.artistId, `${stage.title} загружен`, Date.now()));
+    emitRealtime(`order:${order.id}`, "stage_updated", { stage_id: stage.id });
+    notify(
+      order.buyerId,
+      "STAGE_SUBMITTED",
+      "Этап загружен",
+      `Автор загрузил «${stage.title}» по заказу #${order.number}. Проверьте и утвердите или запросите правки.`,
+      orderLink(order),
+    );
+    return respondOrder(order, r.role);
+  }),
+  http.post(`${API}/orders/:orderId/stages/:stageId/approve`, async ({ request, params }) => {
+    await delay(300);
+    const r = loadOrder(request, params.orderId);
+    if ("failure" in r) return r.failure;
+    const { order } = r;
+    if (r.role !== "buyer") return notFound("Заказ не найден");
+    const stage = order.stages.find((s) => s.id === params.stageId);
+    if (!stage) return notFound("Этап не найден");
+    if (order.status !== "IN_PROGRESS" || stage.status !== "SUBMITTED") return invalidState("Этап сейчас нельзя утвердить");
+    stage.status = "APPROVED";
+    order.events.push(orderEvent(order.buyerId, `${stage.title} утверждён`, Date.now()));
+    emitRealtime(`order:${order.id}`, "stage_updated", { stage_id: stage.id });
+    if (stage.is_final) {
+      // FR-ORD-07: утверждение последнего этапа завершает заказ и запускает выплату Автору.
+      order.transactions.push(transaction("RELEASE", order.amount, Date.now()));
+      setOrderStatus(order, "COMPLETED", order.buyerId, "Заказ завершён, выплата Автору (RELEASE)");
+      notify(order.artistId, "ORDER_COMPLETED", "Заказ завершён, выплата отправлена", `Заказ #${order.number} завершён.`, orderLink(order));
+    } else {
+      notify(order.artistId, "STAGE_APPROVED", "Этап утверждён", `Клиент утвердил «${stage.title}» по заказу #${order.number}.`, orderLink(order));
+    }
+    return respondOrder(order, r.role);
+  }),
+  http.post(`${API}/orders/:orderId/stages/:stageId/revisions`, async ({ request, params }) => {
+    await delay(300);
+    const r = loadOrder(request, params.orderId);
+    if ("failure" in r) return r.failure;
+    const { order } = r;
+    if (r.role !== "buyer") return notFound("Заказ не найден");
+    const stage = order.stages.find((s) => s.id === params.stageId);
+    if (!stage) return notFound("Этап не найден");
+    if (order.status !== "IN_PROGRESS" || stage.status !== "SUBMITTED" || order.lot.category === "ADOPT") {
+      return invalidState("Правки по этому этапу сейчас недоступны");
+    }
+    if (stage.revisions_used >= stage.revisions_limit) {
+      return error(409, "REVISION_LIMIT", "Лимит правок по ToS исчерпан — утвердите этап или откройте спор");
+    }
+    const body = (await request.json()) as S["RevisionInput"];
+    if (!body.comment?.trim()) return validation({ comment: "Опишите, что исправить" });
+    if (body.comment.length > 2000) return validation({ comment: "Не больше 2000 символов" });
+    stage.status = "REVISION_REQUESTED";
+    stage.revisions_used += 1;
+    stage.revisions.push({
+      id: crypto.randomUUID(),
+      comment: body.comment.trim(),
+      attachment: body.attachment_file_id ? (db.files.get(body.attachment_file_id) ?? null) : null,
+      created_at: new Date().toISOString(),
+    });
+    order.events.push(orderEvent(order.buyerId, `Запрошены правки: ${stage.title}`, Date.now()));
+    emitRealtime(`order:${order.id}`, "stage_updated", { stage_id: stage.id });
+    notify(order.artistId, "REVISION_REQUESTED", "Запрошены правки", `Клиент просит исправить «${stage.title}» по заказу #${order.number}.`, orderLink(order));
+    return respondOrder(order, r.role);
+  }),
+  http.post(`${API}/orders/:orderId/cancel`, async ({ request, params }) => {
+    await delay(300);
+    const r = loadOrder(request, params.orderId);
+    if ("failure" in r) return r.failure;
+    const { order } = r;
+    if (r.role !== "artist") return notFound("Заказ не найден");
+    if (order.status !== "IN_PROGRESS") return invalidState("Отменить можно только заказ в работе");
+    const { reason } = (await request.json()) as { reason: string };
+    if (!reason?.trim()) return validation({ reason: "Объясните Клиенту причину отмены" });
+    order.cancel_reason = reason.trim();
+    order.cancel_reason_type = "ARTIST_CANCELLED";
+    order.transactions.push(transaction("REFUND", order.amount + order.service_fee, Date.now()));
+    setOrderStatus(order, "CANCELLED", order.artistId, "Отменён Автором, деньги возвращены (REFUND)");
+    notify(order.buyerId, "ORDER_CANCELLED_BY_ARTIST", "Заказ отменён Автором", `Заказ #${order.number} отменён, деньги возвращаются полностью.`, orderLink(order));
+    return respondOrder(order, r.role);
+  }),
+  http.post(`${API}/orders/:orderId/dispute`, async ({ request, params }) => {
+    await delay(300);
+    const r = loadOrder(request, params.orderId);
+    if ("failure" in r) return r.failure;
+    const { order } = r;
+    if (r.role !== "buyer") return notFound("Заказ не найден");
+    if (order.disputes.some((d) => d.status === "OPEN")) return error(409, "DISPUTE_ALREADY_OPEN", "Спор по заказу уже открыт");
+    const available = disputeAvailableAt(order);
+    if (available === null || available > Date.now()) {
+      return error(409, "DISPUTE_NOT_AVAILABLE", "Спор пока недоступен", available === null ? {} : { available_at: iso(available) });
+    }
+    const body = (await request.json()) as S["DisputeInput"];
+    if (!body.reason?.trim()) return validation({ reason: "Опишите, что случилось" });
+    if (body.reason.length > 2000) return validation({ reason: "Не больше 2000 символов" });
+    order.disputes.push({
+      id: crypto.randomUUID(),
+      status: "OPEN",
+      openedById: order.buyerId,
+      reason: body.reason.trim(),
+      attachments: (body.file_ids ?? []).map((id) => db.files.get(id)).filter((f) => f !== undefined),
+      artist_reply: null,
+      resolution_comment: null,
+      extend_days: null,
+      created_at: Date.now(),
+      resolved_at: null,
+    });
+    setOrderStatus(order, "DISPUTE", order.buyerId, "Клиент открыл спор");
+    notify(order.artistId, "DISPUTE_OPENED", "Открыт спор", `Клиент открыл спор по заказу #${order.number}. Оставьте объяснение для Модератора.`, orderLink(order));
+    notifyModerators("DISPUTE_OPENED", "Открыт спор", `Заказ #${order.number}: решение нужно в течение 48 часов.`, "/moderation?tab=disputes");
+    return respondOrder(order, r.role, 201);
+  }),
+  http.put(`${API}/orders/:orderId/dispute/reply`, async ({ request, params }) => {
+    await delay(250);
+    const r = loadOrder(request, params.orderId);
+    if ("failure" in r) return r.failure;
+    const { order } = r;
+    if (r.role !== "artist") return notFound("Заказ не найден");
+    const open = order.disputes.find((d) => d.status === "OPEN");
+    if (!open) return invalidState("Открытого спора нет");
+    const { text } = (await request.json()) as { text: string };
+    if (!text?.trim()) return validation({ text: "Напишите объяснение" });
+    open.artist_reply = text.trim();
+    emitRealtime(`order:${order.id}`, "order_status_changed", { status: order.status });
+    return respondOrder(order, r.role);
+  }),
+  http.post(`${API}/orders/:orderId/review`, async ({ request, params }) => {
+    await delay(250);
+    const r = loadOrder(request, params.orderId);
+    if ("failure" in r) return r.failure;
+    const { order, me } = r;
+    if (r.role !== "buyer") return notFound("Заказ не найден");
+    if (order.status !== "COMPLETED") return invalidState("Отзыв можно оставить после завершения заказа");
+    if (order.review) return error(409, "REVIEW_EXISTS", "Вы уже оставили отзыв по этому заказу");
+    const body = (await request.json()) as S["ReviewInput"];
+    if (!Number.isInteger(body.rating) || body.rating < 1 || body.rating > 5) return validation({ rating: "Поставьте оценку от 1 до 5" });
+    if ((body.comment?.length ?? 0) > 1000) return validation({ comment: "Не больше 1000 символов" });
+    const review: S["Review"] = {
+      id: crypto.randomUUID(),
+      rating: body.rating,
+      comment: body.comment?.trim() ?? "",
+      author: toPublic(me),
+      lot: order.lot,
+      created_at: new Date().toISOString(),
+    };
+    order.review = review;
+    (db.reviews[order.artistId] ??= []).unshift(review);
+    notify(order.artistId, "REVIEW_RECEIVED", "Новый отзыв", `${lotTitle(order)}: оценка ${review.rating} из 5.`, `/artist/${findUser(order.artistId)!.username}?tab=reviews`);
+    return HttpResponse.json(review, { status: 201 });
   }),
 
   // ---- artists

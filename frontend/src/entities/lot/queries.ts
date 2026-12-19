@@ -21,3 +21,9 @@ export const lotDetailQuery = (lotId: string, viewerId: string | null) =>
     },
     staleTime: 5_000,
   });
+
+/** Мои лоты (экран 09). Инвалидация ["my-lots"] обновляет все вкладки. */
+export const myLotKeys = {
+  all: ["my-lots"] as const,
+  list: (statuses: readonly string[]) => ["my-lots", statuses.join(",")] as const,
+};

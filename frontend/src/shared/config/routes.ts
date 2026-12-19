@@ -11,10 +11,12 @@ export const routes = {
   /** Ссылка из письма подтверждения: /verify-email?token=… (FR-NOT-06). */
   verifyEmail: () => "/verify-email",
   checkout: (orderId: string) => `/checkout/${orderId}`,
-  orders: () => "/orders",
+  orders: (role?: "artist") => (role ? `/orders?role=${role}` : "/orders"),
   order: (id: string) => `/orders/${id}`,
   myLots: () => "/dashboard/lots",
   newLot: () => "/dashboard/lots/new",
+  /** Исправить черновик или отклонённый лот (FR-LOT-03, кнопка «Исправить» на экране 09). */
+  editLot: (id: string) => `/dashboard/lots/${id}/edit`,
   profile: () => "/dashboard/profile",
   portfolio: () => "/dashboard/portfolio",
   tos: () => "/dashboard/tos",

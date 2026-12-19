@@ -43,12 +43,12 @@ describe("роутинг и защита маршрутов (FR-AUTH-05)", () =>
   it("гость видит «Войти» и «Регистрация», а не колокольчик", async () => {
     renderApp("/");
     expect(await screen.findByRole("link", { name: "Войти" })).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /Уведомления/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Уведомления/ })).not.toBeInTheDocument();
   });
 
   it("вошедший видит колокольчик со счётчиком непрочитанных", async () => {
     renderApp("/", "client");
-    expect(await screen.findByRole("link", { name: "Уведомления: 3 непрочитанных" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Уведомления: 3 непрочитанных" })).toBeInTheDocument();
   });
 
   it("неизвестный адрес — страница 404", async () => {

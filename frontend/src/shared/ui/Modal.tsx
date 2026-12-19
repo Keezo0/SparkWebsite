@@ -1,6 +1,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import type { ReactNode } from "react";
 import { cn } from "@/shared/lib/cn";
+import { Button } from "./Button";
 import { CloseIcon } from "./icons";
 
 export interface ModalProps {
@@ -57,3 +58,59 @@ export function Modal({ open, onOpenChange, trigger, title, description, childre
 }
 
 export const ModalClose = Dialog.Close;
+
+export interface ConfirmModalProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  title: ReactNode;
+  description?: ReactNode;
+  /** Поля формы внутри диалога (например, причина отмены). */
+  children?: ReactNode;
+  confirmLabel: string;
+  cancelLabel?: string;
+  onConfirm: () => void;
+  loading?: boolean;
+  /** Ошибка действия — показывается над кнопками. */
+  error?: ReactNode;
+}
+
+/** Подтверждение необратимого действия: «Отменить лот», «Удалить работу», «Отменить заказ». */
+export function ConfirmModal({
+  open,
+  onOpenChange,
+  title,
+  description,
+  children,
+  confirmLabel,
+  cancelLabel = "Отмена",
+  onConfirm,
+  loading,
+  error,
+}: ConfirmModalProps) {
+  return (
+    <Modal
+      open={open}
+      onOpenChange={onOpenChange}
+      title={title}
+      description={description}
+      size="sm"
+      footer={
+        <>
+          {error && (
+            <p role="alert" className="w-full text-caption text-danger">
+              {error}
+            </p>
+          )}
+          <Dialog.Close asChild>
+            <Button variant="secondary">{cancelLabel}</Button>
+          </Dialog.Close>
+          <Button onClick={onConfirm} loading={loading}>
+            {confirmLabel}
+          </Button>
+        </>
+      }
+    >
+      {children}
+    </Modal>
+  );
+}

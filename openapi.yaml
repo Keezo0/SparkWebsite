@@ -200,7 +200,14 @@ paths:
       parameters:
         - name: status
           in: query
-          schema: { $ref: "#/components/schemas/LotStatus" }
+          description: |
+            Один или несколько статусов через запятую. Вкладки экрана 09: «Идут» — SCHEDULED,ACTIVE;
+            «Завершены» — FINISHED,BOUGHT_OUT,CANCELLED. Без параметра — все лоты.
+          style: form
+          explode: false
+          schema:
+            type: array
+            items: { $ref: "#/components/schemas/LotStatus" }
         - $ref: "#/components/parameters/Cursor"
         - $ref: "#/components/parameters/Limit"
       responses:
@@ -613,7 +620,14 @@ paths:
           schema: { $ref: "#/components/schemas/OrderRole" }
         - name: status
           in: query
-          schema: { $ref: "#/components/schemas/OrderStatus" }
+          description: |
+            Один или несколько статусов через запятую. Фильтр экрана 07: «В работе» — IN_PROGRESS,DISPUTE.
+            Без параметра — все заказы.
+          style: form
+          explode: false
+          schema:
+            type: array
+            items: { $ref: "#/components/schemas/OrderStatus" }
         - $ref: "#/components/parameters/Cursor"
         - $ref: "#/components/parameters/Limit"
       responses:

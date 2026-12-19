@@ -390,7 +390,11 @@ export interface paths {
         get: {
             parameters: {
                 query?: {
-                    status?: components["schemas"]["LotStatus"];
+                    /**
+                     * @description Один или несколько статусов через запятую. Вкладки экрана 09: «Идут» — SCHEDULED,ACTIVE;
+                     *     «Завершены» — FINISHED,BOUGHT_OUT,CANCELLED. Без параметра — все лоты.
+                     */
+                    status?: components["schemas"]["LotStatus"][];
                     /** @description Непрозрачный курсор из next_cursor */
                     cursor?: components["parameters"]["Cursor"];
                     limit?: components["parameters"]["Limit"];
@@ -1274,7 +1278,11 @@ export interface paths {
             parameters: {
                 query: {
                     role: components["schemas"]["OrderRole"];
-                    status?: components["schemas"]["OrderStatus"];
+                    /**
+                     * @description Один или несколько статусов через запятую. Фильтр экрана 07: «В работе» — IN_PROGRESS,DISPUTE.
+                     *     Без параметра — все заказы.
+                     */
+                    status?: components["schemas"]["OrderStatus"][];
                     /** @description Непрозрачный курсор из next_cursor */
                     cursor?: components["parameters"]["Cursor"];
                     limit?: components["parameters"]["Limit"];

@@ -1,4 +1,4 @@
-import { formatCountdown, formatDateTime, formatRating, formatRelativeDateTime, formatRub, NBSP, plural, rublesToKopecks } from "./format";
+import { formatCountdown, formatDateTime, formatDuration, formatRating, formatRelativeDateTime, formatRub, formatTimeAgo, NBSP, plural, rublesToKopecks } from "./format";
 
 
 describe("formatRub", () => {
@@ -75,5 +75,41 @@ describe("formatRating", () => {
   it("одна цифра после запятой", () => {
     expect(formatRating(4.833)).toBe("4,8");
     expect(formatRating(5)).toBe("5,0");
+  });
+});
+
+const sp = (s: string) => s.replace(/\s/g, " ");
+const MIN = 60_000;
+const HOUR = 60 * MIN;
+const DAY = 24 * HOUR;
+
+describe("formatDuration", () => {
+  it("дни и часы, без секунд", () => {
+    expect(sp(formatDuration(6 * DAY + 23 * HOUR + 59 * MIN))).toBe("6 дн 23 ч");
+    expect(sp(formatDuration(2 * DAY))).toBe("2 дн");
+  });
+  it("часы или минуты", () => {
+    expect(sp(formatDuration(22 * HOUR + 5 * MIN))).toBe("22 ч");
+    expect(sp(formatDuration(41 * MIN))).toBe("41 мин");
+  });
+  it("меньше минуты и прошедшее время", () => {
+    expect(formatDuration(20_000)).toBe("меньше минуты");
+    expect(sp(formatDuration(-5 * MIN))).toBe("0 мин");
+  });
+});
+
+describe("formatTimeAgo", () => {
+  const now = new Date(2026, 10, 27, 14, 0);
+  const ago = (ms: number) => sp(formatTimeAgo(new Date(now.getTime() - ms), now));
+  it("минуты и часы", () => {
+    expect(ago(20_000)).toBe("только что");
+    expect(ago(5 * MIN)).toBe("5 мин назад");
+    expect(ago(3 * HOUR)).toBe("3 ч назад");
+  });
+  it("вчера, дни, затем дата", () => {
+    expect(ago(26 * HOUR)).toBe("вчера");
+    expect(ago(2 * DAY)).toBe("2 дня назад");
+    expect(ago(5 * DAY)).toBe("5 дней назад");
+    expect(ago(10 * DAY)).toBe("17.11");
   });
 });

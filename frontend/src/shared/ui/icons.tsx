@@ -82,3 +82,13 @@ export const FilterIcon = (p: IconProps) => (
     <path {...stroke} d="M4 6h16M7 12h10M10 18h4" />
   </svg>
 );
+export const UploadIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path {...stroke} d="M12 15V4m0 0-4 4m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" />
+  </svg>
+);
+export const FileIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path {...stroke} d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5zM14 3v5h5" />
+  </svg>
+);

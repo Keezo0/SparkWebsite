@@ -5,7 +5,7 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", "coverage", "public/mockServiceWorker.js", "src/shared/api/schema.d.ts"] },
+  { ignores: ["dist", "coverage", "test-results", "playwright-report", "public/mockServiceWorker.js", "src/shared/api/schema.d.ts"] },
   {
     files: ["**/*.{ts,tsx}"],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
@@ -18,7 +18,7 @@ export default tseslint.config(
         {
           allowConstantExport: true,
           // Провайдеры экспортируют свой хук рядом — это осознанно.
-          allowExportNames: ["useSession", "useTheme", "useToast", "buttonClasses", "unreadCountQueryKey", "SessionContextForTests"],
+          allowExportNames: ["useSession", "useTheme", "useToast", "buttonClasses", "SessionContextForTests"],
         },
       ],
       "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],

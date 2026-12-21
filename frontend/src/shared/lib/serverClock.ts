@@ -23,6 +23,9 @@ let nowSecond = Math.floor(serverNow() / 1000);
 function subscribe(listener: () => void) {
   listeners.add(listener);
   if (intervalId === undefined) {
+    // Пока подписчиков не было, тик стоял — без этого первая секунда таймера показала бы время
+    // из прошлого (например, минутной давности), а проверки «время вышло» сработали бы неверно.
+    nowSecond = Math.floor(serverNow() / 1000);
     intervalId = window.setInterval(() => {
       nowSecond = Math.floor(serverNow() / 1000);
       listeners.forEach((l) => l());

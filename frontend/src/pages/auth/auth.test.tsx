@@ -1,5 +1,6 @@
-import { screen, waitFor } from "@testing-library/react";
+import { act, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { tokenStore } from "@/shared/api/tokenStore";
 import { renderApp } from "@/test/renderApp";
 
 describe("вход (FR-AUTH-02)", () => {
@@ -17,6 +18,27 @@ describe("вход (FR-AUTH-02)", () => {
     await userEvent.type(screen.getByLabelText("Пароль"), "password");
     await userEvent.click(screen.getByRole("button", { name: "Войти" }));
     await waitFor(() => expect(router.state.location.pathname).toBe("/dashboard/profile"));
+  });
+
+  it("вход чистит кэш запросов: данные прежнего пользователя не показываются новому (FR-ORD-09)", async () => {
+    const { router, queryClient } = renderApp("/login");
+    // Так остаётся заказ Автора, если ответ на его действие пришёл уже после выхода.
+    queryClient.setQueryData(["orders", "detail", "x"], { my_role: "artist" });
+    await userEvent.type(await screen.findByLabelText("Email"), "user@spark.test");
+    await userEvent.type(screen.getByLabelText("Пароль"), "password");
+    await userEvent.click(screen.getByRole("button", { name: "Войти" }));
+    await waitFor(() => expect(router.state.location.pathname).toBe("/"));
+    expect(queryClient.getQueryData(["orders", "detail", "x"])).toBeUndefined();
+  });
+
+  it("сессия протухла посреди работы — вход сбрасывается, кэш прежнего пользователя очищается", async () => {
+    const { router, queryClient } = renderApp("/orders", "client");
+    expect(await screen.findByRole("heading", { name: "Мои заказы" })).toBeInTheDocument();
+    queryClient.setQueryData(["orders", "detail", "x"], { my_role: "buyer" });
+    // Так делает клиент API, когда refresh-cookie больше не принимается.
+    act(() => tokenStore.set(null));
+    await waitFor(() => expect(router.state.location.pathname).toBe("/login"));
+    expect(queryClient.getQueryData(["orders", "detail", "x"])).toBeUndefined();
   });
 });
 

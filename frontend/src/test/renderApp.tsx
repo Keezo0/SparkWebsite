@@ -18,5 +18,5 @@ export function renderApp(path: string, role: MockRole | null = null) {
       <RouterProvider router={router} />
     </AppProviders>,
   );
-  return { ...utils, router };
+  return { ...utils, router, queryClient };
 }

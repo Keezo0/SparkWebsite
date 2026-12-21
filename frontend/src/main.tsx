@@ -8,6 +8,8 @@ async function enableMocking() {
   if (!import.meta.env.DEV || import.meta.env.VITE_API_MOCKS === "false") return;
   const { worker } = await import("./mocks/browser");
   await worker.start({ onUnhandledFrame: "bypass", quiet: true });
+  const { installMockDevtools } = await import("./mocks/devtools");
+  installMockDevtools();
 }
 
 enableMocking().then(() => {

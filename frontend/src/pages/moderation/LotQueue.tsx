@@ -38,7 +38,7 @@ export function LotQueue() {
   const now = useServerNow();
 
   if (query.isPending) return <QueueSkeleton label="Загрузка очереди лотов" />;
-  if (query.isError) {
+  if (query.isError && query.data === undefined) {
     return (
       <ErrorState
         title="Очередь не загрузилась"
@@ -79,9 +79,7 @@ export function LotQueue() {
           />
         );
       })}
-      hasMore={query.hasNextPage}
-      loadingMore={query.isFetchingNextPage}
-      onLoadMore={() => query.fetchNextPage()}
+      query={query}
     >
       <LotReview key={selected.id} lot={selected} />
     </QueueLayout>
@@ -119,7 +117,11 @@ function LotReview({ lot }: { lot: ModerationLot }) {
     onError: (e) => setFailure(e.message),
   });
 
+  // Решение принято, а очередь ещё перечитывается — второе решение по тому же лоту сервер отклонит.
+  const decided = approve.isSuccess || reject.isSuccess;
+
   function onReject() {
+    if (decided) return;
     setFailure(null);
     const text = reason.trim();
     if (!text) {
@@ -212,13 +214,13 @@ function LotReview({ lot }: { lot: ModerationLot }) {
               setFailure(null);
               approve.mutate();
             }}
-            disabled={!allChecked || reject.isPending}
+            disabled={!allChecked || reject.isPending || decided}
             loading={approve.isPending}
             aria-describedby={allChecked ? undefined : "approve-hint"}
           >
             Одобрить
           </Button>
-          <Button variant="secondary" onClick={onReject} loading={reject.isPending} disabled={approve.isPending}>
+          <Button variant="secondary" onClick={onReject} loading={reject.isPending} disabled={approve.isPending || decided}>
             Отклонить
           </Button>
         </div>

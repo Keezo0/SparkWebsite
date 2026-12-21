@@ -1,4 +1,6 @@
-import { screen, within } from "@testing-library/react";
+import { http, HttpResponse } from "msw";
+import { server } from "@/mocks/node";
+import { act, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { findOrder, orderId } from "@/mocks/data";
 import { renderApp } from "@/test/renderApp";
@@ -170,5 +172,25 @@ describe("спор (FR-ORD-11, FR-ORD-12)", () => {
     expect(await screen.findByText("Спор решён в пользу Автора: срок продлён на 7 дней")).toBeInTheDocument();
     expect(screen.getByText(/Комментарий Модератора: Скетч утверждён, Автор на связи/)).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: /Заказ в споре/ })).not.toBeInTheDocument();
+  });
+});
+
+describe("сбой фонового обновления заказа", () => {
+  it("не заменяет загруженный заказ экраном ошибки — начатый текст правок сохраняется", async () => {
+    const { queryClient } = renderApp(`/orders/${orderId(1042)}`, "client");
+    await userEvent.click(await screen.findByRole("button", { name: "Запросить правки (осталось 1 из 2)" }));
+    await userEvent.type(screen.getByLabelText("Комментарий"), "Добавьте перо");
+
+    server.use(
+      http.get("*/api/v1/orders/:orderId", () =>
+        HttpResponse.json({ code: "INTERNAL", message: "Сервер недоступен", details: {} }, { status: 500 }),
+      ),
+    );
+    await queryClient.refetchQueries({ queryKey: ["orders", "detail", orderId(1042)] });
+    expect(queryClient.getQueryState(["orders", "detail", orderId(1042)])?.status).toBe("error");
+    await act(() => new Promise((resolve) => setTimeout(resolve, 50))); // даём React перерисовать страницу
+
+    expect(screen.queryByText("Заказ не загрузился")).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Комментарий")).toHaveValue("Добавьте перо");
   });
 });

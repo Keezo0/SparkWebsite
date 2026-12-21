@@ -37,7 +37,7 @@ export function DisputeQueue() {
   const now = useServerNow();
 
   if (query.isPending) return <QueueSkeleton label="Загрузка очереди споров" />;
-  if (query.isError) {
+  if (query.isError && query.data === undefined) {
     return (
       <ErrorState
         title="Очередь не загрузилась"
@@ -72,9 +72,7 @@ export function DisputeQueue() {
           />
         );
       })}
-      hasMore={query.hasNextPage}
-      loadingMore={query.isFetchingNextPage}
-      onLoadMore={() => query.fetchNextPage()}
+      query={query}
     >
       <DisputeReview key={selected.id} dispute={selected} />
     </QueueLayout>
@@ -139,7 +137,7 @@ function OrderHistory({ orderId }: { orderId: string }) {
       </h3>
       {query.isPending ? (
         <Skeleton className="h-40 rounded-card" />
-      ) : query.isError ? (
+      ) : query.isError && query.data === undefined ? (
         <p className="text-base text-danger">История не загрузилась: {query.error.message}</p>
       ) : (
         <Table
@@ -175,16 +173,18 @@ function ResolveForm({ dispute }: { dispute: DisputeQueueItem }) {
       void queryClient.invalidateQueries({ queryKey: orderKeys.all });
     },
     onError: (e) => {
-      if (isApiError(e) && Object.keys(e.fieldErrors).length) {
-        setErrors({ days: e.fieldErrors.extend_days, comment: e.fieldErrors.comment });
-      } else {
-        setFailure(e.message);
-      }
+      const fields = isApiError(e) ? e.fieldErrors : {};
+      const next = { decision: fields.decision, days: fields.extend_days, comment: fields.comment };
+      setErrors(next);
+      // Ошибка не по этим полям (или вовсе не по полям) — показываем общее сообщение, а не молчим.
+      if (!next.decision && !next.days && !next.comment) setFailure(e.message);
     },
   });
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
+    // Решение уже вынесено, очередь перечитывается — второй запрос сервер отклонит.
+    if (resolve.isPending || resolve.isSuccess) return;
     setFailure(null);
     const next: typeof errors = {};
     const n = Number(days);
@@ -248,7 +248,7 @@ function ResolveForm({ dispute }: { dispute: DisputeQueueItem }) {
           {failure}
         </p>
       )}
-      <Button type="submit" className="self-start" loading={resolve.isPending}>
+      <Button type="submit" className="self-start" loading={resolve.isPending} disabled={resolve.isSuccess}>
         Вынести решение
       </Button>
     </form>

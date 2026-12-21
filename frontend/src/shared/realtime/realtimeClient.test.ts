@@ -145,3 +145,23 @@ describe("RealtimeClient", () => {
     expect(onResync).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("RealtimeClient.reconnectIfDown — событие online", () => {
+  it("живое соединение не трогает", () => {
+    const rt = makeClient();
+    rt.subscribe("lot:1", {});
+    last().open();
+    rt.reconnectIfDown();
+    expect(FakeSocket.all).toHaveLength(1);
+    expect(last().closed).toBe(false);
+  });
+
+  it("после обрыва переподключается сразу, не дожидаясь таймера", () => {
+    const rt = makeClient();
+    rt.subscribe("lot:1", {});
+    last().open();
+    last().drop();
+    rt.reconnectIfDown();
+    expect(FakeSocket.all).toHaveLength(2);
+  });
+});

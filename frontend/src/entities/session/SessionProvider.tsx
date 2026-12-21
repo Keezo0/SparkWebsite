@@ -29,6 +29,22 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<SessionStatus>("loading");
   const [user, setUserState] = useState<Me | null>(null);
 
+  /**
+   * Вход под другим пользователем (в том числе после выхода в той же вкладке): кэш запросов предыдущего
+   * пользователя — его заказы, брифы, уведомления — не должен показаться новому. Чистим кэш до того,
+   * как новый токен начнёт работать: запросы, отправленные прежним пользователем и вернувшиеся после
+   * выхода, тоже не останутся в кэше.
+   */
+  const startSession = useCallback(
+    (token: string, next: Me) => {
+      queryClient.clear();
+      tokenStore.set(token);
+      setUserState(next);
+      setStatus("authenticated");
+    },
+    [queryClient],
+  );
+
   const setUser = useCallback((u: Me | null) => {
     setUserState(u);
     setStatus(u ? "authenticated" : "guest");
@@ -45,32 +61,36 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [setUser]);
 
   // Если refresh-токен протух посреди работы, клиент сотрёт access-токен — выходим из сессии.
-  useEffect(
-    () =>
-      tokenStore.subscribe(() => {
-        if (!tokenStore.get()) setUser(null);
-      }),
-    [setUser],
-  );
+  // Кэш тоже чистим: иначе заказы и брифы прежнего пользователя останутся видны на открытых страницах
+  // и достанутся тому, кто войдёт в этой вкладке следующим.
+  // Только переход «был токен → нет токена»: при старте без сессии refreshSession тоже пишет null,
+  // и чистить кэш с уже начатыми гостевыми запросами (каталог) тогда незачем.
+  useEffect(() => {
+    let hadToken = tokenStore.get() !== null;
+    return tokenStore.subscribe(() => {
+      const hasToken = tokenStore.get() !== null;
+      if (hadToken && !hasToken) queryClient.clear();
+      hadToken = hasToken;
+      if (!hasToken) setUser(null);
+    });
+  }, [queryClient, setUser]);
 
   const login = useCallback(
     async (email: string, password: string) => {
       const res = await unwrap(api.POST("/auth/login", { body: { email, password } }));
-      tokenStore.set(res.access_token);
-      setUser(res.user);
+      startSession(res.access_token, res.user);
       return res.user;
     },
-    [setUser],
+    [startSession],
   );
 
   const register = useCallback(
     async (body: RegisterRequest) => {
       const res = await unwrap(api.POST("/auth/register", { body }));
-      tokenStore.set(res.access_token);
-      setUser(res.user);
+      startSession(res.access_token, res.user);
       return res.user;
     },
-    [setUser],
+    [startSession],
   );
 
   const refreshUser = useCallback(async () => {
@@ -86,9 +106,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     try {
       await api.POST("/auth/logout", { params: { header: { "X-CSRF-Token": readCsrfCookie() } } });
     } finally {
+      queryClient.clear();
       tokenStore.set(null);
       setUser(null);
-      queryClient.clear();
     }
   }, [queryClient, setUser]);
 

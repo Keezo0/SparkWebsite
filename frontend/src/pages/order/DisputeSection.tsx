@@ -48,7 +48,7 @@ function OpenDispute({ order, dispute }: { order: OrderDetail; dispute: Dispute 
           <ul className="flex flex-col gap-1" aria-label="Файлы Клиента">
             {dispute.attachments.map((f) => (
               <li key={f.id}>
-                <FileLink file={f} />
+                <FileLink file={f} tone="text" />
               </li>
             ))}
           </ul>
@@ -183,6 +183,7 @@ type DisputeValues = z.infer<typeof disputeSchema>;
 function OpenDisputeModal({ order, onClose }: { order: OrderDetail; onClose: () => void }) {
   const { toast } = useToast();
   const [failure, setFailure] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false); // файл ещё грузится — отправлять рано
   const form = useForm<DisputeValues>({ resolver: zodResolver(disputeSchema), defaultValues: { reason: "", files: [] } });
   const reason = useWatch({ control: form.control, name: "reason" });
   const openDispute = useOrderMutation(order.id, (values: DisputeValues) =>
@@ -225,7 +226,7 @@ function OpenDisputeModal({ order, onClose }: { order: OrderDetail; onClose: () 
           <Button variant="secondary" onClick={onClose}>
             Отмена
           </Button>
-          <Button type="submit" form="dispute-form" loading={openDispute.isPending}>
+          <Button type="submit" form="dispute-form" loading={openDispute.isPending} disabled={uploading}>
             Открыть спор
           </Button>
         </>
@@ -250,6 +251,7 @@ function OpenDisputeModal({ order, onClose }: { order: OrderDetail; onClose: () 
               label="Файлы"
               hint="Скриншоты переписки или работы: до 5 изображений по 10 МБ — необязательно"
               purpose="DISPUTE_ATTACHMENT"
+              onBusyChange={setUploading}
               extra={{ order_id: order.id }}
               max={5}
               accept={IMAGE_ACCEPT}

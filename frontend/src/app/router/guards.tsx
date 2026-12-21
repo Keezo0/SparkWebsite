@@ -5,6 +5,7 @@ import { useSession } from "@/entities/session";
 import { ForbiddenPage } from "@/pages/system/ForbiddenPage";
 import { routes } from "@/shared/config/routes";
 import { Spinner } from "@/shared/ui";
+import { safeNext } from "./safeNext";
 
 function FullPageSpinner() {
   return (
@@ -33,9 +34,7 @@ export function RequireGuest() {
   if (status === "loading") return <FullPageSpinner />;
   if (status === "authenticated") {
     const next = new URLSearchParams(location.search).get("next");
-    // Только внутренние пути — защита от открытого редиректа.
-    const safe = next && next.startsWith("/") && !next.startsWith("//") ? next : routes.catalog();
-    return <Navigate to={safe} replace />;
+    return <Navigate to={safeNext(next)} replace />;
   }
   return <Outlet />;
 }

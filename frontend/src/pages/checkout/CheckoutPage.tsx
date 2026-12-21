@@ -3,7 +3,7 @@
 // серверным часам (FR-ORD-01, FR-ORD-03): после него заказ отменяется, а в профиле появляется отметка.
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { Link, useNavigate, useParams } from "react-router";
 import { z } from "zod";
@@ -25,7 +25,7 @@ export function CheckoutPage() {
   const query = useQuery(orderDetailQuery(orderId));
 
   if (query.isPending) return <OrderSkeleton label="Загрузка заказа" />;
-  if (query.isError) {
+  if (query.isError && query.data === undefined) {
     if (isApiError(query.error) && query.error.status === 404) return <OrderNotFound />;
     return (
       <ErrorState
@@ -39,7 +39,8 @@ export function CheckoutPage() {
   // Оплачивает только победитель; Автору и Модератору здесь делать нечего.
   if (order.my_role !== "buyer") return <OrderNotFound />;
   if (order.status !== "AWAITING_PAYMENT") return <AlreadyHandled order={order} />;
-  return <Checkout order={order} />;
+  // key: форма брифа берёт значения по умолчанию один раз — для другого заказа нужна новая форма.
+  return <Checkout key={order.id} order={order} />;
 }
 
 function AlreadyHandled({ order }: { order: OrderDetail }) {
@@ -91,6 +92,20 @@ function Checkout({ order }: { order: OrderDetail }) {
   });
   const text = useWatch({ control: form.control, name: "text" });
 
+  // Референсы из сохранённого брифа показываются по приватной ссылке на 15 минут. Заказ перечитывается
+  // раз в 10 минут и при возврате на вкладку — подставляем в форму свежие ссылки, не трогая выбор
+  // пользователя (порядок, удалённые и только что добавленные файлы остаются как есть).
+  useEffect(() => {
+    const fresh = new Map((order.brief?.references ?? []).map((f) => [f.id, f]));
+    const current = form.getValues("references");
+    if (!current.some((f) => fresh.has(f.id) && fresh.get(f.id)!.url !== f.url)) return;
+    form.setValue(
+      "references",
+      current.map((f) => fresh.get(f.id) ?? f),
+      { shouldDirty: false, shouldValidate: false },
+    );
+  }, [order.brief, form]);
+
   const saveBrief = useOrderMutation(order.id, (values: BriefValues) =>
     unwrap(
       api.PUT("/orders/{orderId}/brief", {
@@ -104,6 +119,7 @@ function Checkout({ order }: { order: OrderDetail }) {
     ),
   );
   const [paying, setPaying] = useState(false);
+  const [uploading, setUploading] = useState(false); // файл ещё грузится — отправлять рано
 
   async function pay() {
     setPaying(true);
@@ -121,6 +137,9 @@ function Checkout({ order }: { order: OrderDetail }) {
   }
 
   function onPay() {
+    // Enter в поле брифа отправляет форму в обход кнопки — повторяем её блокировки: файл ещё грузится
+    // (бриф ушёл бы без референса), срок истёк или оплата уже начата (второй запрос /pay).
+    if (expired || uploading || paying || saveBrief.isPending) return;
     setFailure(null);
     if (!withBrief) {
       void pay();
@@ -191,6 +210,7 @@ function Checkout({ order }: { order: OrderDetail }) {
                         : "Перетащите изображения: до 5 файлов по 10 МБ"
                     }
                     purpose="BRIEF_REFERENCE"
+                    onBusyChange={setUploading}
                     extra={{ order_id: order.id }}
                     max={5}
                     accept={IMAGE_ACCEPT}
@@ -266,7 +286,7 @@ function Checkout({ order }: { order: OrderDetail }) {
               {failure}
             </p>
           )}
-          <Button fullWidth onClick={onPay} loading={busy} disabled={expired}>
+          <Button fullWidth onClick={onPay} loading={busy} disabled={expired || uploading}>
             Перейти к оплате (ЮKassa)
           </Button>
         </Panel>

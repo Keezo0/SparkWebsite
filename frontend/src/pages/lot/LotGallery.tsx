@@ -4,7 +4,9 @@ import { cn } from "@/shared/lib/cn";
 
 /** Галерея лота: главное превью и до 6 миниатюр (FR-LOT-01, FR-LOT-04). NSFW — под размытием. */
 export function LotGallery({ title, previews, nsfw }: { title: string; previews: string[]; nsfw: boolean }) {
-  const [active, setActive] = useState(0);
+  const [selected, setSelected] = useState(0);
+  // Автор мог убрать превью, пока страница открыта (лот перечитан по real-time) — не выходим за край.
+  const active = Math.min(selected, Math.max(0, previews.length - 1));
   const current = previews[active];
 
   return (
@@ -23,7 +25,7 @@ export function LotGallery({ title, previews, nsfw }: { title: string; previews:
               <li key={src}>
                 <button
                   type="button"
-                  onClick={() => setActive(i)}
+                  onClick={() => setSelected(i)}
                   aria-label={`Превью ${i + 1} из ${previews.length}`}
                   aria-current={i === active ? "true" : undefined}
                   className={cn(

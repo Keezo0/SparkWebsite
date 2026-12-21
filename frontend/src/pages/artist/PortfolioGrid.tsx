@@ -3,7 +3,7 @@ import { artistKeys } from "@/entities/artist";
 import { NsfwGate } from "@/features/nsfw/NsfwGate";
 import { api, unwrap } from "@/shared/api/client";
 import type { PortfolioItem } from "@/shared/api/types";
-import { Button, EmptyState, ErrorState, Skeleton } from "@/shared/ui";
+import { Button, EmptyState, ErrorState, LoadMore, Skeleton } from "@/shared/ui";
 
 /** Портфолио в masonry-сетке, 24 работы на страницу (FR-PROF-02); NSFW размыты (FR-PROF-03). */
 export function PortfolioGrid({ username }: { username: string }) {
@@ -24,7 +24,7 @@ export function PortfolioGrid({ username }: { username: string }) {
       </div>
     );
   }
-  if (query.isError) {
+  if (query.isError && query.data === undefined) {
     return (
       <ErrorState
         title="Портфолио не загрузилось"
@@ -47,13 +47,7 @@ export function PortfolioGrid({ username }: { username: string }) {
           </li>
         ))}
       </ul>
-      {query.hasNextPage && (
-        <div className="flex justify-center">
-          <Button variant="secondary" loading={query.isFetchingNextPage} onClick={() => query.fetchNextPage()}>
-            Показать ещё
-          </Button>
-        </div>
-      )}
+      <LoadMore query={query} />
     </div>
   );
 }

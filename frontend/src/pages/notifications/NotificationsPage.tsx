@@ -21,6 +21,7 @@ import {
   Checkbox,
   EmptyState,
   ErrorState,
+  LoadMore,
   PageTitle,
   Panel,
   Skeleton,
@@ -96,7 +97,7 @@ function NotificationList({ unreadOnly }: { unreadOnly: boolean }) {
       </div>
     );
   }
-  if (query.isError) {
+  if (query.isError && query.data === undefined) {
     return (
       <ErrorState
         title="Уведомления не загрузились"
@@ -166,16 +167,7 @@ function NotificationList({ unreadOnly }: { unreadOnly: boolean }) {
           </li>
         ))}
       </ul>
-      {query.hasNextPage && (
-        <Button
-          variant="secondary"
-          className="self-center"
-          loading={query.isFetchingNextPage}
-          onClick={() => query.fetchNextPage()}
-        >
-          Показать ещё
-        </Button>
-      )}
+      <LoadMore query={query} />
     </div>
   );
 }

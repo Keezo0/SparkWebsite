@@ -19,6 +19,25 @@ describe("каталог", () => {
     expect(screen.queryByRole("button", { name: "Показать ещё" })).not.toBeInTheDocument();
   });
 
+  it("следующая страница не загрузилась — сообщение и повтор, уже показанные лоты остаются", async () => {
+    let failNext = true;
+    server.use(
+      http.get("*/api/v1/lots", ({ request }) => {
+        if (!new URL(request.url).searchParams.has("cursor") || !failNext) return undefined; // дальше — обычный мок
+        failNext = false;
+        return HttpResponse.json({ code: "INTERNAL", message: "Сервер недоступен", details: {} }, { status: 500 });
+      }),
+    );
+    renderApp("/");
+    await userEvent.click(await screen.findByRole("button", { name: "Показать ещё" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Следующая страница не загрузилась");
+    expect(screen.getAllByRole("article")).toHaveLength(24);
+
+    await userEvent.click(screen.getByRole("button", { name: "Повторить" }));
+    await waitFor(() => expect(screen.getAllByRole("article")).toHaveLength(30));
+    expect(screen.queryByText(/Следующая страница не загрузилась/)).not.toBeInTheDocument();
+  });
+
   it("вкладка категории пишется в URL", async () => {
     const { router } = renderApp("/");
     await userEvent.click(await screen.findByRole("tab", { name: "YCH" }));

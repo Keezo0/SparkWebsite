@@ -10,8 +10,10 @@ import { formatRub } from "@/shared/lib/format";
 import {
   Button,
   CategoryBadge,
+  type Column,
   EmptyState,
   ErrorState,
+  LoadMore,
   PageTitle,
   SegmentedControl,
   Skeleton,
@@ -20,7 +22,6 @@ import {
   Tabs,
   TabsContent,
   TabsList,
-  type Column,
 } from "@/shared/ui";
 
 const ROLES: { value: OrderRole; label: string }[] = [
@@ -95,7 +96,7 @@ function OrdersList({ role, statuses }: { role: OrderRole; statuses: OrderStatus
       </div>
     );
   }
-  if (query.isError) {
+  if (query.isError && query.data === undefined) {
     return (
       <ErrorState
         title="Заказы не загрузились"
@@ -170,11 +171,7 @@ function OrdersList({ role, statuses }: { role: OrderRole; statuses: OrderStatus
   return (
     <div className="flex flex-col gap-4">
       <Table columns={columns} rows={orders} rowKey={(o) => o.id} caption="Заказы" />
-      {query.hasNextPage && (
-        <Button variant="secondary" className="self-center" loading={query.isFetchingNextPage} onClick={() => query.fetchNextPage()}>
-          Показать ещё
-        </Button>
-      )}
+      <LoadMore query={query} />
     </div>
   );
 }

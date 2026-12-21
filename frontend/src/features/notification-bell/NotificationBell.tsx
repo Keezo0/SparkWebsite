@@ -107,7 +107,7 @@ function BellMenu({ unread }: { unread: number }) {
           <div className="flex justify-center py-6" role="status" aria-label="Загрузка уведомлений">
             <Spinner />
           </div>
-        ) : query.isError ? (
+        ) : query.isError && query.data === undefined ? (
           <p className="px-3 py-4 text-base text-text-muted">Уведомления не загрузились. Откройте страницу уведомлений.</p>
         ) : query.data.items.length === 0 ? (
           <p className="px-3 py-4 text-base text-text-muted">Уведомлений пока нет.</p>

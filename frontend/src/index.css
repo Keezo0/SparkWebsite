@@ -18,3 +18,10 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+/* Контраст фокуса (WCAG 1.4.11 — не меньше 3:1 к соседнему цвету): --color-focus светлой темы на фоне
+   страницы даёт 2,9:1. Пока токен в docs/design не поправлен, берём primary того же тона — 4,8:1.
+   В тёмной теме токен проходит (9,7:1). Проверка — src/shared/config/contrast.test.ts. */
+:root:not(.dark) :focus-visible {
+  outline-color: var(--color-primary);
+}

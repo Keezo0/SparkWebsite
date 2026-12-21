@@ -2,9 +2,9 @@
 // остальным сервер отвечает 404 (FR-ORD-09). Обновления приходят по WebSocket в комнату order:{id} —
 // событие только сообщает «данные изменились», заказ перечитывается через REST (SPEC 6.4).
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation, useParams, useSearchParams } from "react-router";
-import { orderDetailQuery, orderKeys, OrderNotFound, OrderSkeleton, orderStatusLabel } from "@/entities/order";
+import { FILE_URL_REFRESH_MS, orderDetailQuery, orderKeys, OrderNotFound, OrderSkeleton, orderStatusLabel } from "@/entities/order";
 import { isApiError } from "@/shared/api/errors";
 import type { OrderDetail } from "@/shared/api/types";
 import { routes } from "@/shared/config/routes";
@@ -16,16 +16,29 @@ import { OrderSidebar } from "./OrderSidebar";
 import { ReviewSection } from "./ReviewSection";
 import { StageSection } from "./StageSection";
 
+/** Сколько ждём вебхук после возврата с ЮKassa, прежде чем предложить оплатить снова. */
+const PAYMENT_WAIT_MS = 2 * 60_000;
+
 export function OrderPage() {
   const { id = "" } = useParams();
   const [params] = useSearchParams();
   const paymentReturn = params.get("payment") === "return";
   const queryClient = useQueryClient();
+  // Клиент мог закрыть страницу ЮKassa или платёж не прошёл — тогда вебхука не будет, и ждать вечно нельзя.
+  const [paymentWaitOverFor, setPaymentWaitOverFor] = useState<string | null>(null);
+  const paymentWaitOver = paymentWaitOverFor === id;
+  useEffect(() => {
+    if (!paymentReturn) return;
+    const t = setTimeout(() => setPaymentWaitOverFor(id), PAYMENT_WAIT_MS);
+    return () => clearTimeout(t);
+  }, [id, paymentReturn]);
+
   const query = useQuery({
     ...orderDetailQuery(id),
     // После возврата со страницы ЮKassa ждём вебхук payment.succeeded (FR-PAY-03): пока заказ не оплачен —
     // перечитываем раз в 3 секунды, на случай если WebSocket-событие потерялось.
-    refetchInterval: (q) => (paymentReturn && q.state.data?.status === "AWAITING_PAYMENT" ? 3000 : false),
+    refetchInterval: (q) =>
+      paymentReturn && !paymentWaitOver && q.state.data?.status === "AWAITING_PAYMENT" ? 3000 : FILE_URL_REFRESH_MS,
   });
 
   useRealtimeRoom(query.data ? `order:${id}` : null, {
@@ -34,7 +47,7 @@ export function OrderPage() {
   });
 
   if (query.isPending) return <OrderSkeleton />;
-  if (query.isError) {
+  if (query.isError && query.data === undefined) {
     if (isApiError(query.error) && query.error.status === 404) return <OrderNotFound />;
     return (
       <ErrorState
@@ -44,10 +57,26 @@ export function OrderPage() {
       />
     );
   }
-  return <Order order={query.data} paymentReturn={paymentReturn} />;
+  // key: переход на другой заказ (уведомление) сбрасывает открытые формы — причина отмены, правки, отзыв.
+  return (
+    <Order
+      key={query.data.id}
+      order={query.data}
+      paymentReturn={paymentReturn}
+      paymentWaitOver={paymentWaitOver}
+    />
+  );
 }
 
-function Order({ order, paymentReturn }: { order: OrderDetail; paymentReturn: boolean }) {
+interface OrderViewProps {
+  order: OrderDetail;
+  /** Вернулись со страницы оплаты ЮKassa (?payment=return). */
+  paymentReturn: boolean;
+  /** Подтверждение оплаты так и не пришло за PAYMENT_WAIT_MS. */
+  paymentWaitOver: boolean;
+}
+
+function Order({ order, paymentReturn, paymentWaitOver }: OrderViewProps) {
   useScrollToHash();
   const canCancel = order.my_role === "artist" && order.status === "IN_PROGRESS";
 
@@ -66,7 +95,7 @@ function Order({ order, paymentReturn }: { order: OrderDetail; paymentReturn: bo
         </div>
       </header>
 
-      <StatusNotice order={order} paymentReturn={paymentReturn} />
+      <StatusNotice order={order} paymentReturn={paymentReturn} paymentWaitOver={paymentWaitOver} />
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="flex min-w-0 flex-col gap-6">
@@ -80,9 +109,26 @@ function Order({ order, paymentReturn }: { order: OrderDetail; paymentReturn: bo
   );
 }
 
-function StatusNotice({ order, paymentReturn }: { order: OrderDetail; paymentReturn: boolean }) {
+function StatusNotice({ order, paymentReturn, paymentWaitOver }: OrderViewProps) {
   switch (order.status) {
     case "AWAITING_PAYMENT":
+      if (order.my_role === "buyer" && paymentReturn && paymentWaitOver) {
+        return (
+          <Notice
+            role="status"
+            title="Оплата пока не подтверждена"
+            action={
+              <Button asChild>
+                <Link to={routes.checkout(order.id)}>Оплатить снова</Link>
+              </Button>
+            }
+          >
+            Если вы закрыли страницу ЮKassa или платёж не прошёл, оплатите ещё раз до{" "}
+            <span className="tabular">{formatDateTime(order.payment_deadline)}</span>. Если деньги уже списались,
+            статус обновится сам.
+          </Notice>
+        );
+      }
       if (order.my_role === "buyer" && paymentReturn) {
         return (
           <Notice role="status" tone="info" title="Ждём подтверждение оплаты от ЮKassa">

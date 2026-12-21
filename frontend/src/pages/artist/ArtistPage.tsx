@@ -26,7 +26,7 @@ export function ArtistPage() {
   const query = useQuery(artistProfileQuery(username));
 
   if (query.isPending) return <ArtistSkeleton />;
-  if (query.isError) {
+  if (query.isError && query.data === undefined) {
     if (isApiError(query.error) && query.error.status === 404) {
       return (
         <div className="mx-auto flex max-w-lg flex-col items-center gap-4 py-16 text-center">

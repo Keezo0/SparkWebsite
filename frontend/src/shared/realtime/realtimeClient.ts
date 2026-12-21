@@ -80,6 +80,12 @@ export class RealtimeClient {
     this.connect();
   }
 
+  /** Сеть вернулась: если соединение живо — ничего не делаем, иначе переподключаемся сразу, не дожидаясь таймера. */
+  reconnectIfDown(): void {
+    if (this.socket && this.socket.readyState <= 1 /* CONNECTING или OPEN */) return;
+    this.reconnectNow();
+  }
+
   private ensureConnected() {
     if (!this.socket && this.reconnectTimer === undefined) this.connect();
   }
@@ -167,5 +173,5 @@ tokenStore.subscribe(() => {
 
 if (typeof window !== "undefined") {
   // Сеть вернулась — не ждём таймер.
-  window.addEventListener("online", () => realtime.reconnectNow());
+  window.addEventListener("online", () => realtime.reconnectIfDown());
 }

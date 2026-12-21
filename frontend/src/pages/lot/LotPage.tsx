@@ -27,7 +27,7 @@ export function LotPage() {
   useLotRealtime(id);
 
   if (query.isPending) return <LotPageSkeleton />;
-  if (query.isError) {
+  if (query.isError && query.data === undefined) {
     if (isApiError(query.error) && query.error.status === 404) {
       return (
         <div className="mx-auto flex max-w-lg flex-col items-center gap-4 py-16 text-center">
@@ -52,7 +52,9 @@ export function LotPage() {
   const showMobileBar = lot.status === "ACTIVE" && !lot.is_mine;
 
   return (
-    <div className={cn("flex flex-col gap-10", showMobileBar && "pb-20 lg:pb-0")}>
+    // key: при переходе на другой лот (ссылка из уведомления, тег) страница не размонтируется —
+    // без ключа введённая ставка, ошибка и выбранное превью переехали бы на чужой лот.
+    <div key={lot.id} className={cn("flex flex-col gap-10", showMobileBar && "pb-20 lg:pb-0")}>
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(360px,484px)]">
         <div className="min-w-0">
           <LotGallery title={lot.title} previews={lot.previews} nsfw={lot.is_nsfw} />

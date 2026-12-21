@@ -3,6 +3,7 @@ export * from "./Badge";
 export * from "./Button";
 export * from "./Checkbox";
 export * from "./EmptyState";
+export * from "./LoadMore";
 export * from "./Field";
 export * from "./icons";
 export * from "./Modal";

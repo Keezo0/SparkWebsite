@@ -52,8 +52,9 @@ export function EditLotPage() {
       </div>
     );
   }
-  if (query.isError || !query.data.is_mine) {
-    const notFound = !query.isError || (isApiError(query.error) && query.error.status === 404);
+  // Ошибка фонового обновления не убирает уже загруженный лот — иначе пропали бы правки в форме.
+  if ((query.isError && query.data === undefined) || !query.data.is_mine) {
+    const notFound = query.data !== undefined || (isApiError(query.error) && query.error.status === 404);
     return (
       <ErrorState
         title={notFound ? "Лот не найден" : "Лот не загрузился"}
@@ -96,6 +97,7 @@ function LotForm({ lot }: { lot: LotDetail | null }) {
   const [formError, setFormError] = useState<string | null>(null);
   const mode = useRef<"draft" | "submit">("draft");
   const [action, setAction] = useState<"draft" | "submit">("draft");
+  const [uploading, setUploading] = useState(false); // файл ещё грузится — отправлять рано
   /** Лот уже создан на сервере (после первого сохранения повторные идут через PATCH). */
   const savedId = useRef<string | null>(lot?.id ?? null);
 
@@ -238,6 +240,7 @@ function LotForm({ lot }: { lot: LotDetail | null }) {
                 label={`Превью (1–${MAX_PREVIEWS} изображений)`}
                 hint="Перетащите изображения: JPG, PNG или WebP до 20 МБ. Только ваши собственные работы."
                 purpose="LOT_PREVIEW"
+                onBusyChange={setUploading}
                 max={MAX_PREVIEWS}
                 accept={IMAGE_ACCEPT}
                 check={(f) => checkImage(f)}
@@ -319,12 +322,12 @@ function LotForm({ lot }: { lot: LotDetail | null }) {
           )}
 
           <div className="flex flex-wrap items-start gap-3">
-            <Button variant="secondary" loading={isSubmitting && action === "draft"} disabled={isSubmitting} onClick={onSaveDraft}>
+            <Button variant="secondary" loading={isSubmitting && action === "draft"} disabled={isSubmitting || uploading} onClick={onSaveDraft}>
               Сохранить черновик
             </Button>
             <Button
               loading={isSubmitting && action === "submit"}
-              disabled={Boolean(blocker) || isSubmitting}
+              disabled={Boolean(blocker) || isSubmitting || uploading}
               disabledReason={blocker}
               onClick={onSubmitForReview}
             >

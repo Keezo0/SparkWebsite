@@ -463,8 +463,9 @@ export function emitRealtime(room: string, type: S["RealtimeEventType"], data?: 
 
 // В браузере на моках «Мира» иногда перебивает ставку — чтобы было видно real-time без второго окна.
 const simulations = new Map<string, ReturnType<typeof setInterval>>();
+let simulationsEnabled = true;
 function startSimulation(room: string) {
-  if (isTest || simulations.has(room) || !room.startsWith("lot:")) return;
+  if (isTest || !simulationsEnabled || simulations.has(room) || !room.startsWith("lot:")) return;
   const lot = findLot(room.slice(4));
   if (!lot) return;
   simulations.set(
@@ -485,6 +486,31 @@ function stopSimulations(room?: string) {
       simulations.delete(key);
     }
   }
+}
+
+/** Для сквозных тестов: выключить «Миру», чтобы ставку теста никто не перебил. */
+export function setMockSimulations(enabled: boolean) {
+  simulationsEnabled = enabled;
+  if (!enabled) stopSimulations();
+}
+
+/**
+ * Для сквозных тестов и демо: торги заканчиваются прямо сейчас (как будто сработал тикер FR-AUC-05).
+ * Лидер становится победителем, создаётся заказ (FR-ORD-01), победителю — уведомление.
+ * Возвращает id заказа или null, если ставок не было.
+ */
+export function mockFinishAuction(lotId: string): string | null {
+  const lot = findLot(lotId);
+  if (!lot) throw new Error(`Лот ${lotId} не найден`);
+  stopSimulations(`lot:${lotId}`);
+  lot.ends_at = Math.min(lot.ends_at, Date.now() - 1000);
+  ensureOrder(lot);
+  const winner = lot.bids.at(-1);
+  if (winner && lot.order_id) {
+    notify(winner.bidderId, "AUCTION_WON", "Вы выиграли аукцион", `«${lot.title}» — оплатите в течение 24 часов, иначе заказ отменится.`, `/checkout/${lot.order_id}`);
+  }
+  emitRealtime(`lot:${lotId}`, "auction_finished");
+  return lot.order_id;
 }
 
 const realtime = ws.link(/\/api\/v1\/ws/);

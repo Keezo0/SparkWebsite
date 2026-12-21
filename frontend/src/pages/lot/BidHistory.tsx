@@ -4,7 +4,7 @@ import { useSession } from "@/entities/session";
 import { api, unwrap } from "@/shared/api/client";
 import type { Bid } from "@/shared/api/types";
 import { formatRelativeDateTime, formatRub } from "@/shared/lib/format";
-import { Button, EmptyState, ErrorState, Skeleton, Table, type Column } from "@/shared/ui";
+import { Button, type Column, EmptyState, ErrorState, LoadMore, Skeleton, Table } from "@/shared/ui";
 
 /** История ставок, новые сверху (FR-LOT-04, GET /lots/{id}/bids). Видна и гостям. */
 export function BidHistory({ lotId, canBid }: { lotId: string; canBid: boolean }) {
@@ -48,7 +48,7 @@ export function BidHistory({ lotId, canBid }: { lotId: string; canBid: boolean }
             <Skeleton key={i} className="h-11" />
           ))}
         </div>
-      ) : query.isError ? (
+      ) : query.isError && query.data === undefined ? (
         <ErrorState
           title="История ставок не загрузилась"
           description={query.error.message}
@@ -59,13 +59,7 @@ export function BidHistory({ lotId, canBid }: { lotId: string; canBid: boolean }
       ) : (
         <>
           <Table columns={columns} rows={bids} rowKey={(b) => b.id} caption="История ставок" />
-          {query.hasNextPage && (
-            <div className="flex justify-center">
-              <Button variant="secondary" loading={query.isFetchingNextPage} onClick={() => query.fetchNextPage()}>
-                Показать ещё
-              </Button>
-            </div>
-          )}
+          <LoadMore query={query} />
         </>
       )}
     </section>

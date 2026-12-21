@@ -136,3 +136,20 @@ describe("страница лота (FR-LOT-04)", () => {
     expect(await screen.findByRole("heading", { name: "Лот не найден" })).toBeInTheDocument();
   });
 });
+
+describe("переход между лотами без перезагрузки", () => {
+  it("введённая ставка не переезжает на другой лот, уже открытый раньше (лот из кэша, без скелетона)", async () => {
+    const OTHER = "44444444-4444-4444-8444-000000000002";
+    const { router } = renderApp(`/lot/${OTHER}`, "client");
+    expect(await screen.findByRole("heading", { level: 1, name: "Портрет по пояс" })).toBeInTheDocument();
+    await router.navigate(`/lot/${LOT}`);
+    await screen.findByRole("heading", { level: 1, name: "YCH: котик в шляпе" });
+    const form = await bidForm();
+    await userEvent.type(form.getByLabelText("Ваша ставка"), "1500");
+    expect(form.getByLabelText("Ваша ставка")).toHaveValue("1500");
+
+    await router.navigate(-1);
+    expect(await screen.findByRole("heading", { level: 1, name: "Портрет по пояс" })).toBeInTheDocument();
+    expect((await bidForm()).getByLabelText("Ваша ставка")).toHaveValue("");
+  });
+});

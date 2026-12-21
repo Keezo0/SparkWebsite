@@ -26,6 +26,8 @@ export interface FileUploaderProps {
   disabled?: boolean;
   /** Плитки-миниатюры (превью, референсы) или строки с именем файла (этап, архив). */
   layout?: "tiles" | "list";
+  /** Идёт загрузка: форма блокирует отправку, пока файл не на сервере (иначе уйдёт без него). */
+  onBusyChange?: (busy: boolean) => void;
 }
 
 interface Pending {
@@ -48,6 +50,7 @@ export function FileUploader({
   error,
   disabled,
   layout = "tiles",
+  onBusyChange,
 }: FileUploaderProps) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
@@ -59,6 +62,29 @@ export function FileUploader({
   useEffect(() => {
     valueRef.current = value;
   });
+
+  const busy = pending.length > 0;
+  const onBusyRef = useRef(onBusyChange);
+  useEffect(() => {
+    onBusyRef.current = onBusyChange;
+  });
+  useEffect(() => {
+    onBusyRef.current?.(busy);
+  }, [busy]);
+
+  // Миниатюры только что загруженных изображений — из самого файла (blob:), а не по ссылке сервера:
+  // приватная ссылка живёт 15 минут, и пока человек заполняет форму, превью успело бы сломаться.
+  const [localPreviews, setLocalPreviews] = useState<ReadonlyMap<string, string>>(() => new Map());
+  // Все созданные blob-ссылки — чтобы освободить их при размонтировании (объект один на всю жизнь компонента).
+  const [blobUrls] = useState(() => new Set<string>());
+  useEffect(() => () => blobUrls.forEach((url) => URL.revokeObjectURL(url)), [blobUrls]);
+
+  function rememberPreview(fileId: string, file: File) {
+    if (!file.type.startsWith("image/") || typeof URL.createObjectURL !== "function") return; // jsdom не умеет blob:
+    const url = URL.createObjectURL(file);
+    blobUrls.add(url);
+    setLocalPreviews((prev) => new Map(prev).set(fileId, url));
+  }
 
   const free = max - value.length - pending.length;
   const canAdd = !disabled && free > 0;
@@ -83,6 +109,7 @@ export function FileUploader({
     for (const job of jobs) {
       try {
         const ref = await uploadFile(job.file, purpose, extra);
+        rememberPreview(ref.id, job.file);
         onChange([...valueRef.current, ref]);
         valueRef.current = [...valueRef.current, ref];
       } catch (e) {
@@ -99,7 +126,19 @@ export function FileUploader({
     if (canAdd && e.dataTransfer.files.length) void addFiles(e.dataTransfer.files);
   };
 
-  const remove = (fileId: string) => onChange(value.filter((f) => f.id !== fileId));
+  const remove = (fileId: string) => {
+    const url = localPreviews.get(fileId);
+    if (url) {
+      URL.revokeObjectURL(url);
+      blobUrls.delete(url);
+      setLocalPreviews((prev) => {
+        const next = new Map(prev);
+        next.delete(fileId);
+        return next;
+      });
+    }
+    onChange(value.filter((f) => f.id !== fileId));
+  };
   const errorId = `${id}-error`;
 
   return (
@@ -111,7 +150,7 @@ export function FileUploader({
       <ul className={cn(layout === "tiles" ? "grid grid-cols-3 gap-3 sm:grid-cols-6" : "flex flex-col gap-2")}>
         {value.map((ref) => (
           <li key={ref.id} className="relative">
-            {layout === "tiles" ? <Tile file={ref} /> : <Row file={ref} />}
+            {layout === "tiles" ? <Tile file={ref} src={localPreviews.get(ref.id)} /> : <Row file={ref} />}
             <button
               type="button"
               onClick={() => remove(ref.id)}
@@ -196,11 +235,12 @@ export function FileUploader({
   );
 }
 
-function Tile({ file }: { file: FileRef }) {
+/** src — локальное превью только что загруженного файла; иначе ссылка сервера. */
+function Tile({ file, src }: { file: FileRef; src?: string }) {
   return (
     <div className="flex aspect-square items-center justify-center overflow-hidden rounded-button bg-placeholder">
       {isImageRef(file) ? (
-        <img src={file.url} alt={file.original_name} className="size-full object-cover" />
+        <img src={src ?? file.url} alt={file.original_name} className="size-full object-cover" />
       ) : (
         <FileIcon className="text-text-muted" />
       )}
@@ -219,13 +259,26 @@ function Row({ file }: { file: FileRef }) {
 }
 
 /** Ссылка на загруженный файл (бриф, этап, правки). Приватная ссылка живёт 15 минут — открывать сразу. */
-export function FileLink({ file, className }: { file: FileRef; className?: string }) {
+export function FileLink({
+  file,
+  className,
+  tone = "primary",
+}: {
+  file: FileRef;
+  className?: string;
+  /** text — на цветном фоне (блок спора, правки): primary там не дотягивает до AA в тёмной теме. */
+  tone?: "primary" | "text";
+}) {
   return (
     <a
       href={file.url}
       target="_blank"
       rel="noreferrer"
-      className={cn("inline-flex min-w-0 items-center gap-2 text-base text-primary hover:underline", className)}
+      className={cn(
+        "inline-flex min-w-0 items-center gap-2 text-base",
+        tone === "primary" ? "text-primary hover:underline" : "text-text underline underline-offset-2",
+        className,
+      )}
     >
       <FileIcon size={18} className="shrink-0" />
       <span className="truncate">{file.original_name}</span>

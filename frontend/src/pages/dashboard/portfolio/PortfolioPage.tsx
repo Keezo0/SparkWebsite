@@ -20,6 +20,7 @@ import {
   EmptyState,
   ErrorState,
   Field,
+  LoadMore,
   Modal,
   ModalClose,
   Notice,
@@ -51,7 +52,7 @@ export function PortfolioPage() {
         ))}
       </div>
     );
-  } else if (query.isError) {
+  } else if (query.isError && query.data === undefined) {
     content = (
       <ErrorState
         title="Портфолио не загрузилось"
@@ -77,13 +78,7 @@ export function PortfolioPage() {
               </li>
             ))}
           </ul>
-          {query.hasNextPage && (
-            <div className="flex justify-center">
-              <Button variant="secondary" loading={query.isFetchingNextPage} onClick={() => query.fetchNextPage()}>
-                Показать ещё
-              </Button>
-            </div>
-          )}
+          <LoadMore query={query} />
         </div>
       );
   }
@@ -113,7 +108,7 @@ function WorkCard({ item, onEdit, onDelete }: { item: PortfolioItem; onEdit: () 
         {item.is_nsfw && <StatusBadge className="absolute left-2 top-2">NSFW</StatusBadge>}
       </div>
       <h2 className="truncate px-1 text-base font-semibold text-text">{item.title}</h2>
-      <div className="flex gap-2 px-1 pb-1">
+      <div className="flex flex-wrap gap-2 px-1 pb-1">
         <Button variant="secondary" size="sm" onClick={onEdit} aria-label={`Изменить «${item.title}»`}>
           Изменить
         </Button>
@@ -149,6 +144,7 @@ function WorkModal({ item, onClose }: { item: PortfolioItem | null; onClose: () 
   const { toast } = useToast();
   const invalidate = useInvalidatePortfolio();
   const [formError, setFormError] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false); // файл ещё грузится — отправлять рано
   const myLots = useQuery({
     queryKey: ["my-lots", "for-portfolio"],
     queryFn: () => unwrap(api.GET("/me/lots", { params: { query: { limit: 50 } } })),
@@ -202,6 +198,11 @@ function WorkModal({ item, onClose }: { item: PortfolioItem | null; onClose: () 
     { value: "", label: "Без привязки" },
     ...(myLots.data?.items ?? []).filter((l) => l.status !== "DRAFT").map((l) => ({ value: l.id, label: l.title })),
   ];
+  // Работа уже привязана к лоту, которого нет в списке (список ещё грузится или лот старше 50 последних):
+  // без своего варианта <select> показал бы «Без привязки», хотя при сохранении привязка останется.
+  if (item?.lot_id && !lotOptions.some((o) => o.value === item.lot_id)) {
+    lotOptions.push({ value: item.lot_id, label: myLots.isPending ? "Привязанный лот (загрузка…)" : "Привязанный лот" });
+  }
 
   return (
     <Modal
@@ -214,7 +215,7 @@ function WorkModal({ item, onClose }: { item: PortfolioItem | null; onClose: () 
           <ModalClose asChild>
             <Button variant="secondary">Отмена</Button>
           </ModalClose>
-          <Button type="submit" form="work-form" loading={isSubmitting}>
+          <Button type="submit" form="work-form" loading={isSubmitting} disabled={uploading}>
             {item ? "Сохранить" : "Добавить"}
           </Button>
         </>
@@ -230,6 +231,7 @@ function WorkModal({ item, onClose }: { item: PortfolioItem | null; onClose: () 
                 label="Изображение"
                 hint="JPG, PNG или WebP до 20 МБ"
                 purpose="PORTFOLIO"
+                onBusyChange={setUploading}
                 max={1}
                 accept={IMAGE_ACCEPT}
                 check={(f) => checkImage(f)}

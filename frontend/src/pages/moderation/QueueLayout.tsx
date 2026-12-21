@@ -2,21 +2,18 @@
 // На мобильном очередь идёт над карточкой.
 import type { ReactNode } from "react";
 import { cn } from "@/shared/lib/cn";
-import { Button, Skeleton } from "@/shared/ui";
+import { LoadMore, Skeleton, type LoadMoreQuery } from "@/shared/ui";
 
 export function QueueLayout({
   label,
   queue,
-  hasMore,
-  loadingMore,
-  onLoadMore,
+  query,
   children,
 }: {
   label: string;
   queue: ReactNode;
-  hasMore: boolean;
-  loadingMore: boolean;
-  onLoadMore: () => void;
+  /** Запрос очереди — для «Показать ещё». */
+  query: LoadMoreQuery;
   children: ReactNode;
 }) {
   return (
@@ -25,11 +22,7 @@ export function QueueLayout({
         <ul className="flex flex-col gap-2" aria-label={label}>
           {queue}
         </ul>
-        {hasMore && (
-          <Button variant="secondary" loading={loadingMore} onClick={onLoadMore}>
-            Показать ещё
-          </Button>
-        )}
+        <LoadMore query={query} />
       </div>
       {children}
     </div>

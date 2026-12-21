@@ -21,7 +21,7 @@ import { CATEGORY_TAB_LABEL, LOT_SORT_LABEL } from "@/shared/config/labels";
 import { cn } from "@/shared/lib/cn";
 import { plural } from "@/shared/lib/format";
 import { syncServerTime } from "@/shared/lib/serverClock";
-import { Button, EmptyState, ErrorState, FilterIcon, PageTitle, Select, Tabs, TabsList } from "@/shared/ui";
+import { Button, EmptyState, ErrorState, FilterIcon, LoadMore, PageTitle, Select, Tabs, TabsList } from "@/shared/ui";
 
 const ALL = "all";
 const PAGE_SIZE = 24; // FR-CAT-04
@@ -127,13 +127,7 @@ export function CatalogPage() {
           ) : (
             <div aria-busy={query.isPlaceholderData || undefined} className={cn("flex flex-col gap-6", query.isPlaceholderData && "opacity-60")}>
               <LotGrid lots={lots} />
-              {query.hasNextPage && (
-                <div className="flex justify-center">
-                  <Button variant="secondary" loading={query.isFetchingNextPage} onClick={() => query.fetchNextPage()}>
-                    Показать ещё
-                  </Button>
-                </div>
-              )}
+              <LoadMore query={query} />
             </div>
           )}
         </div>

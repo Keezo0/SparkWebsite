@@ -3,7 +3,7 @@
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import { myLotKeys } from "@/entities/lot";
+import { lotKeys, myLotKeys } from "@/entities/lot";
 import { useSession } from "@/entities/session";
 import { api, unwrap } from "@/shared/api/client";
 import { isApiError } from "@/shared/api/errors";
@@ -14,9 +14,11 @@ import { formatDateTime } from "@/shared/lib/format";
 import {
   Button,
   CategoryBadge,
+  type Column,
   ConfirmModal,
   EmptyState,
   ErrorState,
+  LoadMore,
   Notice,
   PageTitle,
   Skeleton,
@@ -26,7 +28,6 @@ import {
   TabsContent,
   TabsList,
   useToast,
-  type Column,
 } from "@/shared/ui";
 import { isBeforeAuction, myLotAction } from "./myLotAction";
 
@@ -94,7 +95,7 @@ function LotsList({ statuses, empty }: { statuses: LotStatus[]; empty: string })
       </div>
     );
   }
-  if (query.isError) {
+  if (query.isError && query.data === undefined) {
     return (
       <ErrorState
         title="Лоты не загрузились"
@@ -159,13 +160,7 @@ function LotsList({ statuses, empty }: { statuses: LotStatus[]; empty: string })
   return (
     <div className="flex flex-col gap-4">
       <Table caption="Мои лоты" columns={columns} rows={lots} rowKey={(l) => l.id} />
-      {query.hasNextPage && (
-        <div className="flex justify-center">
-          <Button variant="secondary" loading={query.isFetchingNextPage} onClick={() => query.fetchNextPage()}>
-            Показать ещё
-          </Button>
-        </div>
-      )}
+      <LoadMore query={query} />
       {rejected.map((lot) => (
         <Notice
           key={lot.id}
@@ -224,6 +219,7 @@ function SubmitDraftButton({ lot }: { lot: MyLot }) {
     onSuccess: () => {
       toast({ title: "Лот отправлен на модерацию", description: "Модератор проверит его в течение 24 часов.", tone: "success" });
       void queryClient.invalidateQueries({ queryKey: myLotKeys.all });
+      void queryClient.invalidateQueries({ queryKey: lotKeys.all(lot.id) });
     },
     onError: (e) =>
       toast({
@@ -253,9 +249,12 @@ function CancelLotModal({ lot, onClose }: { lot: MyLot | null; onClose: () => vo
   const queryClient = useQueryClient();
   const cancel = useMutation({
     mutationFn: (lotId: string) => unwrap(api.POST("/lots/{lotId}/cancel", { params: { path: { lotId } } })),
-    onSuccess: () => {
+    onSuccess: (_, lotId) => {
       toast({ title: "Лот отменён", tone: "success" });
       void queryClient.invalidateQueries({ queryKey: myLotKeys.all });
+      // Отменённый лот пропадает из каталога и профиля, а его страница показывает «Лот снят с торгов».
+      void queryClient.invalidateQueries({ queryKey: lotKeys.all(lotId) });
+      void queryClient.invalidateQueries({ queryKey: ["lots"] });
       onClose();
     },
   });

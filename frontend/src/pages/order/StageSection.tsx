@@ -91,7 +91,7 @@ function CurrentStage({ order, stage }: { order: OrderDetail; stage: Stage }) {
         <div className="flex flex-col gap-2 rounded-card border border-warning-border bg-warning-bg p-4">
           <p className="text-base font-semibold text-text">Клиент запросил правки · {formatDateTime(lastRevision.created_at)}</p>
           <p className="whitespace-pre-line text-base text-text">{lastRevision.comment}</p>
-          {lastRevision.attachment && <FileLink file={lastRevision.attachment} />}
+          {lastRevision.attachment && <FileLink file={lastRevision.attachment} tone="text" />}
         </div>
       )}
 
@@ -211,6 +211,7 @@ type RevisionValues = z.infer<typeof revisionSchema>;
 function RevisionForm({ order, stage, onDone }: { order: OrderDetail; stage: Stage; onDone: () => void }) {
   const { toast } = useToast();
   const [failure, setFailure] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false); // файл ещё грузится — отправлять рано
   const form = useForm<RevisionValues>({
     resolver: zodResolver(revisionSchema),
     defaultValues: { comment: "", attachment: [] },
@@ -265,6 +266,7 @@ function RevisionForm({ order, stage, onDone }: { order: OrderDetail; stage: Sta
             label="Вложение-референс"
             hint="Изображение до 10 МБ — необязательно"
             purpose="REVISION_ATTACHMENT"
+            onBusyChange={setUploading}
             extra={{ order_id: order.id, stage_id: stage.id }}
             max={1}
             accept={IMAGE_ACCEPT}
@@ -282,7 +284,7 @@ function RevisionForm({ order, stage, onDone }: { order: OrderDetail; stage: Sta
         </p>
       )}
       <div className="flex flex-wrap gap-3">
-        <Button type="submit" loading={request.isPending}>
+        <Button type="submit" loading={request.isPending} disabled={uploading}>
           Отправить правки
         </Button>
         <Button type="button" variant="ghost" onClick={onDone}>
@@ -317,6 +319,7 @@ function ArtistActions({ order, stage }: { order: OrderDetail; stage: Stage }) {
 function StageUploadForm({ order, stage }: { order: OrderDetail; stage: Stage }) {
   const { toast } = useToast();
   const [failure, setFailure] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false); // файл ещё грузится — отправлять рано
   const form = useForm<SubmitValues>({
     resolver: zodResolver(submitSchema),
     defaultValues: { file: [], note: "" },
@@ -357,6 +360,7 @@ function StageUploadForm({ order, stage }: { order: OrderDetail; stage: Stage })
                 : "JPG, PNG или WebP до 20 МБ"
             }
             purpose="STAGE_FILE"
+            onBusyChange={setUploading}
             extra={{ order_id: order.id, stage_id: stage.id }}
             max={1}
             accept={stage.is_final ? FINAL_STAGE_ACCEPT : IMAGE_ACCEPT}
@@ -383,7 +387,7 @@ function StageUploadForm({ order, stage }: { order: OrderDetail; stage: Stage })
           {failure}
         </p>
       )}
-      <Button type="submit" className="self-start" loading={submit.isPending}>
+      <Button type="submit" className="self-start" loading={submit.isPending} disabled={uploading}>
         {label}
       </Button>
     </form>

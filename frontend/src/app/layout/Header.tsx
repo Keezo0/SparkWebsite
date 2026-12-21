@@ -178,7 +178,7 @@ function UserMenu() {
           className="z-50 min-w-55 rounded-card border border-border bg-surface p-1.5 shadow-popover"
         >
           <div className="px-3 py-2">
-            <p className="text-base font-semibold text-text">{user.display_name}</p>
+            <p className="text-base font-semibold text-text">{user.display_name || user.username}</p>
             <p className="text-caption text-text-muted">@{user.username}</p>
           </div>
           <DropdownMenu.Separator className="my-1 h-px bg-border" />

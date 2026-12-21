@@ -58,7 +58,7 @@ export function TosPage() {
       </div>
     );
   }
-  if (query.isError) {
+  if (query.isError && query.data === undefined) {
     return (
       <ErrorState
         title="Условия не загрузились"

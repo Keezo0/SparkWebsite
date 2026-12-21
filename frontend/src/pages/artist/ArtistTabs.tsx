@@ -8,7 +8,7 @@ import { isApiError } from "@/shared/api/errors";
 import { CATEGORY_LABEL } from "@/shared/config/labels";
 import { formatDate } from "@/shared/lib/format";
 import { syncServerTime } from "@/shared/lib/serverClock";
-import { Button, Card, EmptyState, ErrorState, Panel, Skeleton } from "@/shared/ui";
+import { Button, Card, EmptyState, ErrorState, LoadMore, Panel, Skeleton } from "@/shared/ui";
 
 export function ArtistLots({ username }: { username: string }) {
   const query = useInfiniteQuery({
@@ -23,7 +23,7 @@ export function ArtistLots({ username }: { username: string }) {
   });
 
   if (query.isPending) return <LotGridSkeleton count={4} />;
-  if (query.isError) {
+  if (query.isError && query.data === undefined) {
     return (
       <ErrorState title="Лоты не загрузились" description={query.error.message} action={<Button onClick={() => query.refetch()}>Повторить</Button>} />
     );
@@ -33,13 +33,7 @@ export function ArtistLots({ username }: { username: string }) {
   return (
     <div className="flex flex-col gap-6">
       <LotGrid lots={lots} />
-      {query.hasNextPage && (
-        <div className="flex justify-center">
-          <Button variant="secondary" loading={query.isFetchingNextPage} onClick={() => query.fetchNextPage()}>
-            Показать ещё
-          </Button>
-        </div>
-      )}
+      <LoadMore query={query} />
     </div>
   );
 }
@@ -51,7 +45,7 @@ export function ArtistTos({ username }: { username: string }) {
   });
 
   if (query.isPending) return <Skeleton className="h-60 rounded-panel" />;
-  if (query.isError) {
+  if (query.isError && query.data === undefined) {
     if (isApiError(query.error) && query.error.code === "TOS_NOT_SET") {
       return <EmptyState title="Автор ещё не заполнил условия" description="Пока условий нет, ставки на лоты Автора недоступны." />;
     }
@@ -87,7 +81,7 @@ export function ArtistReviews({ username, limit }: { username: string; limit?: n
       </div>
     );
   }
-  if (query.isError) {
+  if (query.isError && query.data === undefined) {
     return <ErrorState title="Отзывы не загрузились" description={query.error.message} action={<Button onClick={() => query.refetch()}>Повторить</Button>} />;
   }
   const reviews = query.data.pages.flatMap((p) => p.items);
@@ -116,13 +110,7 @@ export function ArtistReviews({ username, limit }: { username: string; limit?: n
           </li>
         ))}
       </ul>
-      {!limit && query.hasNextPage && (
-        <div className="flex justify-center">
-          <Button variant="secondary" loading={query.isFetchingNextPage} onClick={() => query.fetchNextPage()}>
-            Показать ещё
-          </Button>
-        </div>
-      )}
+      {!limit && <LoadMore query={query} />}
     </div>
   );
 }

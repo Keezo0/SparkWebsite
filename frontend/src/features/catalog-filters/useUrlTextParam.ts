@@ -16,15 +16,18 @@ export function useUrlTextParam(key: string, delay = SEARCH_DELAY_MS) {
   const urlValue = params.get(key) ?? "";
   const [local, setLocal] = useState(urlValue);
   const [seen, setSeen] = useState(urlValue);
-  if (urlValue !== seen) {
-    // Производное состояние во время рендера — без лишнего прохода эффекта.
-    setSeen(urlValue);
-    setLocal(urlValue);
-  }
 
   const commit = useDebouncedCallback((value: string) => {
     setParams((prev) => withParam(prev, key, value.trim() === "" ? null : value), { replace: true });
   }, delay);
+
+  if (urlValue !== seen) {
+    // Производное состояние во время рендера — без лишнего прохода эффекта. Отложенный ввод забываем:
+    // иначе «Сбросить фильтры» сразу после набора через 300 мс вернул бы набранное значение обратно.
+    commit.cancel();
+    setSeen(urlValue);
+    setLocal(urlValue);
+  }
 
   return {
     value: local,
